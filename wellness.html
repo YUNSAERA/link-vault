@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Wellness Vault</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wellness Vault">
+<link rel="manifest" href="wellness-manifest.json">
+<link rel="apple-touch-icon" href="wellness-icon-192.png">
+<link rel="icon" href="wellness-icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&family=Gowun+Dodum&display=swap">
+<style>
+/* =====================================================================
+   디자인 토큰 — Clean Quest · Link Vault 와 같은 값 (라이트/다크)
+   ===================================================================== */
+:root{
+  --body:'Inter','Noto Sans KR','Gowun Dodum',sans-serif;--title:'Inter','Noto Sans KR','Gowun Dodum',sans-serif;
+  --page:#f5f6f8;--card:#ffffff;--ink:#18181b;--sub:#5c5c66;--muted:#767680;--field:#f4f4f5;--line:rgba(24,24,27,.06);
+  --accent:#0f766e;--accent2:#115e59;--soft:rgba(15,118,110,.09);--ring:rgba(15,118,110,.22);--item:#fafafa;--chip:#f4f4f5;--hover:#ececee;
+  --warn:#b45309;--warn-soft:rgba(217,119,6,.12);--danger:#dc2626;--danger-soft:rgba(220,38,38,.1);
+  --sm:0 1px 2px rgba(24,24,27,.03),0 4px 16px -4px rgba(24,24,27,.05);
+  --shadow:0 12px 32px -12px rgba(24,24,27,.08),0 2px 6px -1px rgba(24,24,27,.04);--onacc:#ffffff;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#0b0c0e;--card:#121417;--ink:#f4f4f5;--sub:#b6b6c0;--muted:#9a9aa4;--field:#1b1e23;--line:rgba(255,255,255,.07);
+  --accent:#2dd4bf;--accent2:#5eead4;--soft:rgba(45,212,191,.11);--ring:rgba(45,212,191,.24);--item:#171a1e;--chip:#1d2127;--hover:#242932;
+  --warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--danger:#f87171;--danger-soft:rgba(248,113,113,.14);
+  --sm:0 1px 2px rgba(0,0,0,.35),0 8px 24px -8px rgba(0,0,0,.45);--shadow:0 16px 40px -14px rgba(0,0,0,.6),0 4px 12px -2px rgba(0,0,0,.35);--onacc:#0b1110}}
+:root[data-theme="dark"]{
+  --page:#0b0c0e;--card:#121417;--ink:#f4f4f5;--sub:#b6b6c0;--muted:#9a9aa4;--field:#1b1e23;--line:rgba(255,255,255,.07);
+  --accent:#2dd4bf;--accent2:#5eead4;--soft:rgba(45,212,191,.11);--ring:rgba(45,212,191,.24);--item:#171a1e;--chip:#1d2127;--hover:#242932;
+  --warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--danger:#f87171;--danger-soft:rgba(248,113,113,.14);
+  --sm:0 1px 2px rgba(0,0,0,.35),0 8px 24px -8px rgba(0,0,0,.45);--shadow:0 16px 40px -14px rgba(0,0,0,.6),0 4px 12px -2px rgba(0,0,0,.35);--onacc:#0b1110}
+
+/* ===== 기본 ===== */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.card,.card *{word-break:keep-all;overflow-wrap:anywhere}
+input,textarea,select{word-break:normal;overflow-wrap:normal}
+body{min-height:100dvh;padding:28px 16px 48px}
+.card{max-width:640px;margin:0 auto;padding:32px;background:var(--card);border-radius:28px;box-shadow:var(--shadow)}
+input,textarea,select{width:100%;border:1px solid transparent;background:var(--field);color:var(--ink);border-radius:14px;padding:12px 15px;font:400 15px/1.5 var(--body);outline:none;transition:background-color .2s,box-shadow .2s,border-color .2s}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:focus,textarea:focus,select:focus{background:var(--card);border-color:var(--ring);box-shadow:0 0 0 4px var(--soft)}
+button{font-family:var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .2s,color .2s,box-shadow .2s}
+button:not(:disabled):active{transform:scale(.96)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ===== 앱 전환 바 ===== */
+.appnav{display:flex;justify-content:center;gap:6px;max-width:640px;margin:0 auto 14px}
+.appnav a{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--sub);text-decoration:none;padding:7px 13px;border-radius:999px;background:var(--card);box-shadow:var(--sm);white-space:nowrap}
+.appnav a:hover{color:var(--ink)}
+.appnav a.on{background:var(--accent);color:var(--onacc)}
+.appnav .s{display:none}
+@media (max-width:420px){.appnav a{padding:7px 11px;font-size:13px}.appnav .l{display:none}.appnav .s{display:inline}}
+
+/* ===== 머리글 ===== */
+.head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.mark{width:40px;height:40px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:19px;flex:none}
+.head-text{flex:1;min-width:0}
+.head h1{font-family:var(--title);font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.025em;margin:0}
+.head-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.badge{background:var(--soft);color:var(--accent);font-weight:600;font-size:13px;min-width:38px;text-align:center;padding:6px 12px;border-radius:999px;flex:none}
+
+/* ===== 검색 · 탭 ===== */
+.search{position:relative;display:flex;align-items:center;margin-bottom:16px}
+.search .ico2{position:absolute;left:15px;color:var(--muted);font-size:16px;pointer-events:none}
+.search input{padding:13px 44px;font-size:15.5px}
+.sclear{position:absolute;right:10px;width:28px;height:28px;border:0;border-radius:999px;background:var(--hover);color:var(--sub);font-size:12px;display:grid;place-items:center;padding:0}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;background:var(--field);border-radius:16px;margin:0 0 24px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;background:transparent;color:var(--sub);font-weight:600;font-size:14px;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;padding:8px 4px;min-height:44px;border-radius:12px}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:var(--sm)}
+.tab .tm{font-size:12px;font-weight:500;color:var(--muted)}
+.tab.on .tm{color:var(--accent)}
+.tab .tm.warn{color:var(--warn);font-weight:600}
+
+/* ===== 공통 요소 ===== */
+.kicker{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.sect-title{font-family:var(--title);font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.45;margin-bottom:16px}
+.sect{background:var(--item);border-radius:22px;padding:22px 24px;margin-bottom:20px;box-shadow:var(--sm)}
+.sect input{background:var(--card)}
+.tabhead{margin-bottom:14px}
+.tabhead .sect-title{margin-bottom:0}
+.row{display:flex;gap:10px}
+.add{background:var(--accent);color:var(--onacc);border:0;border-radius:14px;font-weight:600;font-size:14px;padding:0 20px;min-height:46px;white-space:nowrap;flex:none;box-shadow:0 4px 14px -4px var(--ring)}
+.add:hover{background:var(--accent2)}
+.add.grow{flex:1}
+.soft{background:var(--chip);color:var(--sub);border:0;border-radius:14px;font-weight:600;font-size:14px;padding:10px 15px;min-height:42px}
+.soft:hover{color:var(--ink);background:var(--hover)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:38px;min-width:38px;padding:0 16px;border-radius:999px;border:0;background:var(--chip);color:var(--sub);font-weight:500;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.chip:hover{background:var(--hover);color:var(--ink)}
+.chip.on{background:var(--accent);color:var(--onacc);font-weight:600}
+.chip.warnc.on{background:var(--warn);color:#fff}
+.chip.sm{height:32px;padding:0 12px;font-size:13px}
+.mchip{height:30px;padding:0 11px;border-radius:999px;border:0;background:var(--item);color:var(--sub);font-size:12.5px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center}
+.mchip:hover{background:var(--soft);color:var(--accent)}
+.mchip.acc{background:var(--soft);color:var(--accent)}
+.mchip:disabled{opacity:.4;cursor:default}
+.rb{width:32px;height:32px;border-radius:999px;border:0;background:var(--item);color:var(--sub);font-size:13px;text-decoration:none;display:grid;place-items:center;flex:none;padding:0}
+.rb:hover{color:var(--accent);background:var(--soft)}
+.rb.del:hover{color:var(--danger);background:var(--danger-soft)}
+.empty{text-align:center;color:var(--muted);font-size:15px;line-height:1.6;padding:30px 16px;background:var(--card);border-radius:18px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5}
+.tag{font-size:12px;font-weight:500;padding:1px 8px;border-radius:6px;background:var(--item);color:var(--sub)}
+.iacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+
+/* ===== 오늘 챙길 것 ===== */
+.today{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 16px}
+.today .lbl{font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--accent);margin-right:2px}
+.today .chip{height:34px;font-size:13.5px}
+.today .chip.warnc{background:var(--warn-soft);color:var(--warn);font-weight:600}
+
+/* ===== 목록 카드 · 입력 칸 ===== */
+.fform{display:flex;flex-direction:column;gap:12px}
+.fld{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.fld>span,.flab{font-size:13px;font-weight:600;color:var(--sub)}
+.fform .add{width:100%}
+.fedit .add{background:var(--warn)}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:13px 14px;box-shadow:0 1px 3px rgba(24,24,27,.05)}
+.item.wrap{flex-wrap:wrap}
+.item>.iacts{flex-basis:100%;margin-top:0;padding-left:52px}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--item);display:grid;place-items:center;font-size:18px;flex:none}
+.txt{flex:1;min-width:0}
+.t{font-weight:600;font-size:15.5px;line-height:1.4}
+.d{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:3px}
+.dd{font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;background:var(--soft);color:var(--accent);flex:none;white-space:nowrap}
+.dd.warn{background:var(--warn-soft);color:var(--warn)}
+.dd.bad{background:var(--danger-soft);color:var(--danger)}
+
+/* ===== 설정 패널 ===== */
+.panel{display:none;background:var(--item);border-radius:22px;padding:22px 24px;margin-top:20px;box-shadow:var(--sm)}
+.panel.show{display:block}
+.cfg label{display:block;font-size:13px;font-weight:600;color:var(--sub);margin:14px 0 6px}
+.cfg label:first-child{margin-top:0}
+.cfg input{background:var(--card)}
+.cfg .row{margin-top:14px;flex-wrap:wrap}
+.cfg .gap{height:1px;background:var(--line);margin:20px 0 6px}
+.bkrow{display:flex;gap:8px;flex-wrap:wrap}
+.bkrow .soft,.bkrow label.soft{flex:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap}
+#bkBox{height:90px;resize:vertical;font-size:12.5px;margin-top:8px;background:var(--card)}
+
+/* ===== 알림 토스트 (화면 아래 · 실행 취소 버튼) ===== */
+.msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:14px;background:var(--ink);color:var(--card);box-shadow:var(--shadow);font-size:14px;font-weight:500;line-height:1.45;display:flex;align-items:center;gap:12px}
+.msg:empty{display:none}
+.msg-undo{border:0;background:transparent;color:#5eead4;font-weight:700;font-size:14px;padding:4px 2px;min-height:32px;flex:none}
+:root[data-theme="dark"] .msg-undo{color:#0f766e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .msg-undo{color:#0f766e}}
+
+/* ===== 푸터 ===== */
+.foot{display:flex;align-items:center;gap:8px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.lab{flex:1;min-width:0;font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.lab i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lab i.busy{background:#f59e0b}.lab i.err{background:#ef4444}.lab i.off{background:var(--muted);opacity:.5}
+.fb{width:38px;height:38px;border-radius:999px;border:0;background:var(--field);color:var(--sub);font-size:15px;display:grid;place-items:center;flex:none}
+.fb:hover{background:var(--hover);color:var(--ink)}
+
+
+/* ===== 앱 바 숫자 · 토큰 알림 띠 · 앱 바 다섯 개 (다섯 앱 공통) ===== */
+.appnav a{position:relative}
+.appnav .nb{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#f59e0b;color:#fff;font-size:11px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--page)}
+/* ===== 토큰 · 저장 알림 띠 (다섯 앱 공통) ===== */
+.vsbar{display:flex;align-items:flex-start;gap:10px;margin:0 auto 14px;padding:14px 12px 14px 18px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 34px -18px rgba(0,0,0,.28);font-size:14px;line-height:1.55}
+.vsbar[hidden]{display:none}
+.vsbar .vt{flex:1;min-width:0}
+.vsbar .vt>b{display:block;font-weight:700;margin-bottom:2px}
+.vsbar .vx{font-size:13px;color:var(--sub)}
+.vsbar .va{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vsbar .va>*{border:0;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;line-height:1.3;cursor:pointer;text-decoration:none;background:var(--soft,var(--chip,rgba(127,127,127,.12)));color:var(--ink)}
+.vsbar .va>.pri{background:var(--accent);color:var(--onacc,#fff)}
+.vsbar .vc{flex:none;width:30px;height:30px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:14px;cursor:pointer}
+:root[data-theme="dark"] .vsbar .va>.pri{color:var(--onacc,#0b1110)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vsbar .va>.pri{color:var(--onacc,#0b1110)}}
+/* ===== 앱 바 다섯 개 + 🔎 (다섯 앱 공통): 좁으면 짧은 이름 → 폰에서는 그림 위 · 이름 아래로 한 줄에 ===== */
+@media (max-width:859px){.appnav .l{display:none}.appnav .s{display:inline}}
+@media (max-width:520px){
+  nav.appnav{gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0 6px;margin-top:-8px;margin-bottom:8px}
+  nav.appnav::-webkit-scrollbar{display:none}
+  nav.appnav a{flex:1 1 0;min-width:44px;flex-direction:column;justify-content:center;gap:0;padding:6px 2px 5px;border-radius:14px;font-size:17px;line-height:1.25}
+  nav.appnav .s{display:block;font-size:11.5px;font-weight:600;letter-spacing:-.01em}
+  nav.appnav .nb{top:-6px;right:2px}
+  nav.appnav .xs-btn{flex:0 0 36px;padding:0;border-radius:14px;font-size:16px}
+}
+/* ===== 🔎 다섯 앱 검색 (다섯 앱 공통) ===== */
+.appnav .xs-btn{flex:none;border:0;border-radius:999px;padding:0 12px;min-height:34px;background:var(--card,#fff);color:var(--sub,#5c5c66);box-shadow:var(--sm,var(--shadow-sm,0 1px 2px rgba(24,24,27,.06)));font-size:15px;cursor:pointer;align-self:stretch}
+.appnav .xs-btn:hover{color:var(--ink,#18181b)}
+html.xs-on,html.xs-on body{overflow:hidden}
+.xs{position:fixed;inset:0;z-index:70;background:rgba(9,9,11,.42);display:flex;justify-content:center;align-items:flex-start;padding:max(14px,env(safe-area-inset-top,0px)) 12px 12px}
+.xs[hidden]{display:none}
+.xsbox{width:100%;max-width:560px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#18181b);border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.xshd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line,rgba(24,24,27,.08))}
+.xshd>span{color:var(--muted,#767680);font-size:18px}
+.xshd input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:16px;padding:8px 0;box-shadow:none}
+.xshd input:focus{box-shadow:none;background:transparent}
+.xsx{flex:none;width:36px;height:36px;border:0;border-radius:999px;background:var(--field,#f4f4f5);color:var(--sub,#5c5c66);font-size:14px;cursor:pointer}
+.xsres{overflow:auto;padding:6px 8px 12px}
+.xsg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 8px 4px;font-size:12.5px;color:var(--muted,#767680);text-decoration:none}
+.xsg b{font-weight:700;color:var(--sub,#5c5c66)}
+.xsg span{color:var(--accent,#0f766e);font-weight:600;white-space:nowrap}
+.xsr{display:flex;flex-direction:column;gap:1px;padding:9px 10px;border-radius:12px;color:var(--ink,#18181b);text-decoration:none}
+.xsr:hover,.xsr:focus-visible{background:var(--soft,rgba(15,118,110,.09))}
+.xsr span{font-size:14.5px;font-weight:600;line-height:1.4}
+.xsr small{font-size:12px;color:var(--muted,#767680);line-height:1.4}
+.xsmore{display:block;padding:4px 10px 6px;font-size:12.5px;font-weight:600;color:var(--accent,#0f766e);text-decoration:none}
+.xsnote{padding:14px 10px;font-size:13px;color:var(--muted,#767680);line-height:1.6}
+.xsnote.small{padding-top:6px;font-size:12px}
+/* ===== 🔌 연결 점검 (다섯 앱 공통) ===== */
+.vcbtn{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;min-height:44px;padding:10px 14px;background:var(--soft,rgba(15,118,110,.09));color:var(--accent,#0f766e);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:center}
+.vcbtn:hover{background:var(--accent,#0f766e);color:var(--onacc,#fff)}
+.vctop{padding:12px 10px 12px 16px}
+.vctop b{flex:1;font-size:16px}
+.vcagain{flex:none;border:0;border-radius:999px;padding:8px 12px;background:var(--field,#f4f4f5);color:var(--sub,#5c5c66);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.vcsum{margin:8px 8px 4px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:700;background:var(--field,#f4f4f5);color:var(--sub,#5c5c66)}
+.vcsum.ok{background:var(--soft,rgba(15,118,110,.09));color:var(--accent,#0f766e)}
+.vcsum.warn{background:var(--warn-soft,rgba(180,83,9,.1));color:var(--warn,#b45309)}
+.vchd{margin:16px 8px 2px;font-size:12.5px;font-weight:700;color:var(--sub,#5c5c66)}
+.vcnote{margin:0 8px 4px;font-size:12px;color:var(--muted,#767680);line-height:1.5}
+.vcbody+.vcnote{margin-top:12px;text-align:center}
+.vcrow{display:flex;align-items:center;gap:10px;padding:9px 8px;border-bottom:1px solid var(--line,rgba(24,24,27,.08))}
+.vcsec>.vcrow:last-child{border-bottom:0}
+.vci{flex:none;width:22px;text-align:center}
+.vcn{flex:1;min-width:0;display:flex;flex-direction:column}
+.vcn b{font-size:14px;font-weight:600}
+.vcn small{font-size:12px;color:var(--muted,#767680);line-height:1.45}
+.vcs{flex:none;max-width:48%;text-align:right;font-size:13px;font-weight:700;color:var(--muted,#767680)}
+.vcrow.ok .vcs{color:var(--accent,#0f766e)}
+.vcrow.warn .vcs{color:var(--warn,#b45309)}
+.vcrow.bad .vcs{color:var(--danger,#dc2626)}
+.vcrow.bad .vcn small,.vcrow.warn .vcn small{color:var(--sub,#5c5c66)}
+
+/* =====================================================================
+   Wellness Vault 전용 — 1 공통 조각 · 2 오늘 · 3 기기 · 4 기록 · 5 창(하는 중 · 컨디션) · 6 화면 폭
+   ===================================================================== */
+
+/* ===== 1. 공통 조각 ===== */
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabhead.withbtn{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tabhead .add{min-height:40px;padding:0 16px}
+.sechd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sechd .sect-title{margin-bottom:0}
+.sublabel{font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--muted);margin:10px 2px 0;grid-column:1/-1}
+.hint2{font-weight:500;color:var(--muted)}
+.chips.sub{margin-top:-4px}
+.soft.small{min-height:38px;padding:6px 13px;font-size:13px;flex:none}
+.add.small2{min-height:36px;padding:0 14px;font-size:13.5px}
+.add.wide{width:100%;margin-top:16px}
+.mchip.warn{background:var(--warn-soft);color:var(--warn)}
+.tagx{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.tagx.due{background:var(--accent);color:var(--onacc)}
+.okd{color:var(--accent);font-weight:600}
+.d2{display:block;font-size:13px;color:var(--sub);margin-top:4px;line-height:1.5;text-decoration:none}
+a.d2:hover{color:var(--accent)}
+.d2.warnt{color:var(--warn);font-weight:600}
+.item .memo{font-size:13px;color:var(--sub);margin-top:6px;line-height:1.55}
+.item .memo.warnline{color:var(--warn)}
+.item.off{opacity:.72}
+.item.off .t{color:var(--sub)}
+.more{border:0;background:none;padding:4px 0 0;color:var(--accent);font-size:12.5px;font-weight:600;cursor:pointer;display:block;font-family:var(--body)}
+.pbar,.tbar{height:8px;border-radius:999px;background:var(--field);overflow:hidden}
+.pbar i,.tbar i{display:block;height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .35s cubic-bezier(.22,1,.36,1)}
+/* 영상 · 링크 단추 */
+.glist,.sguides{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.gbtn{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;border:0;background:var(--soft);color:var(--accent);font-size:13px;font-weight:600;text-decoration:none;font-family:var(--body);line-height:1.3}
+button.gbtn{cursor:pointer}
+.gbtn:hover{background:var(--accent);color:var(--onacc)}
+.gbtn.ghost{background:var(--chip);color:var(--sub)}
+.gbtn.ghost:hover{background:var(--hover);color:var(--ink)}
+.gbtn.on{background:var(--accent);color:var(--onacc)}
+
+/* ===== 2. ☀️ 오늘 ===== */
+.prog{margin:-2px 0 18px}
+.prog:empty{display:none}
+.pmeta{font-size:13px;color:var(--muted);margin-top:7px}
+/* 시간대 묶음 */
+.slot{background:var(--item);border-radius:22px;padding:16px 16px 14px;margin-bottom:14px;box-shadow:var(--sm)}
+.slot.now{box-shadow:inset 0 0 0 1.5px var(--ring),var(--sm)}
+.shd{display:flex;align-items:center;gap:8px;margin:0 2px 2px}
+.shd .sn{font-family:var(--title);font-size:16px;font-weight:700;letter-spacing:-.015em}
+.shd .snow{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--onacc)}
+.shd .scnt{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.slot .item{margin-top:8px}
+.slot .sempty{padding:8px 2px 2px}
+.slot>.more{padding:10px 2px 0;font-size:13px}
+.item.trow{flex-wrap:wrap}
+.item.trow.done{background:var(--soft);box-shadow:none}
+.item.trow.done .ico{background:var(--card)}
+.item.trow.done .t{color:var(--sub)}
+.item.trow.rest{box-shadow:none}
+.mlist{margin-top:2px}
+/* 일요일 컨디션 알림 */
+.ckcall{display:flex;flex-direction:column;gap:10px;background:var(--soft);border-radius:18px;padding:12px 14px;margin-bottom:14px;font-size:14px;font-weight:600;line-height:1.5}
+.ckline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* 💊 영양제 */
+.supp{background:var(--item);border-radius:22px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--sm)}
+.supp-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.supp-hd .kicker{margin-bottom:1px}
+.supp-hd .st{font-family:var(--title);font-size:16px;font-weight:700;letter-spacing:-.015em}
+.supp-acts{display:flex;gap:6px;flex:none}
+.supp>.hint{margin-top:8px}
+.supp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:12px}
+.scard{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;border-radius:16px;padding:10px 12px;background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(24,24,27,.04);font-family:var(--body);cursor:pointer;min-width:0}
+div.scard{cursor:default}
+.scard .stop{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.scard .sname{font-size:14px;font-weight:700;line-height:1.35}
+.scard .sben{font-size:12px;color:var(--sub);line-height:1.4}
+.scard.taken{background:var(--soft);box-shadow:none}
+.scard.taken .sst{color:var(--accent)}
+.scard .sacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.supp-form{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.supp-form select,.supp-form input{background:var(--card)}
+.supp-form .srow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1.2fr);gap:6px}
+.supp-form .srow>*{min-width:0;width:100%}
+.supp-form .shelp{font-size:12px;margin-top:-2px}
+.scard .sstock{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.scard .sstock.low{color:var(--warn)}
+.slow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--warn-soft);color:var(--warn);font-size:13px;font-weight:600}
+@media (max-width:380px){.supp-form .srow{grid-template-columns:1fr 1fr}.supp-form .srow .sstart{grid-column:1/-1}}
+
+/* ===== 3. 🧰 기기 · 넣기/고치기 ===== */
+.item .d .part{font-weight:600;color:var(--accent)}
+#formSect{margin:0 0 16px}
+#formSect .row{flex-wrap:wrap}
+#formSect .row .fld{flex:1 1 140px}
+#formSect textarea{resize:vertical;min-height:64px;background:var(--card)}
+#formSect select{background:var(--card)}
+#formSect .chips{gap:6px}
+#formSect .grow2{flex-wrap:nowrap;gap:6px;margin-bottom:6px}
+.grow2 .gl{flex:0 0 34%;width:auto;min-width:0}
+.grow2 .gu{flex:1 1 0;width:auto;min-width:0}
+#fVadd{align-self:flex-start;margin-top:-6px}
+#fHv{background:var(--card);padding:10px 12px;font-size:14px}
+label.chk{display:flex;align-items:flex-start;gap:9px;font-size:14px;color:var(--sub);line-height:1.5;cursor:pointer}
+label.chk input{width:18px;height:18px;flex:none;margin:2px 0 0;padding:0;accent-color:var(--accent)}
+
+/* ===== 4. 📊 기록 ===== */
+.mnav{display:flex;gap:6px}
+.mnav .soft{min-height:38px;width:42px;padding:0;font-size:18px;line-height:1}
+.mnav .soft:disabled{opacity:.35;cursor:default}
+.lstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.stat{background:var(--item);border-radius:16px;padding:10px 12px;box-shadow:var(--sm);min-width:0}
+.stat span{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.stat b{display:block;font-family:var(--title);font-size:17px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsect{margin-bottom:16px}
+/* 달력: 진하기 = 그날 횟수 · 점 = 컨디션 남긴 날 */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:20px}
+.cal .cw{text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding-bottom:2px}
+.cal .cw:first-child{color:var(--danger)}
+.cd{aspect-ratio:1/1;min-height:34px;border:0;border-radius:11px;padding:0;background:var(--field);color:var(--sub);font-size:13px;font-weight:600;display:grid;place-items:center;font-family:var(--body)}
+.cd.blank{background:transparent}
+.cd.lv1{background:var(--soft);color:var(--accent)}
+.cd.lv2{background:var(--soft);background:color-mix(in srgb,var(--accent) 38%,transparent);color:var(--ink)}
+.cd.lv3{background:var(--accent);color:var(--onacc)}
+.cd.td{box-shadow:inset 0 0 0 2px var(--accent)}
+.cd.sel{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.cd:disabled{opacity:.4;cursor:default}
+.cd.ck{position:relative}
+.cd.ck::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--warn)}
+.cd.lv3.ck::after{background:var(--onacc)}
+/* 기기별 막대 · 목록 줄 */
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 30% auto;align-items:center;gap:10px;font-size:14px;padding:5px 0}
+.brow .bn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .bb{height:8px;border-radius:999px;background:var(--field);overflow:hidden}
+.brow .bb i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.brow b{font-size:13px;color:var(--sub);min-width:32px;text-align:right}
+.irow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.irow:last-child{border-bottom:0}
+.irow>span:first-child{flex:1;min-width:0}
+.irow .hint,.irow .mchip{flex:none}
+#lRecent>.hint:first-child{margin-bottom:4px}
+/* 컨디션 변화 */
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.mcard{background:var(--card);border-radius:16px;padding:12px 13px;box-shadow:0 1px 2px rgba(24,24,27,.04);min-width:0}
+.mcard .mtop{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:600;color:var(--sub)}
+.mcard .mdiff{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.mcard .mdiff.down{background:var(--warn-soft);color:var(--warn)}
+.mcard .mval{font-family:var(--title);font-size:19px;font-weight:700;letter-spacing:-.02em;margin:4px 0 6px}
+.mcard .mval small{font-family:var(--body);font-size:11.5px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.mbar{height:6px;border-radius:999px;background:var(--field);overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.ychart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;align-items:end;height:112px;margin-top:10px;background:var(--card);border-radius:16px;padding:12px 8px 8px}
+.ychart[hidden]{display:none}
+.ycol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;min-width:0}
+.ycol b{font-size:9.5px;color:var(--accent);line-height:1}
+.ycol span{font-size:9.5px;color:var(--muted);line-height:1;white-space:nowrap}
+.ybar{width:100%;max-width:16px;border-radius:5px 5px 2px 2px;background:var(--soft)}
+.ybar.hi{background:var(--accent)}
+.insight{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--soft);font-size:13.5px;line-height:1.6}
+#rList{margin-top:6px}
+#rList .irow>span:first-child .hint{margin-top:2px}
+/* 전후 스냅 (기본은 흐리게) */
+#rSnapK{margin-bottom:10px}
+.snap-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.snap-box{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(24,24,27,.04);min-width:0}
+.snap-img{position:relative;aspect-ratio:3/4;background:var(--field);display:grid;place-items:center;color:var(--muted);font-size:12px}
+.snap-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.snap-img.blur{cursor:pointer}
+.snap-img.blur img{filter:blur(18px);transform:scale(1.12)}
+.snap-img.blur::after{content:"👁 눌러서 보기";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(24,24,27,.6);color:#fff;white-space:nowrap}
+.snap-badge{position:absolute;top:8px;left:8px;z-index:1;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(24,24,27,.72);color:#fff}
+.snap-badge.after{background:var(--accent);color:var(--onacc)}
+.snap-meta{padding:9px 11px;font-size:12px;line-height:1.45}
+.snap-meta b{display:block;font-size:13px}
+.snapempty{grid-column:1/-1;line-height:1.55}
+.snap-pair>.soft{grid-column:1/-1;justify-self:start}
+
+/* ===== 5. 창: ▶ 하는 중 · 📊 컨디션 (아래에서 올라옴 · 넓은 화면은 가운데) ===== */
+body.noscroll{overflow:hidden}
+body.noscroll .msg{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}   /* 창이 열려 있으면 알림은 위로 (다 했어요 · 저장 버튼을 가리지 않게) */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(9,9,11,.42)}
+.sheet *{word-break:keep-all;overflow-wrap:anywhere}
+.sbox{width:100%;max-width:520px;max-height:94dvh;overflow:auto;background:var(--card);color:var(--ink);border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:var(--shadow)}
+.shead{display:flex;align-items:center;gap:12px}
+.shead .head-text{flex:1;min-width:0}
+.shead .kicker{margin-bottom:2px}
+/* 타이머 */
+.timer{font-family:var(--title);font-size:60px;font-weight:700;letter-spacing:-.03em;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums;margin:18px 0 12px}
+.tctl{margin-top:14px}
+.tctl .soft{flex:none;min-width:74px}
+.snote{margin-top:14px;padding:9px 13px;border-radius:14px;background:var(--warn-soft);color:var(--warn);font-size:13.5px;font-weight:600;line-height:1.5}
+.snote.due{background:var(--soft);color:var(--accent)}
+.stip,.swarn{border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.6;margin-top:14px}
+.stip{background:var(--soft);color:var(--ink)}
+.swarn{background:var(--warn-soft);color:var(--warn);font-size:13.5px}
+.add.pulse{animation:wvpulse 1.4s ease-in-out infinite}
+@keyframes wvpulse{0%,100%{box-shadow:0 4px 14px -4px var(--ring)}50%{box-shadow:0 0 0 6px var(--soft),0 4px 14px -4px var(--ring)}}
+/* 창 안 유튜브 */
+.sembed{margin-top:12px;border-radius:16px;overflow:hidden;background:var(--item);box-shadow:var(--sm)}
+.sembed-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--sub)}
+.sembed-bar a{color:var(--accent);text-decoration:none;font-size:12px;white-space:nowrap}
+.sembed-frame{position:relative;width:100%;aspect-ratio:16/9;background:#09090b}
+.sembed-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* 컨디션 입력: 점수 · 메모 · 사진 세 칸 */
+.more.ckt{margin-top:14px;font-size:13.5px}
+.ckwrap{margin-top:8px;padding:2px 14px 14px;border-radius:18px;background:var(--item)}
+.ckrow{margin-top:14px}
+.ckh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ckh b{font-size:14px}
+.ckh span{font-size:12px;color:var(--muted);white-space:nowrap}
+.ckchips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ckchips .chip{display:flex;align-items:center;justify-content:center;padding:0;min-height:40px;font-size:15px;font-weight:700}
+.ckmemo{margin-top:14px;width:100%;background:var(--card)}
+#ckBody .ckmemo{background:var(--field)}   /* 흰 창 위에서도 칸이 보이게 */
+.ckph{margin-top:12px}
+.ckph .hint{font-size:12.5px}
+.ckphh{font-size:12.5px;font-weight:600;color:var(--sub);line-height:1.5}
+.phgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.phtile{position:relative;aspect-ratio:3/4;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;text-align:center;cursor:pointer;overflow:hidden;min-width:0}
+.phtile:hover{box-shadow:inset 0 0 0 1.5px var(--ring)}
+.phtile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phtile .phcap{font-size:13.5px;font-weight:700;color:var(--ink);position:relative}
+.phtile .phtip{font-size:11px;color:var(--muted);line-height:1.35;position:relative}
+.phtile.has .phcap,.phtile.has .phtip{position:absolute;left:6px;z-index:1;padding:1px 7px;border-radius:999px;background:rgba(24,24,27,.66);color:#fff;font-size:11px}
+.phtile.has .phcap{bottom:6px}
+.phtile.has .phtip{display:none}
+.phtile .phx{position:absolute;top:5px;right:5px;z-index:2;width:26px;height:26px;border:0;border-radius:999px;background:rgba(24,24,27,.66);color:#fff;font-size:12px;display:grid;place-items:center;padding:0}
+@media (min-width:600px){.sheet{align-items:center;padding:20px}.sbox{border-radius:28px;padding:26px 26px 24px}}
+
+/* ===== 6. 화면 폭 ===== */
+@media (min-width:860px){
+  body{padding:28px 24px 56px}
+  .card{max-width:1160px;padding:36px 40px}
+  .appnav{max-width:1160px;justify-content:flex-start}
+  .tabs{max-width:520px}
+  .search{max-width:560px}
+  #slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  #slots>.slot{margin-bottom:0}
+  #slots>.empty{grid-column:1/-1}
+  .supp-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+  #dList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  #dList>.empty{grid-column:1/-1}
+  /* 기록: 왼쪽(달력 · 컨디션 · 스냅) / 오른쪽(기기별 · 30일+ · 최근) */
+  #vLog:not([hidden]){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:28px;align-items:start}
+  #vLog>.tabhead,#vLog>.lstats{grid-column:1/-1}
+  #lLeft{grid-column:1;min-width:0}
+  #lRight{grid-column:2;min-width:0}
+  .lstats{max-width:640px}
+}
+@media (min-width:1280px){.card{max-width:1280px}.appnav{max-width:1280px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:540px){
+  body{padding:16px 12px 36px}
+  .card{padding:20px 16px;border-radius:24px}
+  .sect,.panel{padding:18px 16px;border-radius:20px}
+  .slot{padding:14px 12px 12px;border-radius:20px}
+  .item{padding:12px;gap:10px}
+  .tab{font-size:13.5px;padding:8px 2px}
+  .item>.iacts{padding-left:0}
+  .lstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .timer{font-size:54px}
+}
+</style>
+</head>
+<body>
+<!-- 다섯 앱 오가기 -->
+<nav class="appnav" aria-label="앱 이동">
+  <a href="cleanup.html">🫙 <span class="l">Clean Quest</span><span class="s">정리</span></a>
+  <a href="index.html">🗂️ <span class="l">Link Vault</span><span class="s">링크</span></a>
+  <a href="home.html">🏠 <span class="l">Home Vault</span><span class="s">우리집</span></a>
+  <a href="cosmetic.html">🧴 <span class="l">Cosmetic Vault</span><span class="s">화장품</span></a>
+  <a href="wellness.html" class="on" aria-current="page">🌿 <span class="l">Wellness Vault</span><span class="s">웰니스</span></a>
+</nav>
+<div class="card" id="mainCard">
+  <header class="head">
+    <div class="mark" aria-hidden="true">🌿</div>
+    <div class="head-text"><h1>Wellness Vault</h1><div class="head-sub">미용기기 · 마사지 · 운동 · 이너뷰티</div></div>
+    <span class="badge" id="count">0</span>
+  </header>
+
+  <div class="tabs">
+    <button class="tab on" id="tT"><span class="tl">☀️ 오늘</span><span class="tm" id="mT"></span></button>
+    <button class="tab" id="tD"><span class="tl">🧰 기기</span><span class="tm" id="mD"></span></button>
+    <button class="tab" id="tL"><span class="tl">📊 기록</span><span class="tm" id="mL"></span></button>
+  </div>
+
+  <!-- ☀️ 오늘 -->
+  <section id="vToday">
+    <div class="tabhead"><div class="kicker" id="tKick">TODAY</div><div class="sect-title" id="tTitle">오늘 할 것</div></div>
+    <div class="prog" id="tProg"></div>
+    <!-- 일요일 컨디션 알림 · 💊 영양제 -->
+    <div class="ckcall" id="tCk" hidden></div>
+    <div class="supp" id="tSupp"></div>
+    <div id="slots"></div>
+  </section>
+
+  <!-- 🧰 기기 -->
+  <section id="vDev" hidden>
+    <div class="tabhead withbtn">
+      <div><div class="kicker">DEVICES</div><div class="sect-title">내 기기 · 도구</div></div>
+      <button class="add" id="openAdd">+ 기기 넣기</button>
+    </div>
+    <section class="sect fform" id="formSect" hidden>
+      <div><div class="kicker" id="fKick">NEW</div><div class="sect-title" id="fTitle" style="margin-bottom:0">새 기기 넣기</div></div>
+      <div class="row">
+        <label class="fld"><span>이름 *</span><input id="fN" placeholder="예: 케틀벨 괄사"></label>
+        <label class="fld"><span>종류</span><input id="fK" placeholder="예: 고주파, 괄사, EMS"></label>
+      </div>
+      <div class="flab">어디</div><div class="chips" id="fA"></div>
+      <div class="flab">부위 <span class="hint2">(선택 · 다시 누르면 취소)</span></div><div class="chips" id="fPt"></div>
+      <div class="flab">언제</div><div class="chips" id="fS"></div>
+      <div class="flab">1회 시간</div><div class="chips" id="fM"></div>
+      <div class="row">
+        <label class="fld"><span>보관 위치</span><input id="fP" placeholder="예: 거실 선반"></label>
+        <label class="fld"><span>충전</span><select id="fC"><option value="">모름</option><option>충전식</option><option>건전지</option><option>필요 없음</option></select></label>
+      </div>
+      <select id="fHv" hidden aria-label="Home Vault 서랍에서 고르기"></select>
+      <div class="flab">사용 간격 <span class="hint2">(그 날이 지나야 추천 · 날이 되면 맨 위에 📅 할 차례)</span></div><div class="chips" id="fE"></div>
+      <label class="chk"><input type="checkbox" id="fG"> <span>⚡ 얼굴 에너지 기기 (고주파 · MTS 등) — 하루에 하나만 추천</span></label>
+      <label class="fld"><span>요령 한 줄</span><input id="fT" placeholder="예: 귀 주변 → 턱선, 아래에서 위로 10회"></label>
+      <div class="flab">따라 할 영상 · 링크 <span class="hint2">(부위별로 여러 개)</span></div>
+      <div id="fV"></div>
+      <button class="soft small" id="fVadd" type="button">+ 영상 추가</button>
+      <div class="row">
+        <label class="fld"><span>제품 페이지</span><input id="fL" placeholder="https://…" inputmode="url"></label>
+        <label class="fld"><span>같이 쓰는 화장품 (Cosmetic Vault)</span><input id="fX" placeholder="예: 부스팅 젤 (이름 일부만 적어도 돼요)"></label>
+      </div>
+      <label class="fld"><span>주의</span><textarea id="fW" rows="2" placeholder="설명서의 주의사항"></textarea></label>
+      <div class="row"><button class="add grow" id="fSave">넣기</button><button class="soft" id="fCancel">취소</button></div>
+    </section>
+    <div class="search"><span class="ico2" aria-hidden="true">⌕</span><input id="q" placeholder="기기 · 종류 · 위치 검색 (초성도 돼요)" autocomplete="off"><button type="button" class="sclear" id="qClear" hidden aria-label="검색어 지우기">✕</button></div>
+    <div class="chips" id="dFilter"></div>
+    <div class="chips sub" id="dPart" hidden></div>
+    <div class="list" id="dList"></div>
+  </section>
+
+  <!-- 📊 기록 -->
+  <section id="vLog" hidden>
+    <div class="tabhead withbtn">
+      <div><div class="kicker">RECORD</div><div class="sect-title" id="lTitle">기록</div></div>
+      <div class="mnav"><button class="soft" id="lPrev" aria-label="이전 달">‹</button><button class="soft" id="lNext" aria-label="다음 달">›</button></div>
+    </div>
+    <div class="lstats" id="lStats"></div>
+    <div id="lLeft">
+    <div class="cal" id="lCal"></div>
+    <!-- 컨디션 변화 · 전후 스냅 -->
+    <div class="sect lsect" id="lCkSect">
+      <div class="sechd"><div><div class="kicker">CONDITION</div><div class="sect-title">컨디션 변화</div></div><button class="soft small" id="ckOpen" type="button">+ 컨디션 남기기</button></div>
+      <div class="chips" id="rPer"></div>
+      <div class="mgrid" id="rMet"></div>
+      <div class="ychart" id="rChart" aria-label="최근 12개월 컨디션 평균"></div>
+      <div class="insight" id="rIns"></div>
+      <div id="rList"></div>
+    </div>
+    <div class="sect lsect" id="lSnapSect">
+      <div class="sechd"><div><div class="kicker">BEFORE · AFTER</div><div class="sect-title">전후 스냅</div></div><button class="soft small" id="snapEye" type="button" hidden>👁 사진 보기</button></div>
+      <div class="chips" id="rSnapK" hidden></div>
+      <div class="snap-pair" id="rSnap"></div>
+    </div>
+    </div>
+    <div id="lRight">
+    <div class="sect lsect"><div class="kicker">THIS MONTH</div><div class="sect-title">기기별</div><div id="lBy"></div></div>
+    <div class="sect lsect" id="lIdleSect"><div class="kicker">IDLE 30+</div><div class="sect-title">30일 넘게 안 쓴 기기</div><div class="hint" style="margin:-8px 0 10px">계속 둘지 한 번 생각해 볼 후보예요. 안 쓸 거면 '💤 끄기' — 추천에서만 빠지고 기기 목록엔 남아요.</div><div id="lIdle"></div></div>
+    <div class="sect lsect"><div class="kicker">RECENT</div><div class="sect-title">최근 기록</div><div id="lRecent"></div></div>
+    </div>
+  </section>
+
+  <div class="panel cfg" id="cfg">
+    <label>하루 추천 개수 (시간대마다)</label>
+    <div class="chips" id="gPer"></div>
+    <div class="gap"></div>
+    <label>GitHub 아이디</label><input id="gu" autocomplete="off" autocapitalize="off">
+    <label>데이터 저장소 이름 (비공개 저장소 추천)</label><input id="gr" autocomplete="off" autocapitalize="off" placeholder="home-vault-data">
+    <label>토큰 (비밀번호처럼 보관)</label><input id="gt" type="password" autocomplete="off">
+    <div class="hint" style="margin-top:8px">Clean Quest · Home Vault · Cosmetic Vault 와 같은 연결 정보를 함께 써요. 데이터는 그 저장소의 wellness.json 에 저장돼요.</div>
+    <button class="chip" id="gshow" style="margin-top:10px">토큰 보기 / 숨기기</button>
+    <div class="row"><button class="add" id="gsave">저장 · 연결</button><button class="soft" id="gout">연결 해제</button><button class="soft" id="gtheme">테마 전환</button></div>
+    <div class="gap"></div>
+    <label>백업 · 복원 (JSON)</label>
+    <div class="bkrow"><button class="soft" id="bkDown">⬇ 파일로 저장</button><button class="soft" id="bkCopy">📋 복사</button><label class="soft">⬆ 파일 불러오기<input type="file" id="bkFile" hidden></label></div>
+    <textarea id="bkBox" placeholder="복사해 둔 백업을 여기에 붙여넣고 '붙여넣기로 복원'"></textarea>
+    <div class="row" style="margin-top:8px"><button class="soft" id="bkRestore" style="flex:1">붙여넣기로 복원</button></div>
+    <label>화면 크기</label>
+    <div class="chips"><button class="chip" data-z="1">기본</button><button class="chip" data-z="1.1">크게</button><button class="chip" data-z="1.2">아주 크게</button></div>
+    <label>글꼴</label>
+    <div class="chips"><button class="chip" data-f="noto">Inter · Noto Sans KR</button><button class="chip" data-f="jua">주아체 제목 + Noto Sans KR</button><button class="chip" data-f="gowun">고운돋움</button></div>
+  </div>
+
+  <footer class="foot">
+    <span class="lab"><i id="dot" class="off"></i>Wellness Vault v1.7</span>
+    <button class="fb" id="bCfg" title="설정" aria-label="설정">⚙</button>
+  </footer>
+</div>
+
+<!-- ▶ 하는 중 (타이머 · 요령 · 영상) -->
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shName">
+  <div class="sbox">
+    <div class="shead"><div class="mark" id="shIco"></div><div class="head-text"><div class="kicker" id="shKind"></div><div class="sect-title" id="shName" style="margin:0"></div></div><button class="fb" id="shClose" aria-label="닫기">✕</button></div>
+    <div class="snote" id="shNote" hidden></div>
+    <div class="timer" id="shTime">00:00</div>
+    <div class="tbar"><i id="shBar"></i></div>
+    <div class="row tctl"><button class="soft" id="shMinus">−1분</button><button class="add grow" id="shGo">▶ 시작</button><button class="soft" id="shPlus">+1분</button></div>
+    <div class="stip" id="shTip"></div>
+    <div class="sguides" id="shGuides"></div>
+    <!-- 유튜브는 이 창 안에서 바로 보기 -->
+    <div class="sembed" id="shEmbed" hidden>
+      <div class="sembed-bar"><span id="shEmbedTitle">▶ 영상</span><a id="shEmbedExt" href="#" target="_blank" rel="noopener">새 창에서 열기 ↗</a></div>
+      <div class="sembed-frame"><iframe id="shEmbedFrame" title="따라 할 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    </div>
+    <div class="swarn" id="shWarn"></div>
+    <!-- 컨디션 · 사진 (선택 · 접힌 채 시작) -->
+    <button class="more ckt" id="shCkT" type="button" aria-expanded="false">📊 컨디션 · 사진도 남기기 (선택) ▾</button>
+    <div class="ckwrap" id="shCk" hidden></div>
+    <button class="add wide" id="shDone">✓ 다 했어요</button>
+  </div>
+</div>
+
+<!-- 📊 컨디션 남기기 (기록 탭 · 일요일 알림 · 스냅) -->
+<div class="sheet" id="ckSheet" hidden role="dialog" aria-modal="true" aria-labelledby="ckTitle">
+  <div class="sbox">
+    <div class="shead"><div class="mark" aria-hidden="true">📊</div><div class="head-text"><div class="kicker" id="ckKick">CHECK</div><div class="sect-title" id="ckTitle" style="margin:0">오늘 컨디션</div></div><button class="fb" id="ckClose" aria-label="닫기">✕</button></div>
+    <div class="hint" style="margin-top:10px">눌러서 고르고, 다시 누르면 취소예요. 하나만 남겨도 돼요.</div>
+    <div id="ckBody"></div>
+    <button class="add wide" id="ckSave">저장</button>
+  </div>
+</div>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+<script>
+/* =====================================================================
+   Wellness Vault v1.7 — 코드 지도
+   집에 있는 미용기기 · 마사지기 · 괄사 · 운동 도구를 "오늘 2~3개만" 꺼내 쓰고, 영양제 · 컨디션 · 사진으로 변화를 보는 앱
+      1. 설정값 .............. 어디 · 언제 · 시간 · 간격 · 부위 · 영양제 때 · 컨디션 · 사진 종류
+      2. 상태
+      3. 작은 도구 ........... 날짜 · 글자 · 목록 · 화면 조각(버튼 · 링크 · 칩)
+      4. 데이터 다듬기 ....... wellness.json {devices, log, supps, takes, checks, prefs}
+      5. 이 기기에 저장
+      6. 알림 (실행 취소)
+      7. GitHub ............... 파일 읽기 · 쓰기 · 지우기 + wellness.json 병합 올리기
+      8. op · pull · 실행 취소 · 다른 앱 읽기 (Cosmetic Vault 화장품 · Home Vault 서랍)
+      9. 계산 ................ 마지막 사용 · 이번 달 · 오늘 추천 (📅 할 차례 → 오래 안 쓴 것 · 간격 · 에너지 하루 하나)
+     10. 동작: 기기 · 기록
+     11. 동작: 💊 영양제 ...... 먹었어요 · 한 통 남은 날 · 새 통
+     12. 동작: 📊 컨디션 · 사진 (비공개 저장소 wellness-photos/ 에 얼굴 · 앞가슴 · 등 따로)
+     13. ▶ 하는 중 창 ........ 타이머 · 요령 · 창 안 유튜브 · 컨디션(접힘) · 끝 소리
+     14. 화면 공통 ........... render · 탭 · 열린 창
+     15. 화면: ☀️ 오늘 (일요일 · 매달 사진 알림 · 영양제 · 곧 떨어짐 · 시간대)
+     16. 화면: 🧰 기기 · 넣기/고치기
+     17. 화면: 📊 기록 (달력 · 컨디션 변화 · 전후 스냅 · 기기별 · 30일+ · 최근)
+     18. 설정 · 백업
+     19. 버튼 연결
+     -- 다섯 앱 공통 블록 (화면 설정 · 앱 바 · 토큰 지킴이 · 🔎 검색 · 🔌 연결 점검)
+     20. 시작
+   버전: v1.0 오늘·기기·기록 / v1.1 간격(할 차례) / v1.2 영양제·부위·점심·창 안 영상·컨디션·리포트 / v1.3 사진 세 가지 / v1.4 정리(리팩토링) / v1.5 매달 사진 알림 · 영양제 남은 날 · 다섯 앱 검색 · 홈 화면 아이콘 / v1.6 🔌 연결 점검 / v1.7 정리(리팩토링)
+   ===================================================================== */
+
+/* =====================================================================
+   1. 설정값
+   ===================================================================== */
+var KEY="wellnessvault:v1",CKEY="homevault:cfg",FILE="wellness.json",SKIPKEY="wellnessvault:skip";
+var AREAS=[{id:"face",label:"FACE",name:"얼굴",icon:"✨"},{id:"body",label:"BODY",name:"몸",icon:"💪"}];
+var PARTS={face:["얼굴","눈가","두피"],body:["목·어깨","팔·손","등·허리","하체","전신"]};
+var SLOTS=[{id:"am",label:"아침",icon:"🌅"},{id:"noon",label:"점심",icon:"🌤️"},{id:"pm",label:"저녁",icon:"🌙"},{id:"bed",label:"자기 전",icon:"🛏️"}];   /* 점심은 기기가 있을 때만 보임 */
+var MINS=[1,2,5,10,15,20,30];
+var EVERY=[{v:0,label:"매일 가능"},{v:2,label:"이틀에 한 번"},{v:3,label:"주 2~3회 (3일마다)"},{v:7,label:"주 1회"},{v:14,label:"2주에 1회"}];
+var CHARGES=["충전식","건전지","필요 없음"];
+var IDLE=30;   /* 이만큼 안 쓰면 '30일 넘게 안 쓴 기기' */
+var TIMINGS=["아침 공복","아침 식후","점심 식후","저녁 식후","자기 전"];
+var METRICS=[{k:"shoulder",label:"어깨 펴짐",sh:"어깨",lo:"뻐근",hi:"활짝"},{k:"face",label:"표정 · 얼굴선",sh:"표정",lo:"푸석",hi:"또렷"},
+  {k:"energy",label:"체력 · 활력",sh:"체력",lo:"피곤",hi:"넘침"},{k:"skin",label:"피부결 · 수분",sh:"피부",lo:"건조",hi:"촉촉"}];
+var PERIODS=[{id:"1W",label:"최근 1주"},{id:"1M",label:"최근 1개월"},{id:"H1",label:"상반기"},{id:"H2",label:"하반기"},{id:"1Y",label:"최근 1년"}];
+var PHDIR="wellness-photos/";   /* 사진은 wellness.json 이 아니라 비공개 저장소의 이 폴더에 한 장씩 */
+var PHKINDS=[{k:"face",label:"얼굴",tip:"정면 · 무표정"},{k:"front",label:"앞가슴",tip:"정면 · 팔 내리고 힘 빼기"},{k:"back",label:"등",tip:"뒤에서 · 타이머나 거울로"}];
+var PHMAX=640;   /* 사진 긴 변 (px) */
+var TABS={today:"tT",dev:"tD",log:"tL"};
+var FONTS={
+  noto:{body:"'Inter','Noto Sans KR','Gowun Dodum',sans-serif",title:"'Inter','Noto Sans KR','Gowun Dodum',sans-serif"},
+  jua:{body:"'Noto Sans KR','Gowun Dodum',sans-serif",title:"'Jua','Noto Sans KR',sans-serif"},
+  gowun:{body:"'Gowun Dodum','Noto Sans KR',sans-serif",title:"'Gowun Dodum','Noto Sans KR',sans-serif"}
+};
+
+/* =====================================================================
+   2. 상태
+   ===================================================================== */
+var CFG={user:"",repo:"",token:""};
+var S={data:{devices:[],log:[],supps:[],takes:[],checks:[],prefs:{per:2}},theme:"",font:"noto",zoom:1,
+  tab:"today",q:"",
+  df:"all",dp:"",        /* 기기 탭 칩 · 부위 칩 */
+  form:null,f:null,      /* 기기 넣기 칸: null 닫힘 · "new" · 고치는 id / 칩 선택값 */
+  open:{},               /* 자세히 펼친 기기 id */
+  more:{},               /* 오늘 탭 '+ 더 하기' 펼친 시간대 */
+  delArm:null,           /* 🗑 한 번 누른 기기 (4초 안에 한 번 더) */
+  lm:"",lday:"",         /* 기록 탭의 달 (YYYY-MM) · 고른 날 */
+  smng:false,sform:null,sdraft:null,   /* 영양제 관리 모드 · 넣기/고치기 칸 · 쓰던 글자 */
+  rp:"1M",               /* 컨디션 리포트 기간 */
+  sk:"face",eye:false,   /* 전후 스냅에서 보는 사진 종류 · 사진 보이기 (기본은 가림) */
+  bkArm:false,bkData:null};
+
+/* =====================================================================
+   3. 작은 도구
+   ===================================================================== */
+/* 날짜 · 시각 */
+function pad2(n){return n<10?"0"+n:""+n}
+function isoOf(t){return t.getFullYear()+"-"+pad2(t.getMonth()+1)+"-"+pad2(t.getDate())}
+function today(){return isoOf(new Date())}
+function hm(t){t=t||new Date();return pad2(t.getHours())+":"+pad2(t.getMinutes())}
+function isDate(x){return typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)}
+function hhmm(x){return /^\d{2}:\d{2}$/.test(x||"")?x:""}
+function dateOf(iso){var p=iso.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function addDays(iso,n){var t=dateOf(iso);t.setDate(t.getDate()+n);return isoOf(t)}
+function daysBetween(a,b){return Math.round((dateOf(b)-dateOf(a))/864e5)}
+function md(iso){var p=iso.split("-");return (+p[1])+"/"+(+p[2])}
+function dow(iso){return "일월화수목금토".charAt(dateOf(iso).getDay())}
+function mdw(iso){return md(iso)+" ("+dow(iso)+")"}
+function ago(iso){var n=daysBetween(iso,today());return n<=0?"오늘":n===1?"어제":n+"일 전"}
+function byTime(a,b){var x=a.day+a.at,y=b.day+b.at;return x<y?-1:x>y?1:0}
+/* 글자 · 값 */
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function clone(x){return x===undefined?undefined:JSON.parse(JSON.stringify(x))}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function str(x){return typeof x==="string"?x.trim():""}
+function isUrl(u){return /^https?:\/\/\S+$/.test(u||"")}
+function normName(s){return String(s||"").trim().toLowerCase().replace(/\s+/g,"")}
+function avgOf(L){return L.length?L.reduce(function(a,b){return a+b},0)/L.length:0}
+function r1(x){return Math.round(x*10)/10}
+var CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+function choOf(s){var o="";for(var i=0;i<s.length;i++){var k=s.charCodeAt(i);o+=(k>=0xAC00&&k<=0xD7A3)?CHO.charAt(Math.floor((k-0xAC00)/588)):s.charAt(i)}return o}
+function matcher(raw){var q=normName(raw),cho=/[ㄱ-ㅎ]/.test(q)?choOf(q):null;
+  return function(t){var n=normName(t);if(!n||!q)return false;return n.indexOf(q)>=0||(!!cho&&choOf(n).indexOf(cho)>=0)}}
+/* 목록 (id 로 찾기 · 바꾸거나 넣기 · 빼기) */
+function byId(L,id){for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null}
+function upsert(L,v,addIfMissing){for(var i=0;i<L.length;i++)if(L[i].id===v.id){L[i]=v;return L}if(addIfMissing!==false)L.push(v);return L}
+function without(L,id){return L.filter(function(x){return x.id!==id})}
+function findDev(d,id){return byId(d.devices,id)}
+function findSupp(id){return byId(S.data.supps,id)}
+function areaOf(id){return byId(AREAS,id)||AREAS[0]}
+function slotOf(id){return byId(SLOTS,id)||byId(SLOTS,"pm")}
+function everyLabel(v){var e=EVERY.filter(function(x){return x.v===v})[0];return e?e.label:v+"일마다"}
+/* 화면 조각 */
+function $(id){return document.getElementById(id)}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function add(parent,kids){kids.forEach(function(k){if(k)parent.appendChild(k)});return parent}
+function btn(cls,label,fn,aria){var b=el("button",cls,label);b.type="button";if(fn)b.onclick=fn;if(aria)b.setAttribute("aria-label",aria);return b}
+function mbtn(box,label,cls,fn){return box.appendChild(btn("mchip"+(cls?" "+cls:""),label,fn))}
+function linkBtn(cls,label,href){var a=el("a",cls,label);a.href=href;a.target="_blank";a.rel="noopener";return a}   /* 새 창 링크 */
+function chipRow(box,items,isOn,onPick){box.textContent="";items.forEach(function(it){box.appendChild(btn("chip"+(isOn(it)?" on":""),it.label,function(){onPick(it)}))})}
+function bar(cls,pct,style){var b=el("div",cls),i=el("i");i.style[style||"width"]=pct;b.appendChild(i);return b}
+/* 기기 그림: 종류 · 이름 글자로 */
+function icoOf(d){var k=d.kind+" "+d.name;
+  if(/얼굴운동/.test(k))return "😊";if(/고주파|중주파|울쎄라|RF/i.test(k))return "⚡";if(/EMS|저주파/i.test(k))return "🔌";
+  if(/MTS/i.test(k))return "🪡";if(/괄사/.test(k))return "🪨";if(/온열|스톤/.test(k))return "♨️";if(/눈|아이/.test(k))return "👁️";
+  if(/광|빛|라이트/.test(k))return "💡";if(/분사|앰플/.test(k))return "💧";if(/공기압|마사지/.test(k))return "💆";
+  if(/운동|발판|지압|발가락/.test(k))return "🏃";return areaOf(d.area).icon}
+function devLabel(id){var d=findDev(S.data,id);return d?icoOf(d)+" "+d.name:"(지운 기기)"}
+function ytSearch(d){return "https://www.youtube.com/results?search_query="+encodeURIComponent(d.name+" 사용법")}
+function ytId(u){var m=String(u||"").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);return m?m[1]:""}
+
+/* =====================================================================
+   4. 데이터 다듬기 — wellness.json (예전 파일이라 빠진 칸은 빈 값으로)
+   devices: {id, name, kind, area face|body, part 부위(선택), slot am|noon|pm|bed, min 1회 분, est 시간이 기본값인지,
+             place, charge, tip 요령, guides [{l 이름, u 주소}], link 제품 페이지, every 최소 간격(일, 0=매일),
+             energy 얼굴 에너지 기기(하루 하나), warn 주의, needs 같이 쓰는 화장품 이름, on 추천에 넣기}
+   log:     {id, dev 기기 id, day, at, min}
+   supps:   {id, name, timing 먹는 때, benefit 기대 효과, count 한 통 개수(0=안 셈), per 하루 개수, start 그 통 시작일, on}
+   takes:   {id, sup 영양제 id, day, at}                  — 오늘 먹었어요
+   checks:  {id, day, at, s {shoulder,face,energy,skin: 1~5 · 0=안 고름}, memo, photos {face,front,back: 파일 이름}, dev, log}
+   prefs:   {per 시간대마다 추천 개수}
+   ===================================================================== */
+function isObj(x){return !!x&&typeof x==="object"}
+function uniq(L,f){var seen={};return(Array.isArray(L)?L:[]).map(function(x,i){return f(x,i)}).filter(function(x){if(!x||seen[x.id])return false;seen[x.id]=1;return true})}
+function normDev(r,i){
+  r=isObj(r)?r:{};
+  var g=(Array.isArray(r.guides)?r.guides:[]).filter(function(x){return x&&isUrl(str(x.u))}).map(function(x){return{l:str(x.l)||"영상",u:str(x.u)}});
+  var every=Math.round(+r.every),area=r.area==="body"?"body":"face";
+  return{id:str(r.id)||"d"+i,name:str(r.name)||"이름 없음",kind:str(r.kind),
+    area:area,part:PARTS[area].indexOf(str(r.part))>=0?str(r.part):"",slot:byId(SLOTS,r.slot)?r.slot:"pm",
+    min:Math.max(1,Math.min(180,Math.round(+r.min)||10)),est:!!r.est,
+    place:str(r.place),charge:CHARGES.indexOf(r.charge)>=0?r.charge:"",
+    tip:str(r.tip),guides:g,link:isUrl(str(r.link))?str(r.link):"",
+    every:every>0&&every<=60?every:0,energy:!!r.energy,warn:str(r.warn),needs:str(r.needs),on:r.on!==false};
+}
+function normLog(x){
+  if(!isObj(x)||!str(x.id)||!str(x.dev)||!isDate(x.day))return null;
+  return{id:str(x.id),dev:str(x.dev),day:x.day,at:hhmm(x.at),min:Math.max(0,Math.min(600,Math.round(+x.min)||0))};
+}
+function normSupp(x){
+  if(!isObj(x)||!str(x.id)||!str(x.name))return null;
+  var cnt=Math.round(+x.count),per=Math.round(+x.per);
+  return{id:str(x.id),name:str(x.name).slice(0,60),timing:TIMINGS.indexOf(x.timing)>=0?x.timing:TIMINGS[1],benefit:str(x.benefit).slice(0,60),
+    count:cnt>0&&cnt<=999?cnt:0,per:per>=1&&per<=9?per:1,start:cnt>0&&isDate(x.start)?x.start:"",on:x.on!==false};
+}
+function normTake(x){
+  if(!isObj(x)||!str(x.id)||!str(x.sup)||!isDate(x.day))return null;
+  return{id:str(x.id),sup:str(x.sup),day:x.day,at:hhmm(x.at)};
+}
+function normCheck(x){
+  if(!isObj(x)||!str(x.id)||!isDate(x.day))return null;
+  var s={},ph={},memo=str(x.memo).slice(0,300);
+  METRICS.forEach(function(m){var v=Math.round(+((x.s||{})[m.k]));s[m.k]=v>=1&&v<=5?v:0});
+  PHKINDS.forEach(function(p){var v=(x.photos||{})[p.k];if(p.k==="face"&&!v)v=x.photo;   /* 예전 한 장짜리 photo 는 얼굴로 */
+    ph[p.k]=/^[A-Za-z0-9_-]+\.(webp|jpg)$/.test(v||"")?v:""});
+  var c={id:str(x.id),day:x.day,at:hhmm(x.at),s:s,memo:memo,photos:ph,dev:str(x.dev),log:str(x.log)};
+  return ckSaved(c)?c:null;   /* 아무것도 안 남긴 체크는 버림 */
+}
+function norm(d){
+  d=isObj(d)?d:{};
+  var per=Math.round(+((d.prefs||{}).per));
+  return{devices:uniq(d.devices,normDev),log:uniq(d.log,normLog),supps:uniq(d.supps,normSupp),takes:uniq(d.takes,normTake),checks:uniq(d.checks,normCheck),
+    prefs:{per:per>=1&&per<=4?per:2}};
+}
+var LISTS=["devices","log","supps","takes","checks"];   /* 실행 취소 · 비었는지 볼 때 */
+function isEmpty(d){return LISTS.every(function(L){return !d[L].length})}
+/* 컨디션 한 건 살피기 */
+function scored(c){return METRICS.some(function(m){return c.s[m.k]>0})}
+function photoNames(c){return PHKINDS.map(function(p){return (c.photos||{})[p.k]}).filter(Boolean)}
+function ckSaved(c){return scored(c)||!!str(c.memo)||photoNames(c).length>0}
+function scoreText(c){return METRICS.filter(function(m){return c.s[m.k]}).map(function(m){return m.sh+" "+c.s[m.k]}).join(" · ")}
+
+/* =====================================================================
+   5. 이 기기에 저장 · 불러오기
+   ===================================================================== */
+function readLS(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function writeLS(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function cleanTok(t){t=String(t||"");var m=t.match(/(github_pat_|ghp_|gho_|ghu_|ghs_|ghr_)[A-Za-z0-9_]+/);return m?m[0]:t.replace(/[^\x21-\x7e]/g,"")}
+function cleanName(t){return String(t||"").replace(/[^A-Za-z0-9._-]/g,"")}
+(function(){
+  var p=readLS(KEY);if(p){if(p.data)S.data=norm(p.data);if(p.theme)S.theme=p.theme;if(p.font)S.font=p.font;if(p.zoom)S.zoom=p.zoom}
+  var c=readLS(CKEY);if(c)CFG={user:cleanName(c.user),repo:cleanName(c.repo),token:cleanTok(c.token)};
+})();
+uiLoad();   /* 다섯 앱 공통 화면 설정이 있으면 그걸로 */
+if(S.theme)document.documentElement.setAttribute("data-theme",S.theme);
+function save(){writeLS(KEY,{data:S.data,theme:S.theme,font:S.font,zoom:S.zoom})}
+function saveCfg(){writeLS(CKEY,CFG)}
+/* 오늘 '다른 거'로 넘긴 기기 (이 기기에만 · 날짜 바뀌면 비움) */
+function skipList(){var o=readLS(SKIPKEY);return o&&o.day===today()&&Array.isArray(o.ids)?o.ids:[]}
+function skipAdd(id){var L=skipList();if(L.indexOf(id)<0)L.push(id);writeLS(SKIPKEY,{day:today(),ids:L})}
+
+/* =====================================================================
+   6. 알림 (화면 아래 · 실행 취소 버튼)
+   ===================================================================== */
+var msgT=null;
+function say(m,undoable){
+  var box=$("msg");box.textContent="";box.className="msg";
+  box.appendChild(el("span","mt",m||""));
+  var can=!!(undoable&&LAST_UNDO&&Date.now()-LAST_UNDO.at<2000);
+  if(can){var u=LAST_UNDO;box.appendChild(btn("msg-undo","실행 취소",function(){if(LAST_UNDO!==u)return;LAST_UNDO=null;op(u.fn,{undo:true});say("되돌렸어요")}))}
+  clearTimeout(msgT);msgT=setTimeout(function(){box.textContent="";box.className="msg"},can?8000:4500);
+}
+
+/* =====================================================================
+   7. GitHub — 파일 읽기 · 쓰기 · 지우기 (같은 연결 정보 homevault:cfg)
+   wellness.json 은 최신본에 같은 fn 을 다시 적용해서 올림 (병합) · 409/422 충돌이면 다시
+   ===================================================================== */
+function synced(){return !!(CFG.user&&CFG.repo&&CFG.token)}
+function setDot(k){$("dot").className=k}
+function enc(t){return btoa(unescape(encodeURIComponent(t)))}
+function dec(b){return decodeURIComponent(escape(atob(b.replace(/\n/g,""))))}
+function repoUrl(){return "https://api.github.com/repos/"+encodeURIComponent(CFG.user)+"/"+encodeURIComponent(CFG.repo)}
+function url(file){return repoUrl()+"/contents/"+(file||FILE)}
+function hdr(){return{"Authorization":"Bearer "+CFG.token,"Accept":"application/vnd.github+json"}}
+function errText(e){var m=e&&e.message||"";vsSeen(m);   /* 토큰 지킴이에 알림 */
+  if(m==="401")return "토큰을 확인해 주세요 — 만료됐거나 다른 토큰이에요 (지금 토큰 끝 …"+CFG.token.slice(-4)+")";
+  if(m==="403")return "권한 없음: 토큰의 Contents를 Read and write로 해주세요";
+  if(m==="404")return "아이디 또는 저장소 이름을 확인해 주세요";
+  return "동기화 실패 ("+(m||"network")+")"}
+/* 파일 하나: 없으면 null · 실패면 상태 코드로 throw */
+async function ghGet(path){
+  var r=await fetch(url(path)+"?t="+Date.now(),{headers:hdr(),cache:"no-store"});
+  if(r.status===404)return null;if(!r.ok)throw new Error(String(r.status));return r.json();
+}
+function ghPut(path,b64,sha,message){var body={message:message,content:b64};if(sha)body.sha=sha;return fetch(url(path),{method:"PUT",headers:hdr(),body:JSON.stringify(body)})}
+function ghDelete(path,sha,message){return fetch(url(path),{method:"DELETE",headers:hdr(),body:JSON.stringify({message:message,sha:sha})})}
+async function getRemote(){var j=await ghGet(FILE);return j?{d:norm(JSON.parse(dec(j.content))),sha:j.sha}:{d:null,sha:null}}
+async function remoteApply(fn,tries){
+  var g=await getRemote(),out;
+  if(!g.d){
+    if(isEmpty(S.data))return S.data;   /* 다 비었으면 파일을 만들지 않음 */
+    out=S.data;
+  }else{
+    out=norm(fn(clone(g.d)));
+    if(same(out,g.d))return g.d;
+  }
+  var r=await ghPut(FILE,enc(JSON.stringify(out,null,1)),g.sha,"Update wellness");
+  if((r.status===409||r.status===422)&&(tries||0)<2)return remoteApply(fn,(tries||0)+1);
+  if(!r.ok)throw new Error(String(r.status));
+  return out;
+}
+
+/* =====================================================================
+   8. op · pull · 실행 취소 · 다른 앱 읽기
+   실행 취소는 바뀐 항목(id)만 되돌림 → 다른 기기에서 바꾼 건 그대로
+   ===================================================================== */
+var LAST_UNDO=null;
+function diffPatch(a,b){
+  var P=[];
+  LISTS.forEach(function(L){
+    var am={},bm={};a[L].forEach(function(x,i){am[x.id]={v:x,i:i}});b[L].forEach(function(x){bm[x.id]=x});
+    Object.keys(am).concat(Object.keys(bm).filter(function(k){return !am[k]})).forEach(function(id){
+      var x=am[id]?am[id].v:undefined,y=bm[id];if(!same(x,y))P.push([L,id,am[id]?am[id].i:0,clone(x)])});
+  });
+  if(!same(a.prefs,b.prefs))P.push(["prefs",null,0,clone(a.prefs)]);
+  return P;
+}
+function patchFn(P){return function(d){P.forEach(function(p){
+  var L=p[0],id=p[1],idx=p[2],v=p[3],j=-1;
+  if(L==="prefs"){d.prefs=clone(v);return}
+  d[L].forEach(function(x,i){if(x.id===id)j=i});
+  if(v===undefined){if(j>=0)d[L].splice(j,1)}else if(j>=0)d[L][j]=clone(v);else d[L].splice(Math.min(idx,d[L].length),0,clone(v));
+});return d}}
+
+/* op(fn, o) — 모든 변경이 지나는 길. o.msg 알림 · o.canUndo · o.undo
+   fn 안에서 쓰는 id · 날짜 · 시각은 밖에서 미리 만들어야 GitHub 최신본에 다시 적용할 때도 같음 */
+var chain=Promise.resolve();
+function op(fn,o){
+  o=o||{};
+  var before=clone(S.data);
+  S.data=norm(fn(clone(S.data)));
+  if(!o.undo){var P=diffPatch(before,S.data);LAST_UNDO=P.length?{fn:patchFn(P),at:Date.now()}:null}
+  save();render();
+  if(o.msg)say(o.msg,!!o.canUndo&&!o.undo);
+  if(!synced())return;
+  setDot("busy");
+  chain=chain.then(function(){return remoteApply(fn,0)}).then(function(d){if(vsHold(fn)){setDot("");return}S.data=d;save();render();setDot("")})   /* 저장 못 한 변경 → 합쳐 올리기부터 */
+    .catch(function(e){vsFail(fn,e,before);setDot("err");say(errText(e))});   /* 실패하면 바꾸기 전 모습을 기억 */
+}
+function pull(){
+  loadOthersLocal();
+  if(!synced()){setDot("off");return}
+  setDot("busy");
+  chain=chain.then(getRemote).then(function(g){if(vsHold(null)){setDot("");return}if(g.d){S.data=g.d;save();render()}setDot("")})
+    .then(function(){return fetchOthers().catch(function(){})})   /* 화장품 · 서랍 (실패해도 조용히) */
+    .catch(function(e){setDot("err");say(errText(e))});
+}
+/* 다른 앱은 읽기만: Cosmetic Vault 화장품 (같이 쓰는 젤 남은 개수) · Home Vault 서랍 (보관 위치 고르기) */
+var COSI=null,HOMEZ=null;
+function loadOthersLocal(){var c=nbRead("cosmeticvault:v1");if(c&&Array.isArray(c.items))COSI=c.items;var h=nbRead("homevault:v1");if(h&&Array.isArray(h.zones))HOMEZ=h.zones}
+async function readOther(file){try{var j=await ghGet(file);return j?JSON.parse(dec(j.content)):null}catch(e){return null}}
+async function fetchOthers(){
+  var c=await readOther("cosmetic.json");if(c&&Array.isArray(c.items)){COSI=c.items;render()}
+  var h=await readOther("home.json");if(h&&Array.isArray(h.zones)){HOMEZ=h.zones;if(S.form)renderForm()}
+}
+function zShort(name){return String(name||"").replace(/^\S+\s/,"")}   /* 앞 이모지 빼기 */
+/* 같이 쓰는 화장품: 이름이 들어간 제품(다 쓴 것 빼고) 개수 */
+function needsInfo(d){
+  if(!d.needs||!COSI)return null;
+  var k=normName(d.needs),L=COSI.filter(function(x){return x&&x.status!=="used"&&normName((x.brand||"")+(x.name||"")).indexOf(k)>=0});
+  var n=0;L.forEach(function(x){n+=Math.max(1,Math.floor(+x.qty)||1)});
+  return{n:L.length?n:0,found:L.length>0};
+}
+
+/* =====================================================================
+   9. 계산 — 마지막 사용 · 이번 달 · 오늘 추천
+   ===================================================================== */
+var IX={last:{},cnt:{},today:{},todayAt:{},energyToday:false,mon:""};
+function buildIX(){
+  var td=today(),mon=td.slice(0,7),last={},cnt={},tdy={},at={},en=false;
+  S.data.log.forEach(function(x){
+    if(!last[x.dev]||x.day>last[x.dev])last[x.dev]=x.day;
+    if(x.day.slice(0,7)===mon)cnt[x.dev]=(cnt[x.dev]||0)+1;
+    if(x.day===td){tdy[x.dev]=(tdy[x.dev]||0)+(x.min||0)||1;at[x.dev]=x.at;var d=findDev(S.data,x.dev);if(d&&d.energy)en=true}
+  });
+  IX={last:last,cnt:cnt,today:tdy,todayAt:at,energyToday:en,mon:mon};
+}
+/* 간격을 정한 기기가 다음에 추천되는 날 (아직 안 썼으면 "") */
+function nextDay(d){var L=IX.last[d.id];return d.every&&L?addDays(L,d.every):""}
+/* 오늘 써도 되는지: 간격 · 에너지 기기 하루 하나 */
+function avail(d){
+  var nx=nextDay(d);
+  if(nx&&!IX.today[d.id]&&nx>today())return{ok:false,next:nx};
+  if(d.energy&&IX.energyToday&&!IX.today[d.id])return{ok:false,why:"오늘은 다른 에너지 기기를 썼어요"};
+  return{ok:true};
+}
+/* '할 차례'인지: 다음 날이 지났으면 지난 날 수(0 = 딱 오늘), 아니면 -1 */
+function dueOver(d){var nx=nextDay(d);if(!nx||IX.today[d.id])return -1;var n=daysBetween(nx,today());return n>=0?n:-1}
+function isDue(d){return dueOver(d)>=0}
+/* 간격보다 일찍 하는지 (막지 않고 알려만): "주 1회 기기예요 — 지난번 4일 전" */
+function earlyNote(d){var L=IX.last[d.id];if(!d.every||!L)return "";var n=daysBetween(L,today());if(n>=d.every)return "";
+  return everyLabel(d.every)+" 기기예요 — "+(n<=0?"오늘 이미 했어요":"지난번 "+n+"일 전")}
+/* 추천 순서: 📅 할 차례(오래 밀린 것부터) → 한 번도 안 쓴 것 → 오래 안 쓴 것 → 이번 달 덜 쓴 것 → 목록 순서 */
+function rank(a,b){
+  var da=dueOver(a),db=dueOver(b);
+  if((da>=0)!==(db>=0))return da>=0?-1:1;
+  if(da!==db)return db-da;
+  var la=IX.last[a.id]||"",lb=IX.last[b.id]||"";
+  if(la!==lb)return la<lb?-1:1;
+  var ca=IX.cnt[a.id]||0,cb=IX.cnt[b.id]||0;if(ca!==cb)return ca-cb;
+  return S.data.devices.indexOf(a)-S.data.devices.indexOf(b);
+}
+/* 오늘 계획: 시간대마다 {done 한 것, todo 추천, rest 나머지} — 에너지 기기는 하루 전체에서 하나만 */
+function planToday(){
+  var per=S.data.prefs.per,skip=skipList(),energy=IX.energyToday,out={};
+  SLOTS.forEach(function(s){
+    var inSlot=S.data.devices.filter(function(d){return d.slot===s.id});
+    var done=inSlot.filter(function(d){return IX.today[d.id]});
+    var cand=inSlot.filter(function(d){return d.on&&!IX.today[d.id]&&skip.indexOf(d.id)<0&&avail(d).ok}).sort(rank);
+    var todo=[];
+    cand.forEach(function(d){if(todo.length>=Math.max(0,per-done.length))return;if(d.energy){if(energy)return;energy=true}todo.push(d)});
+    out[s.id]={done:done,todo:todo,rest:inSlot.filter(function(d){return !IX.today[d.id]&&todo.indexOf(d)<0})};
+  });
+  return out;
+}
+function planTotals(P){var t={tot:0,done:0};SLOTS.forEach(function(s){t.tot+=P[s.id].done.length+P[s.id].todo.length;t.done+=P[s.id].done.length});return t}
+function hasSlot(id){return S.data.devices.some(function(d){return d.slot===id})}
+function nowSlot(){var h=new Date().getHours();if(h>=11&&h<15&&hasSlot("noon"))return "noon";return h<12?"am":h<21?"pm":"bed"}
+function streak(){   /* 오늘(또는 어제)까지 이어진 날 수 */
+  var days={};S.data.log.forEach(function(x){days[x.day]=1});
+  var d=today();if(!days[d])d=addDays(d,-1);var n=0;while(days[d]){n++;d=addDays(d,-1)}return n;
+}
+
+/* =====================================================================
+   10. 동작: 기기 · 기록
+   ===================================================================== */
+/* 했어요 — ck(컨디션)를 주면 같은 op 로 같이 저장 → 실행 취소 한 번에 둘 다 */
+function logUse(d,min,ck,note){
+  var id=uid(),day=today(),at=hm(),m=Math.max(1,Math.round(min||d.min)),early=earlyNote(d);   /* 기록하기 전에 계산 */
+  var cv=ck?{id:ck.id||uid(),day:day,at:at,s:clone(ck.s),memo:str(ck.memo),photos:clone(ck.photos||{}),dev:d.id,log:id}:null;
+  op(function(x){if(!byId(x.log,id))x.log.push({id:id,dev:d.id,day:day,at:at,min:m});
+      if(cv&&!byId(x.checks,cv.id))x.checks.push(clone(cv));return x},
+    {msg:"✓ '"+d.name+"' 했어요 ("+m+"분)"+(cv?" · 📊 컨디션도 남겼어요":"")+(early?" · "+early:"")+(note?" · "+note:""),canUndo:true});
+  return id;
+}
+function delLog(l){var dv=findDev(S.data,l.dev);op(function(x){x.log=without(x.log,l.id);return x},{msg:"기록을 지웠어요"+(dv?" ("+dv.name+")":""),canUndo:true})}
+function setOn(d,on){op(function(x){var y=findDev(x,d.id);if(y)y.on=on;return x},{msg:on?"'"+d.name+"' 다시 추천할게요":"'"+d.name+"'은 추천에서 뺐어요 (기기 탭에 그대로 있어요)",canUndo:true})}
+function removeDev(d){op(function(x){x.devices=without(x.devices,d.id);return x},{msg:"'"+d.name+"'을 지웠어요 (기록은 남아요)",canUndo:true})}
+function swap(d){skipAdd(d.id);render();say("'"+d.name+"'은 오늘 건너뛸게요")}
+function setPer(n){op(function(x){x.prefs.per=n;return x},{msg:"시간대마다 "+n+"개씩 추천할게요"})}
+/* 🗑 두 번 누르기 (4초 안) */
+function armDelete(d){if(S.delArm===d.id){S.delArm=null;removeDev(d);return}S.delArm=d.id;render();setTimeout(function(){if(S.delArm===d.id){S.delArm=null;render()}},4000)}
+/* 넣기 · 고치기 */
+function openForm(id){
+  var d=id==="new"?null:findDev(S.data,id);
+  S.form=d?d.id:"new";
+  S.f=d?{area:d.area,part:d.part,slot:d.slot,min:d.min,every:d.every,guides:clone(d.guides)}:{area:"face",part:"",slot:"pm",min:10,every:0,guides:[]};
+  var v={fN:"name",fK:"kind",fP:"place",fC:"charge",fT:"tip",fL:"link",fX:"needs",fW:"warn"};
+  Object.keys(v).forEach(function(k){$(k).value=d?d[v[k]]:""});$("fG").checked=!!(d&&d.energy);
+  $("fV").dataset.for="";S.tab="dev";render();
+  setTimeout(function(){$("formSect").scrollIntoView({block:"start",behavior:"smooth"});$("fN").focus()},30);
+}
+function closeForm(){S.form=null;S.f=null;render()}
+function readGuides(){
+  var L=[];$("fV").querySelectorAll(".grow2").forEach(function(r){var l=str(r.querySelector(".gl").value),u=str(r.querySelector(".gu").value);if(u)L.push({l:l||"영상",u:u})});return L;
+}
+function saveForm(){
+  var name=str($("fN").value);if(!name){say("이름을 적어 주세요");$("fN").focus();return}
+  var g=readGuides();if(g.some(function(x){return !isUrl(x.u)})){say("영상 · 링크 주소는 https:// 로 시작해야 해요");return}
+  var link=str($("fL").value);if(link&&!isUrl(link)){say("제품 페이지 주소는 https:// 로 시작해야 해요");return}
+  var f=S.f,isNew=S.form==="new",id=isNew?uid():S.form,old=isNew?null:findDev(S.data,id);
+  var v={id:id,name:name,kind:str($("fK").value),area:f.area,part:f.part,slot:f.slot,min:f.min,est:!!(old&&old.est&&old.min===f.min),
+    place:str($("fP").value),charge:$("fC").value,tip:str($("fT").value),guides:g,link:link,every:f.every,
+    energy:$("fG").checked,warn:str($("fW").value),needs:str($("fX").value),on:old?old.on:true};
+  S.form=null;S.f=null;
+  op(function(x){upsert(x.devices,v,isNew);return x},{msg:isNew?"'"+name+"'을 넣었어요":"'"+name+"'을 고쳤어요",canUndo:true});   /* 고치는 중 다른 기기에서 지웠으면 되살리지 않음 */
+}
+
+/* =====================================================================
+   11. 동작: 💊 영양제 — 한 번 눌러 '먹었어요' (다시 누르면 취소)
+   ===================================================================== */
+function takenToday(){var td=today(),o={};S.data.takes.forEach(function(t){if(t.day===td)o[t.sup]=t.at||"✓"});return o}
+function toggleTake(s){
+  var td=today(),had=S.data.takes.filter(function(t){return t.sup===s.id&&t.day===td}).map(function(t){return t.id});
+  if(had.length){op(function(x){x.takes=x.takes.filter(function(t){return had.indexOf(t.id)<0});return x},{msg:"'"+s.name+"' 체크를 풀었어요",canUndo:true});return}
+  var id=uid(),at=hm();   /* 밖에서 미리 (GitHub 최신본에 다시 적용해도 같게) */
+  op(function(x){if(!x.takes.some(function(t){return t.sup===s.id&&t.day===td}))x.takes.push({id:id,sup:s.id,day:td,at:at});return x},{msg:"💊 '"+s.name+"' 먹었어요 ("+at+")",canUndo:true});
+}
+function saveSupp(old,D){
+  var name=str(D.name);if(!name){say("영양제 이름을 적어 주세요");return}
+  var cnt=Math.round(+D.count)||0;if(D.count!==""&&(cnt<1||cnt>999)){say("한 통 개수는 1~999 사이 숫자로 적어 주세요");return}
+  var v={id:old?old.id:uid(),name:name,timing:D.timing,benefit:str(D.benefit),count:cnt,per:+D.per||1,start:cnt?(isDate(D.start)?D.start:today()):"",on:true};S.sform=null;S.sdraft=null;
+  op(function(x){upsert(x.supps,v);return x},{msg:old?"'"+name+"'을 고쳤어요":"💊 '"+name+"'을 넣었어요",canUndo:true});
+}
+/* --- 한 통: 다 떨어지는 날 = 시작일 + 한 통 개수 ÷ 하루 개수 (먹었어요 체크를 빼먹어도 날짜로 셈 → 일찍 알려 주는 쪽) --- */
+function suppEndDay(s,from){var st=from||s.start;return s.count&&st?addDays(st,Math.floor(s.count/s.per)):""}   /* from: 새 통이면 오늘 */
+function suppLeft(s){return nbSuppEnd(s)}   /* 남은 날 (다섯 앱 공통 블록과 같은 계산 · 앱 바 🌿 숫자) · 안 적었으면 null */
+function suppLow(s){var d=suppLeft(s);return s.on&&d!==null&&d<=7}   /* 곧 떨어짐 (7일 안 · 앱 바 숫자와 같은 기준) */
+function stockText(s){var d=suppLeft(s);if(d===null)return "";return d<=0?"📦 다 떨어짐?":"📦 D-"+d+" · "+md(suppEndDay(s))+"쯤"}
+function newBottle(s){var td=today();
+  op(function(x){var y=byId(x.supps,s.id);if(y)y.start=td;return x},{msg:"🔄 '"+s.name+"' 새 통 시작 — "+md(suppEndDay(s,td))+"쯤 다 떨어져요",canUndo:true})}
+function delSupp(s){op(function(x){x.supps=without(x.supps,s.id);return x},{msg:"'"+s.name+"'을 지웠어요 (먹은 기록은 남아요)",canUndo:true})}
+function openSuppForm(id){S.sform=S.sform===id?null:id;S.sdraft=null;render();setTimeout(function(){var i=document.querySelector(".supp-form .sname-in");if(i)i.focus()},30)}
+
+/* =====================================================================
+   12. 동작: 📊 컨디션 · 사진
+   - 컨디션은 선택: ▶ 창에서 펼쳤을 때 · 기록 탭 '+ 컨디션 남기기' · 일요일 알림. 안 누른 점수는 저장 안 함(기본값 없음)
+   - 사진은 비공개 저장소 wellness-photos/<컨디션id>-face|front|back.webp 에 한 장씩 (공개 저장소면 안 올림)
+   ===================================================================== */
+function newCk(){return{s:{},memo:"",ph:{},photos:{}}}   /* ph: 고른 사진(아직 안 올림) · photos: 올린 파일 이름 */
+function ckHas(c){return scored(c)||!!str(c.memo)||Object.keys(c.ph||{}).length>0}
+function addCheck(ck,note){
+  var v={id:ck.id,day:today(),at:hm(),s:clone(ck.s),memo:str(ck.memo),photos:clone(ck.photos||{}),dev:"",log:""};
+  op(function(x){if(!byId(x.checks,v.id))x.checks.push(clone(v));return x},{msg:"📊 컨디션을 남겼어요"+(note?" · "+note:""),canUndo:true});
+}
+function delCheck(c){op(function(x){x.checks=without(x.checks,c.id);return x},{msg:"컨디션 기록을 지웠어요",canUndo:true});photoNames(c).forEach(photoGC)}
+/* 사진: 640px · WebP(안 되면 JPEG) */
+var PH={},PRIV=null;   /* 받아 둔 사진 · 저장소 비공개 여부 */
+function photoMode(){return synced()?"github":"off"}
+function shrinkPhoto(file){return new Promise(function(res,rej){
+  var u=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){try{
+    var sc=Math.min(1,PHMAX/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*sc)),h=Math.max(1,Math.round(img.height*sc)),cv=document.createElement("canvas");
+    cv.width=w;cv.height=h;cv.getContext("2d").drawImage(img,0,0,w,h);URL.revokeObjectURL(u);
+    var dt=cv.toDataURL("image/webp",0.72),ext="webp";if(dt.indexOf("data:image/webp")!==0){dt=cv.toDataURL("image/jpeg",0.8);ext="jpg"}
+    res({data:dt,ext:ext,kb:Math.max(1,Math.round(dt.length*0.75/1024))})}catch(e){rej(e)}};
+  img.onerror=function(){URL.revokeObjectURL(u);rej(new Error("img"))};img.src=u;
+})}
+async function repoPrivate(){
+  if(PRIV!==null)return PRIV;
+  var r=await fetch(repoUrl(),{headers:hdr(),cache:"no-store"});
+  if(!r.ok)throw new Error(String(r.status));PRIV=(await r.json()).private===true;return PRIV;
+}
+/* 저장 전에 고른 사진부터 한 장씩 올림 → 알림에 덧붙일 말(실패 이유)을 돌려줌 */
+function withPhoto(ck){
+  var ks=PHKINDS.map(function(p){return p.k}).filter(function(k){return ck.ph&&ck.ph[k]}),mode=photoMode();ck.photos={};
+  if(!ks.length)return Promise.resolve("");
+  function nm(k){return ck.id+"-"+k+"."+ck.ph[k].ext}
+  if(mode==="mem"){ks.forEach(function(k){PH[nm(k)]=ck.ph[k].data;ck.photos[k]=nm(k)});return Promise.resolve("")}
+  if(mode!=="github")return Promise.resolve("사진은 GitHub 연결 후에 남길 수 있어요");
+  say("📷 사진 "+ks.length+"장 올리는 중…");
+  return repoPrivate().then(function(p){
+    if(!p)throw new Error("public");
+    var fail=0;
+    return ks.reduce(function(prev,k){return prev.then(function(){
+      return ghPut(PHDIR+nm(k),ck.ph[k].data.split(",")[1],null,"Add wellness photo")
+        .then(function(r){if(!r.ok)throw new Error(String(r.status));PH[nm(k)]=ck.ph[k].data;ck.photos[k]=nm(k)}).catch(function(e){fail++;vsSeen(e&&e.message)});
+    })},Promise.resolve()).then(function(){return !fail?"":fail===ks.length?"사진은 못 올렸어요":"사진 "+fail+"장은 못 올렸어요"});
+  }).catch(function(e){ck.photos={};if(e&&e.message!=="public")vsSeen(e.message);return e&&e.message==="public"?"공개 저장소라 사진은 올리지 않았어요":"사진은 못 올렸어요"});
+}
+function getPhoto(name){
+  if(PH[name])return Promise.resolve(PH[name]);
+  if(photoMode()!=="github")return Promise.reject(new Error("off"));
+  return ghGet(PHDIR+name).then(function(j){if(!j)throw new Error("404");
+    var d="data:image/"+(/\.jpg$/.test(name)?"jpeg":"webp")+";base64,"+String(j.content||"").replace(/\s/g,"");PH[name]=d;return d});
+}
+/* 지운 컨디션의 사진: 실행 취소 시간(9초)이 지나도 아무 기록도 안 쓰면 저장소에서도 지움 */
+function photoGC(name){setTimeout(function(){
+  if(S.data.checks.some(function(x){return photoNames(x).indexOf(name)>=0})||photoMode()!=="github")return;
+  ghGet(PHDIR+name).then(function(j){if(j&&j.sha)return ghDelete(PHDIR+name,j.sha,"Remove wellness photo")}).then(function(){delete PH[name]}).catch(function(){});
+},9000)}
+/* 따로 여는 컨디션 창 */
+var CK=null;
+function openCheck(){CK=newCk();$("ckKick").textContent="CHECK · "+mdw(today());ckForm($("ckBody"),CK);showModal("ckSheet",true);setTimeout(function(){$("ckSave").focus()},30)}
+function closeCheck(){CK=null;showModal("ckSheet",false)}
+function saveCheckSheet(){
+  if(!CK)return;if(!ckHas(CK)){say("점수 · 메모 · 사진 중 하나는 남겨 주세요");return}
+  var ck=CK;ck.id=uid();closeCheck();
+  withPhoto(ck).then(function(note){if(ckSaved(ck))addCheck(ck,note);else say(note||"남길 내용이 없어요")});
+}
+
+/* =====================================================================
+   13. ▶ 하는 중 — 타이머 · 요령 · 창 안 유튜브 · 컨디션(접힘) · 끝 소리 · 진동
+   ===================================================================== */
+var SES=null,SES_T=null,WAKE=null;
+function sesDev(){return SES?findDev(S.data,SES.id):null}
+function openSheet(d){
+  SES={id:d.id,total:d.min*60,left:d.min*60,run:false,used:0,t0:0,ck:newCk(),ckOpen:false};
+  $("shCk").textContent="";paintCk();
+  renderSheet();showModal("sheet",true);
+  setTimeout(function(){$("shGo").focus()},30);
+}
+function closeSheet(){stopTick();stopEmbed();SES=null;showModal("sheet",false);relWake()}
+function sheetDone(){
+  var d=sesDev();if(!d){closeSheet();return}
+  var used=SES.used>=30?Math.ceil(SES.used/60-0.05):d.min,ck=SES.ckOpen&&ckHas(SES.ck)?SES.ck:null;   /* 펼쳐서 뭔가 남겼을 때만 컨디션도 */
+  closeSheet();
+  if(!ck){logUse(d,used);return}
+  ck.id=uid();withPhoto(ck).then(function(note){logUse(d,used,ckSaved(ck)?ck:null,note)});
+}
+function renderSheet(){
+  var d=sesDev();if(!d){closeSheet();return}
+  $("shIco").textContent=icoOf(d);
+  $("shKind").textContent=[areaOf(d.area).label,d.kind,slotOf(d.slot).label].filter(Boolean).join(" · ");
+  $("shName").textContent=d.name;
+  noteBox($("shTip"),d.tip?"💡 "+d.tip:"");noteBox($("shWarn"),d.warn?"⚠ "+d.warn:"");
+  renderGuides(d);renderSheetNote(d);
+  $("shDone").classList.remove("pulse");
+  paintTimer();
+}
+function noteBox(box,text){box.textContent="";box.hidden=!text;if(text)box.appendChild(el("span",null,text))}
+/* 영상: 유튜브는 이 창 안에서 · 다른 링크는 새 창 · 유튜브 검색 · 없으면 저장해 두기 */
+function renderGuides(d){
+  var G=$("shGuides");G.textContent="";stopEmbed();
+  d.guides.forEach(function(g,i){var y=ytId(g.u);
+    if(y){var b=btn("gbtn","▶ "+g.l,function(){toggleEmbed(i,g,y)});b.dataset.vi=String(i);G.appendChild(b)}
+    else G.appendChild(linkBtn("gbtn","↗ "+g.l,g.u))});
+  G.appendChild(linkBtn("gbtn ghost","🔎 유튜브에서 '"+d.name+" 사용법' 찾기",ytSearch(d)));
+  if(!d.guides.length)G.appendChild(btn("gbtn ghost","✎ 영상 저장해 두기",function(){closeSheet();openForm(d.id)}));
+}
+/* 위쪽 한 줄: 📅 할 차례 · ⏳ 일찍 · ⚡ 에너지 */
+function renderSheetNote(d){
+  var N=$("shNote"),a=avail(d),early=earlyNote(d),due=isDue(d),nt="";
+  if(due)nt="📅 할 차례예요 ("+everyLabel(d.every)+")";
+  else if(early)nt="⏳ "+early+(a.next?" · "+md(a.next)+"부터 추천해요":"");
+  else if(!a.ok&&a.why)nt="⚡ "+a.why+" — 에너지 기기는 하루 하나를 권해요";
+  N.textContent=nt;N.hidden=!nt;N.className="snote"+(due?" due":"");
+}
+/* 타이머 */
+function fmt(sec){sec=Math.max(0,Math.ceil(sec));return pad2(Math.floor(sec/60))+":"+pad2(sec%60)}
+function stopTick(){clearInterval(SES_T);SES_T=null}
+function tick(){
+  if(!SES||!SES.run)return;
+  var now=Date.now(),dt=(now-SES.t0)/1000;SES.t0=now;SES.left-=dt;SES.used+=dt;
+  if(SES.left<=0){SES.left=0;SES.run=false;stopTick();relWake();ding();$("shDone").classList.add("pulse")}
+  paintTimer();
+}
+function toggleRun(){
+  if(!SES)return;
+  if(SES.run){SES.run=false;stopTick();relWake()}
+  else{if(SES.left<=0)SES.left=SES.total;SES.run=true;SES.t0=Date.now();SES_T=setInterval(tick,250);getWake();unlockAudio()}
+  paintTimer();
+}
+function addMin(n){if(!SES)return;SES.total=Math.max(60,SES.total+n*60);SES.left=Math.max(0,SES.left+n*60);if(n>0&&SES.left<60)SES.left=60;paintTimer()}
+function paintTimer(){
+  if(!SES)return;
+  $("shTime").textContent=fmt(SES.left);
+  $("shBar").style.width=(SES.total?(1-SES.left/SES.total)*100:0)+"%";
+  $("shGo").textContent=SES.run?"⏸ 잠깐 멈춤":SES.left<=0?"↺ 다시":SES.left<SES.total?"▶ 이어서":"▶ 시작";
+}
+/* 창 안 유튜브 (타이머는 그대로 · 닫으면 멈춤) */
+function stopEmbed(){var F=$("shEmbedFrame");if(F.getAttribute("src")&&F.getAttribute("src")!=="about:blank")F.src="about:blank";F.dataset.i="";$("shEmbed").hidden=true;
+  $("shGuides").querySelectorAll(".gbtn.on").forEach(function(b){b.classList.remove("on")})}
+function toggleEmbed(i,g,y){
+  var F=$("shEmbedFrame"),was=!$("shEmbed").hidden&&F.dataset.i===String(i);stopEmbed();if(was)return;
+  F.dataset.i=String(i);F.src="https://www.youtube-nocookie.com/embed/"+y+"?autoplay=1&rel=0&playsinline=1";
+  $("shEmbedTitle").textContent="▶ "+g.l;$("shEmbedExt").href=g.u;$("shEmbed").hidden=false;
+  var b=$("shGuides").querySelector('[data-vi="'+i+'"]');if(b)b.classList.add("on");
+}
+/* 접힌 '컨디션 · 사진도 남기기' */
+function paintCk(){if(!SES)return;var B=$("shCk"),T=$("shCkT");B.hidden=!SES.ckOpen;T.setAttribute("aria-expanded",SES.ckOpen?"true":"false");
+  T.textContent=SES.ckOpen?"📊 컨디션 · 사진 접기 ▴":"📊 컨디션 · 사진도 남기기 (선택) ▾";if(SES.ckOpen&&!B.childNodes.length)ckForm(B,SES.ck)}
+/* 끝 소리 · 진동 (눌러서 시작한 뒤라 노션 안에서도 울림) */
+var AC=null;
+function unlockAudio(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state==="suspended")AC.resume()}catch(e){}}
+function ding(){
+  try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
+  try{if(AC)[0,0.28,0.56].forEach(function(t){var o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.frequency.value=880;g.gain.setValueAtTime(0.0001,s);
+    g.gain.exponentialRampToValueAtTime(0.25,s+0.02);g.gain.exponentialRampToValueAtTime(0.0001,s+0.22);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+0.24)})}catch(e){}
+  say("⏰ 끝났어요! '다 했어요'를 눌러 기록해요");
+}
+/* 타이머 도는 동안 화면 안 꺼지게 (되는 브라우저만) */
+function getWake(){try{if(navigator.wakeLock&&!WAKE)navigator.wakeLock.request("screen").then(function(w){WAKE=w},function(){})}catch(e){}}
+function relWake(){try{if(WAKE){WAKE.release();WAKE=null}}catch(e){}}
+
+/* =====================================================================
+   14. 화면 공통
+   ===================================================================== */
+function render(){buildIX();renderTabs();renderToday();renderDev();renderForm();renderLog();if(SES&&!$("sheet").hidden&&!sesDev())closeSheet()}
+function openTab(t){if(S.tab!==t){S.tab=t;if(t!=="dev"&&S.form){S.form=null;S.f=null}}render();window.scrollTo(0,0)}
+function renderTabs(){
+  var t=planTotals(planToday()),mcnt=S.data.log.filter(function(x){return x.day.slice(0,7)===IX.mon}).length;
+  $("count").textContent=S.data.devices.length;
+  Object.keys(TABS).forEach(function(k){$(TABS[k]).className="tab"+(S.tab===k?" on":"")});
+  $("mT").textContent=t.tot?t.done+"/"+t.tot:"–";
+  $("mD").textContent=S.data.devices.length+"개";
+  $("mL").textContent=mcnt?"이번 달 "+mcnt+"회":"–";
+  $("vToday").hidden=S.tab!=="today";$("vDev").hidden=S.tab!=="dev";$("vLog").hidden=S.tab!=="log";
+}
+/* 열린 창 (하는 중 · 컨디션): 하나라도 열려 있으면 뒤 화면 스크롤 막기 */
+function showModal(id,on){$(id).hidden=!on;document.body.classList.toggle("noscroll",!$("sheet").hidden||!$("ckSheet").hidden)}
+/* 기기 한 줄 · 카드에 같이 쓰는 조각 */
+function lastText(d){var L=IX.last[d.id];return L?"마지막 "+ago(L):"아직 기록 없음"}
+function tagx(text,cls){return el("span","tagx"+(cls?" "+cls:""),text)}
+function needsText(ni,d,suffix){return "🧴 "+d.needs+(ni.found?" "+ni.n+suffix:" — Cosmetic Vault 에 없어요")}
+
+/* =====================================================================
+   15. 화면: ☀️ 오늘
+   ===================================================================== */
+function renderToday(){
+  if(S.tab!=="today")return;
+  var P=planToday(),t=planTotals(P),td=today();
+  $("tKick").textContent="TODAY · "+mdw(td);
+  $("tTitle").textContent=!S.data.devices.length?"기기를 넣어 주세요":t.done&&t.done>=t.tot?"오늘 할 건 다 했어요 👏":"오늘 할 것";
+  var pr=$("tProg");pr.textContent="";
+  if(t.tot){var sk=streak();add(pr,[bar("pbar",Math.round(t.done/t.tot*100)+"%"),el("div","pmeta",t.tot+"개 중 "+t.done+"개"+(sk>1?" · 🔥 "+sk+"일째":""))])}
+  renderCkCall();renderSupps();
+  var box=$("slots");box.textContent="";
+  if(!S.data.devices.length){
+    var ab=btn("add","+ 기기 넣기",function(){openForm("new")});ab.style.marginTop="12px";
+    box.appendChild(add(el("div","empty"),[el("div",null,"아직 기기가 없어요."),
+      el("div",null,synced()?"GitHub 의 wellness.json 을 받아오는 중이거나 비어 있어요.":"⚙ 에서 GitHub 를 연결하면 저장해 둔 기기 목록이 들어와요."),ab]));
+    return;
+  }
+  var cur=nowSlot();
+  SLOTS.forEach(function(s){if(s.id!=="noon"||hasSlot("noon"))box.appendChild(slotBox(s,P[s.id],s.id===cur))});   /* 점심은 기기가 있을 때만 */
+}
+function slotBox(s,p,isNow){
+  var sec=el("div","slot"+(isNow?" now":"")),n=p.done.length+p.todo.length;
+  sec.appendChild(add(el("div","shd"),[el("span","sn",s.icon+" "+s.label),isNow?el("span","snow","지금"):null,el("span","scnt",n?p.done.length+"/"+n:"")]));
+  if(!n&&!p.rest.length){sec.appendChild(el("div","hint sempty","이 시간대 기기가 없어요"));return sec}
+  if(!n)sec.appendChild(el("div","hint sempty","오늘 추천할 게 없어요 (간격 · 에너지 기기 하루 하나)"));
+  p.done.forEach(function(d){sec.appendChild(todayRow(d,true))});
+  p.todo.forEach(function(d){sec.appendChild(todayRow(d,false))});
+  if(p.rest.length){   /* + 더 하기: 이 시간대의 다른 기기 */
+    var open=!!S.more[s.id];
+    sec.appendChild(btn("more",open?"접기 ▴":"+ 더 하기 ("+p.rest.length+") ▾",function(){S.more[s.id]=!open;render()}));
+    if(open)sec.appendChild(add(el("div","mlist"),p.rest.map(restRow)));
+  }
+  return sec;
+}
+function todayRow(d,isDone){
+  var row=el("div","item trow"+(isDone?" done":"")),tx=el("div","txt"),m=el("div","d"),ia=el("div","iacts");
+  if(isDone)m.appendChild(el("span","okd","✓ "+(IX.todayAt[d.id]||"")+" · "+IX.today[d.id]+"분"));
+  else add(m,[el("span",null,"⏱ "+d.min+"분"),el("span",null,lastText(d)),isDue(d)?tagx("📅 할 차례","due"):null]);
+  if(d.energy)m.appendChild(tagx("⚡ 에너지"));
+  add(tx,[el("div","t",d.name),m]);
+  if(!isDone){var ni=needsInfo(d);if(ni)tx.appendChild(el("div","d2"+(ni.n?"":" warnt"),needsText(ni,d,"개")))}
+  if(isDone)mbtn(ia,"▶ 한 번 더","",function(){openSheet(d)});
+  else{mbtn(ia,"▶ 시작","acc",function(){openSheet(d)});mbtn(ia,"✓ 했어요","",function(){logUse(d,d.min)});mbtn(ia,"↻ 다른 거","",function(){swap(d)})}
+  return add(row,[el("div","ico",icoOf(d)),tx,ia]);
+}
+function restRow(d){
+  var row=el("div","item trow rest"),a=avail(d),m=el("div","d"),ia=el("div","iacts");
+  m.appendChild(el("span",null,"⏱ "+d.min+"분"));
+  if(!d.on)m.appendChild(el("span",null,"💤 추천 꺼짐"));
+  else if(!a.ok)m.appendChild(tagx(a.next?"⏳ "+md(a.next)+"부터":"⚡ "+a.why));
+  else if(skipList().indexOf(d.id)>=0)m.appendChild(el("span",null,"오늘 건너뜀"));
+  else m.appendChild(el("span",null,lastText(d)));
+  if(d.on&&a.ok&&isDue(d))m.appendChild(tagx("📅 할 차례","due"));
+  mbtn(ia,"▶ 시작","",function(){openSheet(d)});mbtn(ia,"✓ 했어요","",function(){logUse(d,d.min)});
+  return add(row,[el("div","ico",icoOf(d)),add(el("div","txt"),[el("div","t",d.name),m]),ia]);
+}
+/* 오늘 탭 위 알림: 일요일 · 이번 주 컨디션이 없으면 / 매달 1~7일 · 이번 달 사진이 없으면 (사진은 GitHub 연결했을 때만) */
+function renderCkCall(){
+  var B=$("tCk"),td=today(),mon=td.slice(0,7),L=[];B.textContent="";
+  var recent=S.data.checks.some(function(c){var n=daysBetween(c.day,td);return n>=0&&n<=6});
+  if(new Date().getDay()===0&&S.data.devices.length&&!recent)L.push(["🗓 일요일이에요 — 이번 주 컨디션, 4번만 눌러 남겨 볼까요?","📊 남기기"]);
+  var photoThisMonth=S.data.checks.some(function(c){return c.day.slice(0,7)===mon&&photoNames(c).length>0});
+  if(+td.slice(8)<=7&&photoMode()!=="off"&&!photoThisMonth)L.push(["📷 이번 달 사진 — 얼굴 · 앞가슴 · 등, 지난달과 같은 곳 · 같은 빛에서 찍어 둘까요?","📷 남기기"]);
+  B.hidden=!L.length;
+  L.forEach(function(x){B.appendChild(add(el("div","ckline"),[el("span",null,x[0]),btn("add small2",x[1],openCheck)]))});
+}
+/* 💊 영양제 카드 */
+function renderSupps(){
+  var B=$("tSupp"),L=S.data.supps,tk=takenToday(),on=L.filter(function(s){return s.on}),dn=on.filter(function(s){return tk[s.id]}).length;B.textContent="";
+  var h=el("div","st","💊 영양제");if(on.length)h.appendChild(el("span","hint2"," "+dn+"/"+on.length));
+  var ac=add(el("div","supp-acts"),[L.length?btn("soft small",S.smng?"완료":"관리",function(){S.smng=!S.smng;S.sform=null;render()}):null,btn("soft small","+ 영양제",function(){openSuppForm("new")})]);
+  B.appendChild(add(el("div","supp-hd"),[add(el("div"),[el("div","kicker","INNER BEAUTY"),h]),ac]));
+  if(S.sform)B.appendChild(suppForm());
+  if(!L.length){if(!S.sform)B.appendChild(el("div","hint","먹는 영양제를 넣어 두면 여기서 한 번 눌러 '먹었어요'를 남길 수 있어요."));return}
+  var G=el("div","supp-grid");
+  TIMINGS.forEach(function(tm){L.filter(function(s){return s.timing===tm&&(s.on||S.smng)}).forEach(function(s){G.appendChild(suppCard(s,!!tk[s.id],tk[s.id]))})});
+  B.appendChild(G);
+  renderLowStock(B,L);
+}
+/* 곧 떨어지는 것 (7일 안): 새 통을 샀으면 한 번 눌러 다시 셈 */
+function renderLowStock(B,L){
+  L.filter(suppLow).forEach(function(s){var d=suppLeft(s);
+    B.appendChild(add(el("div","slow"),[el("span",null,"📦 "+s.name+(d<=0?" — 다 떨어졌을 거예요":" 곧 떨어져요 (D-"+d+" · "+md(suppEndDay(s))+")")),btn("soft small","🔄 새 통 시작",function(){newBottle(s)},s.name+" 새 통 시작")]))});
+}
+function suppCard(s,taken,at){
+  var c=el(S.smng?"div":"button","scard"+(taken?" taken":""));
+  if(!S.smng){c.type="button";c.setAttribute("aria-pressed",taken?"true":"false");c.onclick=function(){toggleTake(s)}}
+  var st=stockText(s),sd=suppLeft(s);
+  add(c,[add(el("div","stop"),[el("span",null,s.timing),el("span","sst",taken?"✓ "+at:"안 먹음")]),el("div","sname",s.name),s.benefit?el("div","sben",s.benefit):null,
+    st?el("div","sstock"+(sd<=7?" low":""),st):null]);
+  if(S.smng){var ia=el("div","sacts");mbtn(ia,"✎ 고치기","",function(){openSuppForm(s.id)}).setAttribute("aria-label",s.name+" 고치기");
+    if(s.count)mbtn(ia,"🔄 새 통","",function(){newBottle(s)}).setAttribute("aria-label",s.name+" 새 통 시작");
+    mbtn(ia,"🗑","warn",function(){delSupp(s)}).setAttribute("aria-label",s.name+" 지우기");c.appendChild(ia)}
+  return c;
+}
+function suppForm(){   /* 다시 그려져도 쓰던 글자는 S.sdraft 에 */
+  var old=S.sform==="new"?null:findSupp(S.sform);
+  if(!S.sdraft||S.sdraft.for!==S.sform)S.sdraft={for:S.sform,timing:old?old.timing:"아침 식후",name:old?old.name:"",benefit:old?old.benefit:"",
+    count:old&&old.count?String(old.count):"",per:old?old.per:1,start:old&&old.start?old.start:today()};
+  var D=S.sdraft,sel=document.createElement("select"),n=el("input","sname-in"),b=el("input"),save1=function(){saveSupp(old,D)};
+  TIMINGS.forEach(function(t){sel.appendChild(new Option(t,t))});sel.value=D.timing;sel.setAttribute("aria-label","먹는 때");sel.onchange=function(){D.timing=sel.value};
+  n.placeholder="이름 (예: 유산균)";n.value=D.name;n.maxLength=60;n.oninput=function(){D.name=n.value};
+  b.placeholder="기대 효과 (선택 · 예: 장 건강)";b.value=D.benefit;b.maxLength=60;b.oninput=function(){D.benefit=b.value};
+  n.onkeydown=b.onkeydown=function(e){if(e.key==="Enter")save1()};
+  var r=add(el("div","row"),[btn("add grow",old?"고치기":"넣기",save1),btn("soft","취소",function(){S.sform=null;S.sdraft=null;render()})]);
+  return add(el("div","supp-form"),[sel,n,b,stockInputs(D),el("div","hint2 shelp","한 통 개수를 적으면 다 떨어지기 7일 전에 알려 줘요 (앱 바 🌿 숫자도)"),r]);
+}
+/* 한 통 개수 (선택) · 하루 몇 개 · 그 통 시작일 → 다 떨어지는 날 */
+function stockInputs(D){
+  var cn=el("input","scount");cn.type="number";cn.min="1";cn.max="999";cn.inputMode="numeric";cn.placeholder="한 통 개수 (선택 · 예: 60)";cn.value=D.count;cn.oninput=function(){D.count=cn.value.trim()};
+  var pr=document.createElement("select");[1,2,3,4].forEach(function(k){pr.appendChild(new Option("하루 "+k+"개",k))});pr.value=String(D.per);pr.setAttribute("aria-label","하루 몇 개");pr.onchange=function(){D.per=+pr.value};
+  var sd=el("input","sstart");sd.type="date";sd.value=D.start;sd.max=today();sd.setAttribute("aria-label","이 통 시작한 날");sd.onchange=function(){D.start=sd.value};
+  return add(el("div","srow"),[cn,pr,sd]);
+}
+
+/* =====================================================================
+   16. 화면: 🧰 기기 · 넣기/고치기
+   ===================================================================== */
+function devFilters(){
+  var D=S.data.devices,L=[{id:"all",label:"전체 "+D.length}];
+  AREAS.forEach(function(a){var n=D.filter(function(d){return d.area===a.id}).length;if(n)L.push({id:"a:"+a.id,label:a.icon+" "+a.label+" "+n})});
+  SLOTS.forEach(function(s){var n=D.filter(function(d){return d.slot===s.id}).length;if(n)L.push({id:"s:"+s.id,label:s.icon+" "+s.label+" "+n})});
+  var off=D.filter(function(d){return !d.on}).length;if(off)L.push({id:"off",label:"💤 추천 꺼짐 "+off});
+  return L;
+}
+function filterArea(){return S.df.indexOf("a:")===0?S.df.slice(2):""}
+function devShown(){
+  var f=S.df,m=S.q?matcher(S.q):null;
+  return S.data.devices.filter(function(d){
+    if(m&&!(m(d.name)||m(d.kind)||m(d.place)||m(d.tip)||m(d.part)))return false;
+    if(S.dp&&d.part!==S.dp)return false;
+    if(f==="all")return true;if(f==="off")return !d.on;
+    if(f.indexOf("a:")===0)return d.area===f.slice(2);if(f.indexOf("s:")===0)return d.slot===f.slice(2);return true;
+  });
+}
+function renderDev(){
+  if(S.tab!=="dev")return;
+  $("qClear").hidden=!S.q;
+  chipRow($("dFilter"),devFilters(),function(it){return it.id===S.df},function(it){S.df=it.id;S.dp="";render()});
+  renderPartChips();
+  var L=$("dList"),shown=devShown();L.textContent="";
+  if(!shown.length){L.appendChild(el("div","empty",S.data.devices.length?"찾는 기기가 없어요":"아직 기기가 없어요. '+ 기기 넣기'로 넣어 주세요."));return}
+  AREAS.forEach(function(a){
+    var G=shown.filter(function(d){return d.area===a.id});if(!G.length)return;
+    L.appendChild(el("div","sublabel",a.icon+" "+a.label+" · "+a.name+" "+G.length));
+    G.forEach(function(d){L.appendChild(devCard(d))});
+  });
+}
+/* FACE · BODY 를 고르면 아래 줄에 부위 칩 (그 부위 기기가 있을 때만) */
+function renderPartChips(){
+  var ar=filterArea(),PB=$("dPart"),pc={};
+  if(ar)S.data.devices.forEach(function(d){if(d.area===ar&&d.part)pc[d.part]=(pc[d.part]||0)+1});
+  var ps=ar?PARTS[ar].filter(function(p){return pc[p]}):[];PB.hidden=!ps.length;
+  if(ps.length)chipRow(PB,[{id:"",label:"부위 전체"}].concat(ps.map(function(p){return{id:p,label:p+" "+pc[p]}})),function(it){return it.id===S.dp},function(it){S.dp=it.id;render()});
+}
+function devCard(d){
+  var row=el("div","item wrap"+(d.on?"":" off")),tx=el("div","txt"),opened=!!S.open[d.id],nx=nextDay(d),ni=needsInfo(d);
+  var m=add(el("div","d"),[d.part?el("span","part",d.part):null,d.kind?el("span",null,d.kind):null,
+    el("span",null,slotOf(d.slot).icon+" "+slotOf(d.slot).label),el("span",null,"⏱ "+d.min+"분"+(d.est?" (기본값)":""))]);
+  var m2=add(el("div","d"),[el("span",null,lastText(d)+(IX.cnt[d.id]?" · 이번 달 "+IX.cnt[d.id]+"회":"")),
+    !d.on?tagx("💤 추천 꺼짐"):nx&&nx>today()?tagx("⏳ "+md(nx)+"부터"):null,   /* 오늘 했어도 다음 날짜 */
+    d.every?el("span",null,"🔁 "+everyLabel(d.every)):null,d.on&&isDue(d)?tagx("📅 할 차례","due"):null,d.energy?tagx("⚡ 에너지"):null]);
+  add(tx,[el("div","t",d.name),m,m2,d.place?el("div","d2","📍 "+d.place):null]);
+  if(ni){var nl=el("a","d2 link"+(ni.n?"":" warnt"),needsText(ni,d,"개 남음"));nl.href="cosmetic.html?q="+encodeURIComponent(d.needs);tx.appendChild(nl)}
+  if(opened)devDetail(d,tx);
+  var mo=btn("more",opened?"접기 ▴":"자세히 ▾"+(d.guides.length?" · 영상 "+d.guides.length:""),function(){S.open[d.id]=!opened;render()});
+  mo.setAttribute("aria-expanded",opened?"true":"false");tx.appendChild(mo);
+  var ia=el("div","iacts");
+  mbtn(ia,"▶ 시작","acc",function(){openSheet(d)});
+  mbtn(ia,"✓ 했어요","",function(){logUse(d,d.min)});
+  mbtn(ia,"✎ 고치기","",function(){openForm(d.id)});
+  mbtn(ia,d.on?"💤 추천 끄기":"🔔 추천 켜기","",function(){setOn(d,!d.on)});
+  mbtn(ia,S.delArm===d.id?"정말 지울까요?":"🗑","warn",function(){armDelete(d)}).setAttribute("aria-label",d.name+" 지우기");
+  return add(row,[el("div","ico",icoOf(d)),tx,ia]);
+}
+/* 자세히: 요령 · 주의 · 충전 · 영상 · 유튜브 검색 · 제품 페이지 */
+function devDetail(d,tx){
+  if(d.tip)tx.appendChild(el("div","memo ","💡 "+d.tip));
+  if(d.warn)tx.appendChild(el("div","memo warnline","⚠ "+d.warn));
+  if(d.charge)tx.appendChild(el("div","memo ","🔋 "+d.charge));
+  tx.appendChild(add(el("div","glist"),d.guides.map(function(g){return linkBtn("gbtn","▶ "+g.l,g.u)})
+    .concat([linkBtn("gbtn ghost","🔎 유튜브에서 찾기",ytSearch(d)),d.link?linkBtn("gbtn ghost","🔗 제품 페이지",d.link):null])));
+}
+/* 넣기 · 고치기 칸 */
+function renderForm(){
+  var F=$("formSect");F.hidden=!S.form||S.tab!=="dev";$("openAdd").hidden=!!S.form;
+  if(!S.form)return;
+  var isNew=S.form==="new",f=S.f;
+  F.className="sect fform"+(isNew?"":" fedit");
+  $("fKick").textContent=isNew?"NEW":"EDIT";$("fTitle").textContent=isNew?"새 기기 넣기":"기기 고치기";$("fSave").textContent=isNew?"넣기":"고치기";
+  function pick(box,items,key,toggle,after){chipRow($(box),items,function(it){return it.id===f[key]},function(it){f[key]=toggle&&f[key]===it.id?"":it.id;if(after)after();renderForm()})}
+  pick("fA",AREAS.map(function(a){return{id:a.id,label:a.icon+" "+a.label+" "+a.name}}),"area",false,function(){if(PARTS[f.area].indexOf(f.part)<0)f.part=""});
+  pick("fPt",PARTS[f.area].map(function(p){return{id:p,label:p}}),"part",true);   /* 선택 · 다시 누르면 취소 */
+  pick("fS",SLOTS.map(function(s){return{id:s.id,label:s.icon+" "+s.label}}),"slot");
+  var mins=MINS.slice();if(mins.indexOf(f.min)<0){mins.push(f.min);mins.sort(function(a,b){return a-b})}
+  pick("fM",mins.map(function(n){return{id:n,label:n+"분"}}),"min");
+  pick("fE",EVERY.map(function(e){return{id:e.v,label:e.label}}),"every");
+  renderHomeDrawers();
+  var V=$("fV");   /* 영상 줄: 칸을 열 때 한 번만 채움 */
+  if(V.dataset.for!==S.form){V.dataset.for=S.form;V.textContent="";(f.guides.length?f.guides:[{l:"",u:""}]).forEach(addGuideRow)}
+}
+/* Home Vault 서랍에서 보관 위치 고르기 */
+function renderHomeDrawers(){
+  var sel=$("fHv");sel.textContent="";sel.hidden=!(HOMEZ&&HOMEZ.length);if(sel.hidden)return;
+  sel.appendChild(new Option("🏠 Home Vault 서랍에서 고르기",""));
+  HOMEZ.forEach(function(z){if(!z||!Array.isArray(z.boxes)||!z.boxes.length)return;var g=document.createElement("optgroup");g.label=z.name;
+    z.boxes.forEach(function(b){g.appendChild(new Option(b.name,zShort(z.name)+" · "+b.name))});sel.appendChild(g)});
+}
+function addGuideRow(g){
+  var r=el("div","row grow2"),l=el("input","gl"),u=el("input","gu");
+  l.placeholder="부위 · 이름 (예: 턱선)";l.value=g.l||"";u.placeholder="https://youtu.be/…";u.value=g.u||"";u.inputMode="url";
+  $("fV").appendChild(add(r,[l,u,btn("soft small","✕",function(){r.remove()},"이 영상 줄 지우기")]));
+}
+
+/* =====================================================================
+   17. 화면: 📊 기록
+   ===================================================================== */
+function monthOf(){return S.lm||today().slice(0,7)}
+function moveMonth(n){var p=monthOf().split("-"),t=new Date(+p[0],+p[1]-1+n,1);S.lm=t.getFullYear()+"-"+pad2(t.getMonth()+1);S.lday="";render()}
+function renderLog(){
+  if(S.tab!=="log")return;
+  var mon=monthOf(),p=mon.split("-"),y=+p[0],mo=+p[1],L=S.data.log.filter(function(x){return x.day.slice(0,7)===mon});
+  $("lTitle").textContent=(y!==new Date().getFullYear()?y+"년 ":"")+mo+"월 기록";
+  $("lNext").disabled=mon>=today().slice(0,7);
+  var mins=0,days={},by={};L.forEach(function(x){mins+=x.min;days[x.day]=(days[x.day]||0)+1;by[x.dev]=(by[x.dev]||0)+1});
+  renderLogStats(L.length,mins,Object.keys(days).length);
+  renderCalendar(y,mo,days);
+  renderByDevice(by);
+  renderIdle();
+  renderRecent();
+  renderReport();
+}
+function renderLogStats(n,mins,dayN){
+  var st=$("lStats");st.textContent="";
+  [["횟수",n+"회"],["시간",mins>=60?Math.floor(mins/60)+"시간 "+(mins%60)+"분":mins+"분"],["기록한 날",dayN+"일"],["연속",streak()+"일"]].forEach(function(a){
+    st.appendChild(add(el("div","stat"),[el("span",null,a[0]),el("b",null,a[1])]))});
+}
+/* 달력 (일요일 시작) · 진하기 = 그날 횟수 · 점 = 컨디션 남긴 날 */
+function renderCalendar(y,mo,days){
+  var C=$("lCal"),first=new Date(y,mo-1,1),nd=new Date(y,mo,0).getDate(),td=today(),ckd={};C.textContent="";
+  S.data.checks.forEach(function(c){ckd[c.day]=1});
+  "일월화수목금토".split("").forEach(function(w){C.appendChild(el("div","cw",w))});
+  for(var i=0;i<first.getDay();i++)C.appendChild(el("div","cd blank"));
+  for(var dd=1;dd<=nd;dd++)(function(dd){
+    var iso=y+"-"+pad2(mo)+"-"+pad2(dd),n=days[iso]||0;
+    var b=btn("cd lv"+Math.min(3,n)+(iso===td?" td":"")+(S.lday===iso?" sel":"")+(ckd[iso]?" ck":""),String(dd),function(){S.lday=S.lday===iso?"":iso;render()},mo+"월 "+dd+"일 "+n+"회");
+    b.disabled=iso>td;C.appendChild(b);
+  })(dd);
+}
+function renderByDevice(by){
+  var B=$("lBy"),ids=Object.keys(by).sort(function(a,b){return by[b]-by[a]}),mx=ids.length?by[ids[0]]:1;B.textContent="";
+  if(!ids.length)B.appendChild(el("div","hint","이 달 기록이 아직 없어요"));
+  ids.forEach(function(id){var bb=el("span","bb"),bi=el("i");bi.style.width=Math.round(by[id]/mx*100)+"%";bb.appendChild(bi);
+    B.appendChild(add(el("div","brow"),[el("span","bn",devLabel(id)),bb,el("b",null,by[id]+"회")]))});
+}
+/* 30일 넘게 안 쓴 기기 — 한 번도 안 쓴 기기는 기록을 시작하고 30일이 지난 뒤부터 (처음부터 전부 뜨지 않게) */
+function renderIdle(){
+  var I=$("lIdle"),td=today(),first=S.data.log.reduce(function(m,x){return !m||x.day<m?x.day:m},""),never=!!first&&daysBetween(first,td)>IDLE;I.textContent="";
+  var idle=S.data.devices.filter(function(d){var l=IX.last[d.id];return d.on&&(l?daysBetween(l,td)>IDLE:never)});
+  $("lIdleSect").hidden=!idle.length;
+  idle.forEach(function(d){I.appendChild(add(el("div","irow"),[el("span",null,icoOf(d)+" "+d.name),el("span","hint",IX.last[d.id]?ago(IX.last[d.id]):"아직 기록 없음"),
+    btn("mchip","💤 끄기",function(){setOn(d,false)})]))});
+}
+/* 최근 기록 (달력에서 고른 날이면 그날만) */
+function renderRecent(){
+  var R=$("lRecent");R.textContent="";
+  var rec=(S.lday?S.data.log.filter(function(x){return x.day===S.lday}):S.data.log.slice()).sort(function(a,b){return (b.day+b.at)<(a.day+a.at)?-1:1}).slice(0,S.lday?50:30);
+  if(S.lday)R.appendChild(el("div","hint",mdw(S.lday)+" 기록 · 다시 누르면 전체"));
+  if(!rec.length)R.appendChild(el("div","hint","기록이 없어요"));
+  rec.forEach(function(x){R.appendChild(add(el("div","irow"),[el("span",null,devLabel(x.dev)),el("span","hint",md(x.day)+" "+x.at+" · "+x.min+"분"),
+    btn("mchip","✕",function(){delLog(x)},"이 기록 지우기")]))});
+}
+/* 컨디션 변화: 기간 안 처음 몇 번 평균 ↔ 최근 몇 번 평균 (한 번씩만 비교하지 않음 · '증명'이 아니라 '기록상') */
+function periodRange(p){var td=today(),y=td.slice(0,4);
+  if(p==="1W")return[addDays(td,-6),td];if(p==="1M")return[addDays(td,-29),td];if(p==="H1")return[y+"-01-01",y+"-06-30"];if(p==="H2")return[y+"-07-01",y+"-12-31"];return[addDays(td,-364),td]}
+function inRange(day,R){return day>=R[0]&&day<=R[1]}
+function renderReport(){
+  chipRow($("rPer"),PERIODS,function(it){return it.id===S.rp},function(it){S.rp=it.id;render()});
+  var R=periodRange(S.rp),C=S.data.checks.filter(function(c){return inRange(c.day,R)}).sort(byTime);
+  var ups=renderMetrics(C);
+  renderChart();
+  renderInsight(C,R,ups);
+  renderCheckList();
+  renderSnap(R);
+}
+function renderMetrics(C){
+  var M=$("rMet"),ups=[];M.textContent="";
+  METRICS.forEach(function(m){
+    var v=C.map(function(c){return c.s[m.k]}).filter(Boolean),card=el("div","mcard"),top=el("div","mtop");top.appendChild(el("span",null,m.label));card.appendChild(top);
+    if(v.length>=2){
+      var k=Math.max(1,Math.min(3,Math.floor(v.length/2))),a=r1(avgOf(v.slice(0,k))),b=r1(avgOf(v.slice(-k))),df=r1(b-a);
+      top.appendChild(el("span","mdiff"+(df<0?" down":""),df>0?"▲ "+df.toFixed(1):df<0?"▼ "+(-df).toFixed(1):"유지"));
+      add(card,[add(el("div","mval",b.toFixed(1)),[el("small",null," / 5 · 처음 "+a.toFixed(1))]),bar("mbar",(b/5*100)+"%")]);
+      if(df>=0.5)ups.push(m.sh+" +"+df.toFixed(1));
+    }else card.appendChild(add(el("div","mval",v.length?v[0].toFixed(1):"–"),[el("small",null,v.length?" / 5 · 한 번 더 남기면 비교":" 아직 없음")]));
+    M.appendChild(card);
+  });
+  return ups;
+}
+/* 최근 12개월 평균 (달마다 네 점수 평균) */
+function renderChart(){
+  var Ch=$("rChart"),t=new Date();Ch.textContent="";Ch.hidden=!S.data.checks.length;if(Ch.hidden)return;
+  for(var i=11;i>=0;i--){
+    var dt=new Date(t.getFullYear(),t.getMonth()-i,1),ym=dt.getFullYear()+"-"+pad2(dt.getMonth()+1),vals=[];
+    S.data.checks.forEach(function(c){if(c.day.slice(0,7)===ym)METRICS.forEach(function(m){if(c.s[m.k])vals.push(c.s[m.k])})});
+    var av=vals.length?r1(avgOf(vals)):0,col=el("div","ycol"),bb=el("div","ybar"+(av>=4?" hi":""));
+    col.title=ym+" 평균 "+(av?av.toFixed(1):"없음");bb.style.height=(av?Math.max(8,Math.round(av/5*58)):4)+"px";
+    Ch.appendChild(add(col,[el("b",null,av?av.toFixed(1):""),bb,el("span",null,(dt.getMonth()+1)+"월")]));
+  }
+}
+function renderInsight(C,R,ups){
+  var I=$("rIns");
+  if(C.length<4){I.textContent="📊 이 기간 컨디션 기록 "+C.length+"번 — "+(4-C.length)+"번 더 남기면 변화를 보여줄게요. 일주일에 한 번이면 충분해요.";return}
+  var cnt={},topId="";S.data.log.forEach(function(l){if(inRange(l.day,R)){cnt[l.dev]=(cnt[l.dev]||0)+1;if(!topId||cnt[l.dev]>cnt[topId])topId=l.dev}});
+  var td=topId?findDev(S.data,topId):null;
+  I.textContent=(ups.length?"🌿 기록상 "+ups.join(" · ")+" 올랐어요.":"🌿 큰 변화 없이 비슷하게 유지되고 있어요.")+(td?" 이 기간 가장 많이 한 건 '"+td.name+"'("+cnt[topId]+"회)예요.":"")+" 체감 점수라 참고용으로 봐 주세요.";
+}
+/* 컨디션 기록 (달력에서 고른 날 또는 최근 5개) */
+function renderCheckList(){
+  var Ls=$("rList");Ls.textContent="";
+  var cl=(S.lday?S.data.checks.filter(function(c){return c.day===S.lday}):S.data.checks.slice()).sort(byTime).reverse().slice(0,S.lday?20:5);
+  if(cl.length)Ls.appendChild(el("div","sublabel",S.lday?md(S.lday)+" 컨디션":"최근 컨디션"));
+  cl.forEach(function(c){
+    var dv=c.dev?findDev(S.data,c.dev):null,pk=PHKINDS.filter(function(p){return c.photos[p.k]}).map(function(p){return p.label});
+    var tx=[scoreText(c),pk.length?"📷 "+pk.join("·"):"",c.memo?"— "+c.memo:""].filter(Boolean).join(" ");
+    Ls.appendChild(add(el("div","irow"),[add(el("span"),[el("b",null,mdw(c.day)+(dv?" · "+dv.name:"")),tx?el("div","hint",tx):null]),btn("mchip","✕",function(){delCheck(c)},"이 컨디션 기록 지우기")]));
+  });
+}
+/* 전후 스냅: 기간 안 사진 중 처음 ↔ 최근 · 얼굴 · 앞가슴 · 등 따로 · 기본은 흐리게 (회사 · 노션 화면 대비) */
+function renderSnap(R){
+  var B=$("rSnap"),K=$("rSnapK"),E=$("snapEye"),inR=S.data.checks.filter(function(c){return inRange(c.day,R)}),cnt={},any=0;B.textContent="";
+  PHKINDS.forEach(function(p){cnt[p.k]=inR.filter(function(c){return c.photos[p.k]}).length;any+=cnt[p.k]});
+  K.hidden=!any;E.hidden=!any;E.textContent=S.eye?"🙈 가리기":"👁 사진 보기";
+  if(!any){
+    B.appendChild(el("div","hint snapempty",photoMode()==="off"?"GitHub(비공개 저장소)에 연결하면 사진을 남겨 처음 · 최근을 나란히 볼 수 있어요.":"이 기간 사진이 없어요. 한 달에 한 번, 같은 곳 · 같은 빛에서 찍어 두면 여기서 나란히 비교돼요."));
+    if(photoMode()!=="off")B.appendChild(btn("soft small","📷 스냅 남기기",openCheck));return;
+  }
+  chipRow(K,PHKINDS.map(function(p){return{id:p.k,label:p.label+" "+cnt[p.k]}}),function(it){return it.id===S.sk},function(it){S.sk=it.id;renderSnap(R)});
+  var kd=phKind(S.sk),P=inR.filter(function(c){return c.photos[kd.k]}).sort(byTime);
+  if(!P.length){add(B,[el("div","hint snapempty","이 기간 "+kd.label+" 사진이 없어요 · "+kd.tip),btn("soft small","📷 "+kd.label+" 사진 남기기",openCheck)]);return}
+  (P.length>1?[P[0],P[P.length-1]]:[P[0]]).forEach(function(c,i){B.appendChild(snapBox(c,kd,i>0,R))});
+  if(P.length===1)B.appendChild(el("div","hint snapempty",kd.label+" 사진을 한 장 더 남기면 처음 · 최근을 나란히 보여줘요"));
+}
+function phKind(k){return PHKINDS.filter(function(p){return p.k===k})[0]||PHKINDS[0]}
+function snapBox(c,kd,isAfter,R){
+  var im=el("div","snap-img"+(S.eye?"":" blur")),ld=el("span",null,"불러오는 중…"),sc=scoreText(c),when=(isAfter?"최근":"처음");
+  add(im,[el("span","snap-badge"+(isAfter?" after":""),when+" · "+md(c.day)),ld]);
+  if(!S.eye){im.setAttribute("role","button");im.setAttribute("aria-label","사진 보기");im.onclick=function(){S.eye=true;renderSnap(R)}}
+  getPhoto(c.photos[kd.k]).then(function(d){var g=el("img");g.alt=kd.label+" "+when+" "+md(c.day);g.src=d;ld.remove();im.appendChild(g)},function(){ld.textContent="사진을 못 불러왔어요"});
+  return add(el("div","snap-box"),[im,add(el("div","snap-meta"),[el("b",null,mdw(c.day)),sc?el("div","hint",sc):null,c.memo?el("div","hint",c.memo):null])]);
+}
+/* 컨디션 입력 칸 (▶ 창 안 · 컨디션 창 같이 씀): 점수 4줄 · 메모 · 사진 세 칸 */
+function ckForm(box,st){
+  box.textContent="";
+  METRICS.forEach(function(m){box.appendChild(scoreRow(m,st))});
+  var memo=el("input","ckmemo");memo.placeholder="한 줄 메모 (선택) — 예: 어깨가 내려가고 표정이 편해짐";memo.value=st.memo;memo.maxLength=300;memo.oninput=function(){st.memo=memo.value};
+  box.appendChild(memo);
+  var pr=el("div","ckph");
+  if(photoMode()==="off")pr.appendChild(el("span","hint","📷 사진은 GitHub(비공개 저장소)에 연결하면 남길 수 있어요"));
+  else add(pr,[el("div","ckphh","📷 사진 (선택) — 한 달에 한 번, 같은 곳 · 같은 빛 · 같은 자세로"),add(el("div","phgrid"),PHKINDS.map(function(p){return photoTile(p,st)}))]);
+  box.appendChild(pr);
+}
+function scoreRow(m,st){   /* 1~5 · 다시 누르면 취소 */
+  var c=el("div","ckchips");
+  [1,2,3,4,5].forEach(function(v){c.appendChild(btn("chip"+(st.s[m.k]===v?" on":""),String(v),function(){
+    st.s[m.k]=st.s[m.k]===v?0:v;c.querySelectorAll(".chip").forEach(function(x,i){x.className="chip"+(st.s[m.k]===i+1?" on":"")})},m.label+" "+v+"점"))});
+  return add(el("div","ckrow"),[add(el("div","ckh"),[el("b",null,m.label),el("span",null,"1 "+m.lo+" → 5 "+m.hi)]),c]);
+}
+function photoTile(p,st){   /* 사진 한 칸: 눌러서 고르기 · ✕ 로 빼기 */
+  var t=el("label","phtile"+(st.ph[p.k]?" has":"")),inp=document.createElement("input"),im=el("img"),tip=el("span","phtip",st.ph[p.k]?st.ph[p.k].kb+"KB":p.tip);
+  inp.type="file";inp.accept="image/*";inp.hidden=true;inp.dataset.k=p.k;inp.setAttribute("aria-label",p.label+" 사진 고르기");
+  im.alt=p.label+" 사진";im.hidden=!st.ph[p.k];if(st.ph[p.k])im.src=st.ph[p.k].data;
+  var x=btn("phx","✕",function(e){e.preventDefault();e.stopPropagation();delete st.ph[p.k];im.hidden=x.hidden=true;t.classList.remove("has");tip.textContent=p.tip},p.label+" 사진 빼기");x.hidden=!st.ph[p.k];
+  inp.onchange=function(){var f=inp.files&&inp.files[0];inp.value="";if(!f)return;tip.textContent="줄이는 중…";
+    shrinkPhoto(f).then(function(ph){st.ph[p.k]=ph;im.src=ph.data;im.hidden=x.hidden=false;t.classList.add("has");tip.textContent=ph.kb+"KB"},function(){tip.textContent="못 읽었어요"})};
+  return add(t,[inp,im,el("span","phcap",p.label),tip,x]);
+}
+
+/* =====================================================================
+   18. 설정 · 글꼴 · 화면 크기 · 백업
+   ===================================================================== */
+function toggleTheme(){
+  var dark=document.documentElement.getAttribute("data-theme")==="dark"||(!S.theme&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  S.theme=dark?"light":"dark";document.documentElement.setAttribute("data-theme",S.theme);save();uiSave();
+}
+function markChips(attr,isOn){document.querySelectorAll("["+attr+"]").forEach(function(b){b.className="chip"+(isOn(b)?" on":"")})}
+function applyFont(){var f=FONTS[S.font]||FONTS.noto,r=document.documentElement.style;r.setProperty("--body",f.body);r.setProperty("--title",f.title);markChips("data-f",function(b){return b.dataset.f===S.font})}
+function applyZoom(){$("mainCard").style.zoom=S.zoom;markChips("data-z",function(b){return +b.dataset.z===S.zoom})}
+function renderPer(){chipRow($("gPer"),[1,2,3].map(function(n){return{id:n,label:n+"개"}}),function(it){return it.id===S.data.prefs.per},function(it){setPer(it.id);renderPer()})}
+function openCfg(){$("gu").value=CFG.user;$("gr").value=CFG.repo;$("gt").value=CFG.token;renderPer();$("cfg").classList.toggle("show")}
+function saveConnection(){
+  CFG={user:cleanName($("gu").value),repo:cleanName($("gr").value),token:cleanTok($("gt").value)};$("gu").value=CFG.user;$("gr").value=CFG.repo;$("gt").value=CFG.token;saveCfg();
+  if(!synced()){setDot("off");say("세 칸을 모두 채워 주세요");return}
+  op(function(d){return d});pull();$("cfg").classList.remove("show");
+}
+function disconnect(){CFG={user:"",repo:"",token:""};saveCfg();$("gu").value=$("gr").value=$("gt").value="";setDot("off");say("이 기기에서 연결을 해제했어요 (다른 앱도 함께 해제돼요)")}
+function backupText(){return JSON.stringify({app:"wellness-vault",version:1,savedAt:new Date().toISOString(),data:S.data},null,1)}
+function readBackup(text){var o=JSON.parse(text),d=o&&o.data?o.data:o;if(!d||!Array.isArray(d.devices))throw new Error("not");return norm(d)}
+function armRestore(d,label){S.bkData=d;S.bkArm=true;$("bkRestore").textContent="정말 복원할까요? (기기 "+d.devices.length+"개 · 기록 "+d.log.length+"개) 한 번 더 누르기";say(label+" 확인했어요. 지금 데이터가 이 백업으로 바뀌어요")}
+function doRestore(){var d=S.bkData;S.bkArm=false;S.bkData=null;$("bkRestore").textContent="붙여넣기로 복원";op(function(){return clone(d)},{msg:"백업에서 복원했어요",canUndo:true})}
+function downloadBackup(){
+  try{var t=backupText(),u=URL.createObjectURL(new Blob([t],{type:"application/json"})),a=document.createElement("a");
+    a.href=u;a.download="wellness-vault-"+today()+".json";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},500);
+    say("백업 파일을 저장했어요 (노션 안에서는 막힐 수 있어요 → 그땐 '복사')")}catch(e){say("여기서는 파일 저장이 안 돼요. '복사'를 써 주세요")}
+}
+function copyBackup(){var t=backupText();$("bkBox").value=t;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say("백업 내용을 복사했어요")},function(){say("복사 실패 — 칸의 글자를 직접 복사해 주세요")})}
+function restoreFromBox(){
+  if(S.bkArm&&S.bkData){doRestore();return}
+  var v=$("bkBox").value.trim();if(!v){say("백업 글자를 칸에 붙여넣어 주세요");return}
+  try{armRestore(readBackup(v),"붙여넣은 백업")}catch(e){say("Wellness Vault 백업 형식이 아니에요")}
+}
+function restoreFromFile(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{$("bkBox").value=String(r.result);armRestore(readBackup(String(r.result)),"'"+f.name+"' 파일")}catch(e){say("Wellness Vault 백업 파일이 아니에요")}};r.readAsText(f);inp.value=""}
+
+/* =====================================================================
+   19. 버튼 연결
+   ===================================================================== */
+function onBackdrop(id,fn){$(id).onclick=function(e){if(e.target===this)fn()}}
+/* 탭 · 검색 */
+Object.keys(TABS).forEach(function(k){$(TABS[k]).onclick=function(){openTab(k)}});
+$("q").oninput=function(){S.q=this.value.trim();render()};
+$("qClear").onclick=function(){S.q="";$("q").value="";render();$("q").focus()};
+/* 기기 넣기 · 고치기 */
+$("openAdd").onclick=function(){openForm("new")};
+$("fSave").onclick=saveForm;$("fCancel").onclick=closeForm;
+$("fVadd").onclick=function(){addGuideRow({})};
+$("fN").onkeydown=function(e){if(e.key==="Enter")saveForm()};
+$("fHv").onchange=function(){if(this.value){$("fP").value=this.value;this.value=""}};
+/* 기록 · 컨디션 · 스냅 */
+$("lPrev").onclick=function(){moveMonth(-1)};$("lNext").onclick=function(){moveMonth(1)};
+$("ckOpen").onclick=openCheck;$("ckClose").onclick=closeCheck;$("ckSave").onclick=saveCheckSheet;onBackdrop("ckSheet",closeCheck);
+$("snapEye").onclick=function(){S.eye=!S.eye;render()};   /* 사진 보이기 · 가리기 (이 화면에서만, 새로 열면 다시 가림) */
+/* ▶ 하는 중 */
+$("shClose").onclick=closeSheet;$("shGo").onclick=toggleRun;$("shDone").onclick=sheetDone;
+$("shMinus").onclick=function(){addMin(-1)};$("shPlus").onclick=function(){addMin(1)};
+$("shCkT").onclick=function(){if(!SES)return;SES.ckOpen=!SES.ckOpen;paintCk()};
+onBackdrop("sheet",function(){if(!(SES&&SES.run))closeSheet()});   /* 타이머 도는 중엔 바깥을 눌러도 안 닫힘 */
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!$("ckSheet").hidden)closeCheck();else if(!$("sheet").hidden)closeSheet()});
+/* 설정 · 백업 */
+$("bCfg").onclick=openCfg;
+$("gshow").onclick=function(){var i=$("gt");i.type=i.type==="password"?"text":"password"};
+$("gtheme").onclick=toggleTheme;
+$("gsave").onclick=saveConnection;$("gout").onclick=disconnect;
+document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){S.font=b.dataset.f;save();uiSave();applyFont()}});
+document.querySelectorAll("[data-z]").forEach(function(b){b.onclick=function(){S.zoom=+b.dataset.z;save();uiSave();applyZoom()}});
+$("bkDown").onclick=downloadBackup;$("bkCopy").onclick=copyBackup;$("bkRestore").onclick=restoreFromBox;
+$("bkFile").onchange=function(){restoreFromFile(this)};
+/* 다른 앱에 갔다가 돌아오면 최신 내용 · 날짜가 바뀌었으면 오늘 추천도 새로 */
+document.addEventListener("visibilitychange",function(){if(!document.hidden){pull();render();if(SES&&SES.run){WAKE=null;getWake()}}});
+
+/* =====================================================================
+   다섯 앱 공통 — 화면 설정 함께 쓰기 · 앱 바 숫자 · 앱 바 가운데 맞추기 · 🔎 다섯 앱 검색 · 🔌 연결 점검
+   Clean Quest · Link Vault · Home Vault · Cosmetic Vault · Wellness Vault 다섯 파일에 똑같은 코드 (고칠 땐 다섯 곳 같이)
+   다섯 앱이 같은 주소(yunsaera.github.io/link-vault)라서 서로의 '이 기기 저장소'를 바로 읽을 수 있음
+   ===================================================================== */
+/* 테마 · 글꼴 · 화면 크기: 한 앱에서 바꾸면 다섯 앱 모두 (vault:ui) */
+function uiLoad(){try{var u=JSON.parse(localStorage.getItem("vault:ui")||"null");if(u){if(typeof u.theme==="string")S.theme=u.theme;if(u.font)S.font=u.font;if(u.zoom)S.zoom=+u.zoom}}catch(e){}}
+function uiSave(){try{localStorage.setItem("vault:ui",JSON.stringify({theme:S.theme,font:S.font,zoom:S.zoom}))}catch(e){}}
+function uiApply(){var r=document.documentElement;if(S.theme)r.setAttribute("data-theme",S.theme);else r.removeAttribute("data-theme");applyFont();applyZoom()}
+/* 앱 바 숫자: 🏠 식품 3일 안 · 지남 / 🧴 화장품 30일 안 · 지남 / 🌿 간격 기기 할 차례 + 영양제 7일 안에 떨어짐 (각 앱과 같은 기준, 지금 앱은 빼고) */
+function nbDays(x){if(typeof x!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x))return null;var p=x.split("-"),t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.round((new Date(+p[0],+p[1]-1,+p[2])-t)/864e5)}
+function nbLS(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}   /* 이 기기 저장소 JSON (없거나 깨졌으면 null) */
+function nbRead(k){var p=nbLS(k);return p&&p.data?p.data:null}   /* 각 앱 저장 {data} 의 data */
+function nbIso(t){return t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2)}
+/* 화장품 실제 기한: 유통기한 vs 개봉한 날 + 개봉 후 개월 (쟁여둔 건 유통기한만) 중 빠른 날 */
+function nbCosDays(x){
+  var e=x.expiry||"",p="";
+  if(x.status!=="stock"&&nbDays(x.opened)!==null&&+x.pao>0){var q=x.opened.split("-"),t=new Date(+q[0],+q[1]-1+(+x.pao),1),last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(+q[2],last));p=nbIso(t)}
+  return nbDays(p&&(!e||p<e)?p:e);
+}
+/* 영양제 다 떨어지는 날까지 남은 날 (시작일 + 한 통 개수 ÷ 하루 개수) · 안 적었으면 null */
+function nbSuppEnd(s){if(!s||!(+s.count>0)||!(+s.per>0)||nbDays(s.start)===null)return null;var p=s.start.split("-");return nbDays(nbIso(new Date(+p[0],+p[1]-1,+p[2]+Math.floor(+s.count/+s.per))))}
+function nbWell(w){
+  var td=nbIso(new Date()),last={},n=0;
+  (Array.isArray(w.log)?w.log:[]).forEach(function(l){if(l&&l.dev&&typeof l.day==="string"&&(!last[l.dev]||l.day>last[l.dev]))last[l.dev]=l.day});
+  w.devices.forEach(function(d){if(!d||d.on===false||!(+d.every>0)||!last[d.id]||last[d.id]===td)return;var g=nbDays(last[d.id]);if(g!==null&&-g>=+d.every)n++});
+  (Array.isArray(w.supps)?w.supps:[]).forEach(function(s){var e=nbSuppEnd(s);if(s&&s.on!==false&&e!==null&&e<=7)n++});
+  return n;
+}
+function navCounts(){
+  var c={},h=nbRead("homevault:v1"),m=nbRead("cosmeticvault:v1"),w=nbRead("wellnessvault:v1");
+  if(w&&Array.isArray(w.devices))c["wellness.html"]=nbWell(w);
+  if(h&&Array.isArray(h.fridge))c["home.html"]=h.fridge.filter(function(f){var d=f?nbDays(f.exp):null;return d!==null&&d<=3}).length;
+  if(m&&Array.isArray(m.items))c["cosmetic.html"]=m.items.filter(function(x){if(!x||x.status==="used")return false;var d=nbCosDays(x);return d!==null&&d<=30}).length;
+  return c;
+}
+function navBadges(){
+  var c=navCounts();
+  document.querySelectorAll(".appnav a").forEach(function(a){
+    var old=a.querySelector(".nb");if(old)a.removeChild(old);
+    var n=c[a.getAttribute("href")];if(!n||a.classList.contains("on"))return;
+    var b=document.createElement("span");b.className="nb";b.textContent=n>9?"9+":String(n);a.setAttribute("title",(a.getAttribute("href")==="wellness.html"?"할 차례 · 영양제 챙길 것 ":"기한 챙길 것 ")+n+"개");a.appendChild(b);
+  });
+  navFit();
+}
+/* 앱 바가 옆으로 밀릴 만큼 좁으면 지금 앱을 가운데로 */
+function navFit(){var n=document.querySelector(".appnav"),o=n&&n.querySelector("a.on");if(!o||n.scrollWidth<=n.clientWidth+1)return;
+  n.scrollLeft+=o.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-o.offsetWidth)/2}
+window.addEventListener("resize",navFit);
+/* 다른 탭 · 같은 노션 페이지의 다른 블록에서 바꾸면 바로 따라감 */
+window.addEventListener("storage",function(e){if(e.key==="vault:ui"){uiLoad();uiApply()}navBadges()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)navBadges()});
+/* =====================================================================
+   🔑 토큰 지킴이 · 저장 못 한 변경 지키기 (다섯 앱 공통)
+   - GitHub 저장이 실패하면 (토큰 만료 401 · 인터넷 끊김 …) 바꾸기 전 모습(base)을 이 기기에 기억 → "vault:pend:앱"
+     다시 연결되면 GitHub 최신본에 '이 기기에서 바꾼 것만' 합쳐서 올림 (다른 기기에서 바꾼 것도 그대로)
+   - 토큰 만료일은 config.json 의 tokens[].expires 로 알림 (GitHub 은 브라우저에 만료일을 알려주지 않음)
+   - 각 앱이 부르는 것: vsInit(시작) · vsSeen(오류 코드) · vsFail(저장 실패) · vsHold(저장 성공 결과 받기 전)
+   ===================================================================== */
+var VS={app:"",cfg:null,rec:null,recovering:false,auth:0,code:"",tokens:null};   /* auth: 0 모름 · 1 정상 · -1 거부(401) */
+var VS_TOKEN_PAGE="https://github.com/settings/personal-access-tokens";
+
+/* --- 3-way 병합: base(바꾸기 전) · m(이 기기) · t(GitHub 최신) --- */
+function vJ(x){return x===undefined?"\u0000":JSON.stringify(x)}
+function vSame(a,b){return vJ(a)===vJ(b)}
+function vObj(x){return !!x&&typeof x==="object"&&!Array.isArray(x)}
+function vIdList(a){return Array.isArray(a)&&a.every(function(x){return vObj(x)&&x.id!=null&&x.id!==""})}
+function vPrims(a){return Array.isArray(a)&&a.every(function(x){return x===null||typeof x!=="object"})}
+function vMerge(b,m,t){
+  if(vSame(m,b))return t;               /* 이 기기는 안 바꿈 → GitHub 것 */
+  if(vSame(t,b)||vSame(t,m))return m;   /* GitHub 은 안 바뀜 → 이 기기 것 */
+  if(m===undefined)return t;            /* 이 기기는 지웠는데 다른 기기가 고침 → 고친 것 살림 */
+  if(t===undefined)return m;            /* 다른 기기가 지웠는데 이 기기가 고침 → 고친 것 살림 */
+  if(Array.isArray(m)&&Array.isArray(t)){
+    var bl=Array.isArray(b)?b:[];
+    if(vIdList(m)&&vIdList(t)&&vIdList(bl))return vMergeList(bl,m,t);   /* id 있는 목록: 항목마다 */
+    if(vPrims(m)&&vPrims(t)&&vPrims(bl))return vMergeSet(bl,m,t);     /* 날짜 같은 값 목록: 더하고 뺀 것만 */
+    return m;
+  }
+  if(vObj(m)&&vObj(t)){
+    var bo=vObj(b)?b:{},o={},seen=Object.create(null);
+    [m,t,bo].forEach(function(src){Object.keys(src).forEach(function(k){
+      if(seen[k])return;seen[k]=1;var v=vMerge(bo[k],m[k],t[k]);if(v!==undefined)o[k]=v})});
+    return o;
+  }
+  return m;                             /* 같은 칸을 양쪽이 바꿈 → 이 기기 것 */
+}
+function vMergeList(b,m,t){
+  function ix(L){var o=Object.create(null);L.forEach(function(x){o[String(x.id)]=x});return o}
+  var B=ix(b),M=ix(m),ids=[],val=Object.create(null),T=ix(t),prev=null;
+  m.forEach(function(x){var id=String(x.id);if(id in val)return;var v=vMerge(B[id],x,T[id]);val[id]=v;if(v!==undefined)ids.push(id)});
+  /* GitHub 에만 있는 것 (다른 기기가 넣은 것) → 맨 뒤에 붙은 건 맨 뒤로, 나머지는 GitHub 에서 바로 앞 항목 다음에 */
+  var lastK=-1;t.forEach(function(x,i){if(String(x.id) in M)lastK=i});
+  t.forEach(function(x,i){var id=String(x.id);
+    if(!(id in M)&&!(id in val)){var v=vMerge(B[id],undefined,x);val[id]=v;
+      if(v!==undefined){if(i>lastK)ids.push(id);else ids.splice(prev===null?0:ids.indexOf(prev)+1,0,id)}}
+    if(ids.indexOf(id)>=0)prev=id});
+  return ids.map(function(id){return val[id]});
+}
+function vMergeSet(b,m,t){
+  var gone=Object.create(null),seen=Object.create(null),out=[];
+  b.forEach(function(x){if(m.indexOf(x)<0)gone[vJ(x)]=1});
+  t.forEach(function(x){var k=vJ(x);if(!gone[k]&&!seen[k]){seen[k]=1;out.push(x)}});
+  m.forEach(function(x){var k=vJ(x);if(!seen[k]&&b.indexOf(x)<0){seen[k]=1;out.push(x)}});
+  return out;
+}
+
+/* --- 저장 못 한 변경 (이 기기) --- */
+function vsKey(){return "vault:pend:"+VS.app}
+function vsPend(){return nbLS(vsKey())}
+function vsPut(p){try{if(p)localStorage.setItem(vsKey(),JSON.stringify(p));else localStorage.removeItem(vsKey())}catch(e){}}
+/* o = {app, cfg(): 연결 정보, local(): 지금 데이터, run(fn): op 로 보내기, pull(): 다시 받아오기} */
+function vsInit(o){
+  VS.app=o.app;VS.cfg=o.cfg;VS.rec=o;
+  if(/^https?:$/.test(location.protocol))   /* 파일로 열었을 땐 건너뜀 */
+    fetch("config.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null})
+      .then(function(c){VS.tokens=c&&Array.isArray(c.tokens)?c.tokens:[];vsRender()},function(){VS.tokens=[]});
+  window.addEventListener("resize",vsFit);
+  vsRender();
+}
+/* 동기화 오류 코드 (각 앱 errText 가 부름) */
+function vsSeen(code){VS.code=String(code||"");if(VS.code==="401")VS.auth=-1;vsRender()}
+/* 저장 실패: 바꾸기 전 모습을 기억 (이미 있으면 건수만) */
+function vsFail(fn,e,before){
+  var c=String(e&&e.message||"");
+  if(fn&&fn._vsRecover)VS.recovering=false;
+  else if(before!==undefined){
+    var p=vsPend();
+    if(p){p.n=(p.n||0)+1;p.code=c;vsPut(p)}
+    else if(!(VS.rec&&vSame(before,VS.rec.local())))vsPut({base:before,n:1,code:c,at:Date.now()});   /* 바뀐 게 없으면(연결만) 안 셈 */
+  }
+  vsSeen(c);
+}
+/* 저장 · 받아오기 성공 결과를 화면에 쓰기 전에: 저장 못 한 변경이 있으면 쓰지 말고(true) 합쳐 올리기 시작 */
+function vsHold(fn){
+  VS.auth=1;VS.code="";
+  var p=vsPend();
+  if(fn&&fn._vsRecover){VS.recovering=false;if(p){vsPut(null);if(typeof say==="function")say("이 기기에만 있던 변경 "+p.n+"건을 GitHub에 합쳐서 올렸어요")}vsRender();return false}
+  vsRender();
+  if(!p||!VS.rec)return false;
+  if(!VS.recovering){
+    VS.recovering=true;
+    setTimeout(function(){
+      var q=vsPend();if(!q){VS.recovering=false;return}
+      var mine=JSON.parse(JSON.stringify(VS.rec.local())),f=function(r){return vMerge(q.base,mine,r)};
+      f._vsRecover=1;VS.rec.run(f);
+    },0);
+  }
+  return true;
+}
+
+/* --- 알림 띠 --- */
+function vsTok(repo){var r=String(repo||"").toLowerCase();return (VS.tokens||[]).filter(function(t){return t&&String(t.repo||"").toLowerCase()===r})[0]||null}
+function vsWhy(c){
+  if(c==="403")return "토큰 권한이 부족해요 (Contents: Read and write 필요).";
+  if(c==="404")return "아이디 · 저장소 이름, 또는 토큰에 고른 저장소를 확인해 주세요.";
+  if(c==="409"||c==="422")return "다른 기기와 동시에 저장하다 밀렸어요.";
+  if(!c||c==="network"||c==="Failed to fetch"||c==="Load failed")return "인터넷 연결이 불안정했어요.";
+  return "GitHub 저장이 실패했어요 ("+c+").";
+}
+function vsHideKey(t){return "vault:tghide:"+nbIso(new Date())+":"+(t?t.expires:"")}
+function vsMsg(){
+  var c=VS.cfg?VS.cfg():{},conn=!!(c&&c.user&&c.repo&&c.token),p=vsPend(),t=conn?vsTok(c.repo):null,left=t?nbDays(t.expires):null;
+  var keep=p?"저장 못 한 변경 "+p.n+"건은 이 기기에 그대로 있어요. ":"";
+  if(conn&&VS.auth===-1)return{k:"bad",t:"🔑 토큰을 확인해 주세요",
+    x:(left!==null&&left<0?"토큰 만료일("+t.expires+")이 지났어요. ":"토큰이 만료됐거나 다른 토큰이 들어가 있어요. ")+keep+"새 토큰을 넣으면 "+(p?"GitHub 최신본과 합쳐서 자동으로 올라가요.":"바로 다시 저장돼요."),
+    a:[["⚙ 새 토큰 넣기","cfg",1],["토큰 다시 만들기 ↗","link"]]};
+  if(p&&!conn)return{k:"pend",t:"☁ 저장 못 한 변경 "+p.n+"건",x:"GitHub 연결이 끊겨 있어요. ⚙에서 다시 연결하면 GitHub 최신본과 합쳐서 올려요.",a:[["⚙ 연결하기","cfg",1]]};
+  if(p)return{k:"pend",t:"☁ 저장 못 한 변경 "+p.n+"건",x:vsWhy(p.code||VS.code)+" "+keep+"연결되면 GitHub 최신본과 합쳐서 올려요.",a:[["다시 시도","retry",1]]};
+  if(!conn||left===null||left>30)return null;
+  try{if(localStorage.getItem(vsHideKey(t)))return null}catch(e){}
+  if(left<0&&VS.auth===1)return{k:"info",t:"🔑 토큰은 잘 되고 있어요",x:"config.json 의 만료일("+t.expires+")이 지났어요. 새 토큰의 만료일로 고쳐 두면 알림이 정확해져요.",a:[],c:1};
+  if(left<0)return{k:"soon",t:"🔑 토큰 만료일("+t.expires+")이 지났어요",x:"저장이 안 되면 토큰을 다시 만들어 ⚙에 넣어 주세요.",a:[["토큰 다시 만들기 ↗","link",1]],c:1};
+  return{k:"soon",t:"🔑 토큰이 "+(left===0?"오늘":left+"일 뒤")+" 만료돼요 ("+t.expires+")",x:"만료되면 저장이 멈춰요. 미리 다시 만들어서 ⚙에 넣어 두세요.",a:[["토큰 다시 만들기 ↗","link",1]],c:1};
+}
+function vsAct(k){
+  if(k==="cfg"){var c=document.getElementById("cfg"),b=document.getElementById("bCfg");if(c&&b&&!c.classList.contains("show"))b.click();
+    setTimeout(function(){var g=document.getElementById("gt");if(g){g.scrollIntoView({block:"center"});g.focus()}},60)}
+  else if(k==="retry"&&VS.rec&&VS.rec.pull)VS.rec.pull();
+}
+function vsFit(){var n=document.querySelector(".appnav"),b=document.getElementById("vsbar");if(n&&b)b.style.maxWidth=getComputedStyle(n).maxWidth}
+function vsRender(){
+  var nav=document.querySelector(".appnav");if(!nav)return;
+  var bar=document.getElementById("vsbar");
+  if(!bar){bar=document.createElement("div");bar.id="vsbar";bar.className="vsbar";bar.setAttribute("role","status");nav.parentNode.insertBefore(bar,nav.nextSibling)}
+  var m=vsMsg();bar.textContent="";bar.hidden=!m;if(!m)return;
+  bar.className="vsbar "+m.k;vsFit();
+  var tx=document.createElement("div");tx.className="vt";
+  var h=document.createElement("b");h.textContent=m.t;var x=document.createElement("div");x.className="vx";x.textContent=m.x;
+  tx.appendChild(h);tx.appendChild(x);
+  if(m.a.length){var as=document.createElement("div");as.className="va";
+    m.a.forEach(function(a){var e;
+      if(a[1]==="link"){e=document.createElement("a");e.href=VS_TOKEN_PAGE;e.target="_blank";e.rel="noopener"}
+      else{e=document.createElement("button");e.type="button";e.onclick=function(){vsAct(a[1])}}
+      e.textContent=a[0];if(a[2])e.className="pri";as.appendChild(e)});
+    tx.appendChild(as)}
+  bar.appendChild(tx);
+  if(m.c){var cl=document.createElement("button");cl.type="button";cl.className="vc";cl.textContent="✕";cl.setAttribute("aria-label","오늘은 그만 보기");
+    cl.onclick=function(){var c=VS.cfg?VS.cfg():{};try{localStorage.setItem(vsHideKey(vsTok(c.repo)),"1")}catch(e){}vsRender()};bar.appendChild(cl)}
+}
+/* 다른 앱(같은 기기)에서 연결 정보를 고치면 이 앱 띠도 다시 */
+window.addEventListener("storage",function(e){if(e.key&&(/^vault:(pend|tghide)/.test(e.key)||/:cfg$/.test(e.key)))vsRender()});
+/* =====================================================================
+   🔎 다섯 앱 검색 · 🔌 연결 점검 (다섯 앱 공통) — 같은 모양의 덮개 창 두 개
+   - 🔎 앱 바 끝 · Ctrl/⌘+K: 이 기기에 저장된 내용 + (연결돼 있으면) GitHub 최신 home · cosmetic · wellness · cleanup 파일에서 찾음
+     결과를 누르면 그 앱이 그 검색어로 열림 (링크는 주소를 새 창으로)
+   - 🔌 ⚙ 설정의 '🔌 연결 점검': 사이트에 다섯 앱이 올라가 있는지(버전) · 데이터 저장소 파일 · 링크 저장소 · 토큰 만료일을 한 번에 ✓ · ✗
+     읽기만 함 (아무것도 쓰지 않음) · 이 브라우저에 저장된 연결 정보로 확인
+     a. 함께 쓰는 도구 (연결 정보 · GitHub 읽기 · 화면 조각 · 덮개 창)
+     b. 🔎 검색 — 앱마다 찾기 · 그리기
+     c. 🔌 연결 점검 — 사이트 · 데이터 저장소 · 링크 저장소
+     d. 붙이기 (🔎 버튼 · 🔌 버튼 · 단축키)
+   ===================================================================== */
+/* --- a. 함께 쓰는 도구 --- */
+/* 연결 정보 (homevault:cfg · linkvault:cfg) — 아이디 · 저장소 · 토큰이 다 있을 때만 */
+function svCfg(k){var c=nbLS(k);return c&&c.user&&c.repo&&c.token?c:null}
+/* GitHub 읽기만 → {s 상태 (인터넷이 끊기면 0), j 응답} · path 가 비면 저장소 정보 */
+function svGet(c,path){
+  return fetch("https://api.github.com/repos/"+encodeURIComponent(c.user)+"/"+encodeURIComponent(c.repo)+(path?"/contents/"+path:"")+"?t="+Date.now(),
+    {headers:{"Authorization":"Bearer "+c.token,"Accept":"application/vnd.github+json"},cache:"no-store"})
+    .then(function(r){return r.json().catch(function(){return null}).then(function(j){return{s:r.status,j:j}})},function(){return{s:0,j:null}});
+}
+/* 저장소 안 JSON 파일 내용 · 없거나 못 읽으면 null */
+function svJson(c,file){return svGet(c,file).then(function(g){
+  try{return g.s>=200&&g.s<300&&g.j?JSON.parse(decodeURIComponent(escape(atob(String(g.j.content||"").replace(/\n/g,""))))):null}catch(e){return null}})}
+/* 화면 조각: 태그 · 클래스 · 글자 · 넣을 곳 */
+function svEl(tag,cls,text,box){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(box)box.appendChild(e);return e}
+/* 덮개 창 만들기: 바깥이나 ✕ 를 누르면 close */
+function svOverlay(id,cls,label,inner,close){
+  var o=svEl("div",cls);o.id=id;o.hidden=true;o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",label);
+  o.innerHTML='<div class="xsbox">'+inner+'</div>';document.body.appendChild(o);
+  o.addEventListener("click",function(e){if(e.target===o)close()});o.querySelector(".xsx").onclick=close;
+  return o;
+}
+function svIsOpen(o){return !!o&&!o.hidden}
+/* 열기 · 닫기 — 덮개 창이 하나라도 열려 있으면 뒤 화면이 안 밀림 (html.xs-on) */
+function svShow(o,on){o.hidden=!on;document.documentElement.classList.toggle("xs-on",svIsOpen(XS.el)||svIsOpen(VC.el))}
+
+/* --- b. 🔎 다섯 앱 검색 --- */
+var XS={el:null,remote:{},at:0,busy:false};
+var XS_CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+var XS_FILES=["home.json","cosmetic.json","wellness.json","cleanup.json"];   /* GitHub 에서 받아 찾는 파일 (links 는 이 기기에서) */
+function xsNorm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g,"")}
+function xsCho(s){var o="";for(var i=0;i<s.length;i++){var k=s.charCodeAt(i);o+=(k>=0xAC00&&k<=0xD7A3)?XS_CHO.charAt(Math.floor((k-0xAC00)/588)):s.charAt(i)}return o}
+/* 맞는지: 글자 중 하나라도 검색어를 품으면 (초성만 쳐도) */
+function xsMatcher(raw){var q=xsNorm(raw),cho=/[ㄱ-ㅎ]/.test(q)?xsCho(q):null;
+  return function(){for(var i=0;i<arguments.length;i++){var n=xsNorm(arguments[i]);if(n&&(n.indexOf(q)>=0||(cho&&xsCho(n).indexOf(cho)>=0)))return true}return false}}
+/* 최신 파일 받기 (1분에 한 번) */
+function xsRefresh(){
+  var c=svCfg("homevault:cfg");
+  if(XS.busy||Date.now()-XS.at<60000||!c)return;
+  XS.busy=true;xsPaint();
+  Promise.all(XS_FILES.map(function(f){return svJson(c,f).then(function(d){if(d)XS.remote[f]=d})}))
+    .then(function(){XS.busy=false;XS.at=Date.now();xsPaint()});
+}
+/* 찾을 데이터: GitHub 에서 받은 게 있으면 그것, 없으면 이 기기 저장소 */
+function xsData(){
+  var lv=nbLS("linkvault:v1"),cq=nbLS("cleanquest:v1"),rc=XS.remote["cleanup.json"];
+  return{links:lv&&Array.isArray(lv.items)?lv.items:[],cq:rc&&Array.isArray(rc.sources)?rc:(cq&&cq.d?cq.d:null),
+    home:XS.remote["home.json"]||nbRead("homevault:v1"),cos:XS.remote["cosmetic.json"]||nbRead("cosmeticvault:v1"),well:XS.remote["wellness.json"]||nbRead("wellnessvault:v1")};
+}
+function xsArr(x){return Array.isArray(x)?x:[]}
+function xsZone(n){return String(n||"").replace(/^\S+\s/,"")}   /* 앞 이모지 빼기 */
+/* 앱마다 찾기 (D 데이터, m 맞는지) → [{t 제목, s 어디, url 링크면 주소}] */
+function xsLinks(D,m){return D.links.filter(function(i){return i&&m(i.title,i.url,i.memo)}).map(function(i){
+  var h="";try{h=new URL(i.url).hostname.replace(/^www\./,"")}catch(e){}return{t:i.title||i.url,s:h||"링크",url:/^https?:\/\//.test(i.url||"")?i.url:""}})}
+function xsClean(D,m){var R=[];if(!D.cq)return R;
+  xsArr(D.cq.sources).forEach(function(s){if(!s)return;if(m(s.name))R.push({t:(s.emoji?s.emoji+" ":"")+s.name,s:"정리할 곳"});
+    xsArr((D.cq.lists||{})[s.id]).forEach(function(it){if(it&&m(it.t))R.push({t:it.t,s:s.name+" 체크리스트"+(it.done?" · 완료":"")})})});
+  return R}
+function xsHome(D,m){var R=[];if(!D.home)return R;
+  xsArr(D.home.zones).forEach(function(z){xsArr(z&&z.boxes).forEach(function(b){if(!b)return;if(m(b.name))R.push({t:b.name,s:xsZone(z.name)});
+    xsArr(b.items).forEach(function(it){if(it&&m(it.name))R.push({t:it.name,s:xsZone(z.name)+" · "+b.name})})})});
+  xsArr(D.home.fridge).forEach(function(f){if(f&&m(f.name,f.cat))R.push({t:f.name,s:"냉장고"+(f.exp?" · "+f.exp+"까지":"")})});
+  return R}
+function xsCos(D,m){return D.cos?xsArr(D.cos.items).filter(function(x){return x&&x.status!=="used"&&m(x.brand,x.name)}).map(function(x){
+  return{t:(x.brand?x.brand+" ":"")+x.name,s:x.location?"📍 "+x.location:x.status==="stock"?"쟁여둠":"쓰는 중"}}):[]}
+function xsWell(D,m){var R=[];if(!D.well)return R;
+  xsArr(D.well.devices).forEach(function(d){if(d&&m(d.name,d.kind,d.place,d.part))R.push({t:d.name,s:[d.kind,d.place?"📍 "+d.place:""].filter(Boolean).join(" · ")||"기기"})});
+  xsArr(D.well.supps).forEach(function(s){if(s&&m(s.name,s.benefit))R.push({t:"💊 "+s.name,s:s.timing||"영양제"})});
+  return R}
+/* 결과 순서 · 앱 주소 (= 로 끝나면 검색어를 붙여 그 앱이 검색한 채로 열림) */
+var XS_APPS=[["🗂️","Link Vault","index.html?q=",xsLinks],["🫙","Clean Quest","cleanup.html",xsClean],["🏠","Home Vault","home.html?q=",xsHome],
+  ["🧴","Cosmetic Vault","cosmetic.html?q=",xsCos],["🌿","Wellness Vault","wellness.html?tab=dev&q=",xsWell]];
+function xsFind(raw){
+  var m=xsMatcher(raw),D=xsData(),q=encodeURIComponent(String(raw).trim());
+  return XS_APPS.map(function(a){return{icon:a[0],name:a[1],href:/=$/.test(a[2])?a[2]+q:a[2],rows:a[3](D,m)}}).filter(function(g){return g.rows.length});
+}
+function xsOpen(){
+  if(!XS.el){
+    XS.el=svOverlay("xs","xs","다섯 앱 검색",'<div class="xshd"><span aria-hidden="true">⌕</span><input id="xsq" placeholder="다섯 앱에서 찾기 · 초성도 돼요" autocomplete="off" enterkeyhint="search"><button type="button" class="xsx" aria-label="검색 닫기">✕</button></div><div class="xsres" id="xsres"></div>',xsClose);
+    XS.el.querySelector("#xsq").oninput=xsPaint;
+  }
+  svShow(XS.el,true);xsPaint();xsRefresh();
+  setTimeout(function(){var i=document.getElementById("xsq");i.focus();i.select()},30);
+}
+function xsClose(){if(XS.el)svShow(XS.el,false)}
+function xsPaint(){
+  if(!svIsOpen(XS.el))return;
+  var R=document.getElementById("xsres"),raw=document.getElementById("xsq").value;R.textContent="";
+  if(!xsNorm(raw))svEl("div","xsnote","예: 젤 · 여권 · 괄사 · 유산균 — 링크 · 정리 · 우리집 · 화장품 · 웰니스를 한 번에 찾아요 (초성 ㅇㄱ 도 돼요)",R);
+  else{var G=xsFind(raw);if(!G.length)svEl("div","xsnote","다섯 앱에서 '"+raw.trim()+"'을 못 찾았어요",R);G.forEach(function(g){xsGroup(R,g)})}
+  if(XS.busy)svEl("div","xsnote","🔄 GitHub 최신 내용 받는 중…",R);
+  else if(!svCfg("homevault:cfg"))svEl("div","xsnote small","이 기기에 저장된 내용에서 찾았어요 · 연결하면 다른 기기에서 바꾼 것도 찾아요",R);
+}
+/* 앱 한 묶음: 머리(앱 · 개수 · 앱에서 보기) + 앞 5개 + 'N개 더' */
+function xsGroup(R,g){
+  var h=svEl("a","xsg",null,R);h.href=g.href;svEl("b",null,g.icon+" "+g.name+" "+g.rows.length,h);svEl("span",null,"앱에서 보기 →",h);
+  g.rows.slice(0,5).forEach(function(r){var a=svEl("a","xsr",null,R);a.href=r.url||g.href;if(r.url){a.target="_blank";a.rel="noopener"}
+    svEl("span",null,r.t,a);svEl("small",null,r.s,a)});
+  if(g.rows.length>5)svEl("a","xsmore","+ "+(g.rows.length-5)+"개 더",R).href=g.href;
+}
+
+/* --- c. 🔌 연결 점검 --- */
+var VC={el:null,run:0};   /* run: '다시 확인' · 닫기마다 +1 → 늦게 온 예전 결과는 버림 */
+var VC_APPS=[["🫙","Clean Quest","cleanup.html"],["🗂️","Link Vault","index.html"],["🏠","Home Vault","home.html"],["🧴","Cosmetic Vault","cosmetic.html"],["🌿","Wellness Vault","wellness.html"]];
+/* 데이터 저장소 파일 [그림, 파일, 어느 앱, 없을 때 안내, 꼭 있어야 하면 1] */
+var VC_FILES=[["🏠","home.json","Home Vault","Home Vault에서 처음 저장하면 생겨요"],["🍱","log.json","냉장고 기록","식품을 '다 먹음 · 버림'으로 처음 기록하면 생겨요"],
+  ["🫙","cleanup.json","Clean Quest","Clean Quest에서 처음 저장하면 생겨요"],["🧴","cosmetic.json","Cosmetic Vault","Cosmetic Vault에서 처음 저장하면 생겨요"],
+  ["🌿","wellness.json","Wellness Vault","받아 둔 wellness.json 을 이 저장소에 올려 주세요",1]];
+function vcWhy(s,c){
+  if(s===401)return "토큰이 맞지 않거나 만료됐어요 (지금 토큰 끝 …"+String(c.token).slice(-4)+")";
+  if(s===403)return "권한이 없어요 — 토큰에 이 저장소 · Contents(Read and write)를 줬는지 확인";
+  if(s===404)return "저장소를 못 찾았어요 — 아이디 · 저장소 이름, 또는 토큰에서 이 저장소를 골랐는지 확인";
+  if(s===0)return "인터넷 연결을 확인해 주세요";return "GitHub 응답 "+s;
+}
+function vcKB(g){return "✓ "+Math.max(1,Math.round(((g.j&&g.j.size)||0)/1024))+"KB"}
+/* 구역: 제목 + 안내 + 줄 상자 (늦게 오는 결과도 제 구역 안에 들어가게) */
+function vcSec(box,title,note){svEl("div","vchd",title,box);if(note)svEl("div","vcnote",note,box);return svEl("div","vcsec",null,box)}
+/* 한 줄 (처음엔 '확인 중…') → 바꾸는 함수 set(종류 ok · bad · warn · info, 상태 글자, 안내) */
+function vcRow(box,icon,name,sub){
+  var r=svEl("div","vcrow wait",null,box),n;svEl("span","vci",icon,r);n=svEl("span","vcn",null,r);svEl("b",null,name,n);
+  var sm=svEl("small",null,sub||"",n),st=svEl("span","vcs","확인 중…",r);
+  return function(kind,text,hint){r.className="vcrow "+kind;st.textContent=text;if(hint!=null)sm.textContent=hint;vcSum()};
+}
+/* 맨 위 요약: 확인 중 (n/전체) · 확인할 것 N개 · 모두 괜찮아요 */
+function vcSum(){
+  if(!VC.el)return;
+  var all=VC.el.querySelectorAll(".vcrow").length,bad=VC.el.querySelectorAll(".vcrow.bad,.vcrow.warn").length,wait=VC.el.querySelectorAll(".vcrow.wait").length,S1=VC.el.querySelector(".vcsum");
+  S1.className="vcsum "+(wait?"wait":bad?"warn":"ok");
+  S1.textContent=wait?"확인 중… ("+(all-wait)+"/"+all+")":bad?"⚠ 확인할 것 "+bad+"개 — 아래 빨간 · 노란 줄":"✓ 모두 괜찮아요";
+}
+/* 토큰 만료일 (config.json 의 tokens[].expires · GitHub 은 브라우저에 알려주지 않음) */
+function vcExpiry(set,repo){var t=vsTok(repo),d=t?nbDays(t.expires):null;
+  if(d===null)set("info","만료일 모름","config.json 에 이 토큰의 만료일을 적어 두면 미리 알려 줘요");
+  else if(d<0)set("bad","만료일 지남 ("+t.expires+")","새 토큰을 만들어 ⚙ 에 넣고 config.json 날짜도 고쳐 주세요");
+  else set(d<=14?"warn":"ok",(d===0?"오늘 만료":"D-"+d)+" · "+t.expires,d<=14?"곧 만료돼요 — 미리 새 토큰을 만들어 두세요":"")}
+/* 저장소 연결 한 줄 → 연결되면 true (privOk: 비공개여야 하는 저장소면 공개일 때 ⚠) */
+function vcRepo(box,c,label,privOk){
+  var set=vcRow(box,"🔑",label,c.user+"/"+c.repo+" · 토큰 끝 …"+String(c.token).slice(-4));
+  return svGet(c,"").then(function(g){
+    if(g.s!==200){set("bad","✗ 연결 안 됨",vcWhy(g.s,c));return false}
+    var pv=!!(g.j&&g.j.private);
+    if(privOk&&!pv)set("warn","⚠ 공개 저장소","개인 기록이 누구나 볼 수 있어요 — GitHub 저장소 Settings 에서 Private 로 바꿔 주세요");
+    else set("ok","✓ 연결됨"+(pv?" · 🔒 비공개":""));
+    return true;
+  });
+}
+/* 저장소 안 파일(폴더) 한 줄 — f {i 그림, p 경로, n 설명, miss 없을 때 [종류, 글자, 안내], hold 저장소부터 안 될 때 안내, ok 있을 때 글자} */
+function vcFile(box,c,okRepo,live,f){
+  var set=vcRow(box,f.i,f.p,f.n);
+  if(!okRepo)return set("info","–",f.hold||"");
+  svGet(c,f.p).then(live(function(g){var t=g.s===200?(f.ok||vcKB)(g):"";
+    if(t)set("ok",t);else if(g.s===404)set(f.miss[0],f.miss[1],f.miss[2]);else set("bad","✗ 못 읽음",vcWhy(g.s,c))}));
+}
+/* 1. 사이트: 다섯 앱 페이지 · 버전 + Wellness 홈 화면 아이콘 */
+function vcSite(box,live){
+  VC_APPS.forEach(function(a){var set=vcRow(box,a[0],a[1],a[2]);
+    fetch(a[2]+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(
+      live(function(t){var m=t.match(new RegExp(a[1]+" v([0-9.]+)<"));set("ok","✓ v"+(m?m[1]:"?"))}),
+      live(function(e){set("bad",e===404?"✗ 아직 안 올라감":"✗ 못 열었어요",e===404?"link-vault 저장소에 "+a[2]+" 를 올려 주세요":"")}))});
+  var set=vcRow(box,"📲","Wellness 홈 화면 아이콘","wellness-manifest.json · 아이콘 2개");
+  fetch("wellness-manifest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j)return set("warn","⚠ 아직 안 올라감","wellness-manifest.json · wellness-icon-192/512.png 를 link-vault 에 올리면 생겨요");
+    return Promise.all(j.icons.slice(0,2).map(function(i){return fetch(i.src,{method:"HEAD",cache:"no-store"}).then(function(r){return r.ok},function(){return false})}))
+      .then(function(o){var ok=o.every(Boolean);set(ok?"ok":"warn",ok?"✓ 있음":"⚠ 아이콘 파일 빠짐","")})}).catch(function(){set("warn","⚠ 못 열었어요","")});
+}
+/* 2. 데이터 저장소 (Home · Clean Quest · Cosmetic · Wellness 같이 씀) */
+function vcData(box,live){
+  var c=svCfg("homevault:cfg");
+  if(!c)return vcRow(box,"🔑","연결 정보","")("bad","✗ 이 브라우저엔 없음","Home · Clean Quest · Cosmetic · Wellness 중 한 앱의 ⚙ 에서 아이디 · 저장소 · 토큰을 넣고 '저장 · 연결'");
+  vcRepo(box,c,"데이터 저장소",true).then(live(function(ok){
+    vcExpiry(vcRow(box,"⏳","토큰 만료일",""),c.repo);
+    VC_FILES.forEach(function(f){vcFile(box,c,ok,live,{i:f[0],p:f[1],n:f[2],hold:"저장소 연결부터 확인해 주세요",miss:f[4]?["bad","✗ 없음",f[3]]:["info","아직 없음",f[3]]})});
+    vcFile(box,c,ok,live,{i:"📷",p:"wellness-photos",n:"Wellness 사진 (얼굴 · 앞가슴 · 등)",miss:["info","아직 없음","컨디션에서 사진을 남기면 생겨요"],
+      ok:function(g){return Array.isArray(g.j)?"✓ "+g.j.length+"장":""}});
+  }));
+}
+/* 3. 링크 저장소 (Link Vault 는 연결 정보가 따로) */
+function vcLinks(box,live){
+  var l=svCfg("linkvault:cfg");
+  if(!l)return vcRow(box,"🔑","연결 정보","")("info","이 브라우저엔 없음","Link Vault 를 이 브라우저에서 동기화하려면 Link Vault ⚙ 에서 연결");
+  vcRepo(box,l,"링크 저장소",false).then(live(function(ok){
+    vcExpiry(vcRow(box,"⏳","토큰 만료일",""),l.repo);
+    vcFile(box,l,ok,live,{i:"🗂️",p:"links.json",n:"Link Vault 링크 목록",miss:["info","아직 없음","Link Vault 에서 처음 저장하면 생겨요"]});
+  }));
+}
+function vcRunChecks(){
+  var B=VC.el.querySelector(".vcbody"),run=++VC.run;
+  function live(f){return function(x){if(run===VC.run)return f(x)}}
+  B.textContent="";vcSum();
+  if(/^https?:/.test(location.protocol))vcSite(vcSec(B,"🌐 사이트 (앱 페이지)","방금 올렸으면 1~2분 뒤에 다시 눌러 보세요"),live);
+  vcData(vcSec(B,"🔒 데이터 저장소","Home Vault · Clean Quest · Cosmetic Vault · Wellness Vault 가 같이 써요"),live);
+  vcLinks(vcSec(B,"🗂️ 링크 저장소","Link Vault 는 연결 정보가 따로예요"),live);
+  vcSum();
+}
+function vcOpen(){
+  if(!VC.el){
+    VC.el=svOverlay("vc","xs vc","연결 점검",'<div class="xshd vctop"><b>🔌 연결 점검</b><button type="button" class="vcagain">다시 확인</button><button type="button" class="xsx" aria-label="연결 점검 닫기">✕</button></div><div class="xsres"><div class="vcsum"></div><div class="vcbody"></div><div class="vcnote">읽기만 해요 · 아무것도 바꾸지 않아요</div></div>',vcClose);
+    VC.el.querySelector(".vcagain").onclick=vcRunChecks;
+  }
+  svShow(VC.el,true);vcRunChecks();
+  setTimeout(function(){VC.el.querySelector(".xsx").focus()},30);
+}
+function vcClose(){if(VC.el){VC.run++;svShow(VC.el,false)}}
+
+/* --- d. 붙이기: 앱 바 끝 🔎 · ⚙ 설정 '저장 · 연결' 줄 아래 🔌 · Ctrl/⌘+K · Esc (다른 창보다 먼저, 위에 뜬 검색부터) --- */
+(function(){
+  var n=document.querySelector(".appnav");
+  if(n&&!n.querySelector(".xs-btn")){var b=svEl("button","xs-btn","🔎");b.type="button";b.setAttribute("aria-label","다섯 앱 검색");b.title="다섯 앱 검색 (Ctrl+K)";b.onclick=xsOpen;n.appendChild(b)}
+  var g=document.getElementById("gsave"),row=g&&g.parentNode;
+  if(row&&!document.getElementById("vcBtn")){var v=svEl("button","vcbtn","🔌 연결 점검 — 다섯 앱 · 파일 · 토큰 한 번에 확인");v.type="button";v.id="vcBtn";v.onclick=vcOpen;row.parentNode.insertBefore(v,row.nextSibling)}
+  window.addEventListener("keydown",function(e){
+    if((e.ctrlKey||e.metaKey)&&!e.altKey&&String(e.key).toLowerCase()==="k"){e.preventDefault();if(svIsOpen(XS.el))xsClose();else xsOpen();return}
+    var close=e.key!=="Escape"?null:svIsOpen(XS.el)?xsClose:svIsOpen(VC.el)?vcClose:null;
+    if(close){e.preventDefault();e.stopImmediatePropagation();close()}
+  },true);
+})();
+
+/* =====================================================================
+   20. 시작
+   ===================================================================== */
+applyFont();applyZoom();
+loadOthersLocal();
+try{var qs=new URLSearchParams(location.search),t1=qs.get("tab"),q1=qs.get("q");if(TABS[t1])S.tab=t1;if(q1&&q1.trim()){S.q=q1.trim();$("q").value=S.q;S.tab="dev"}}catch(e){}
+vsInit({app:"wellnessvault",cfg:function(){return CFG},local:function(){return S.data},run:function(f){op(f)},pull:pull});   /* 토큰 지킴이 */
+render();navBadges();pull();
+</script>
+</body>
+</html>
