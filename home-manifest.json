@@ -4,7 +4,7 @@
  "description": "우리집 물건 찾기 · 냉장고 · 장보기 · 레시피",
  "id": "./home.html",
  "start_url": "./home.html",
- "scope": "./",
+ "scope": "./home.html",
  "display": "standalone",
  "background_color": "#f5f6f8",
  "theme_color": "#0f766e",

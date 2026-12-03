@@ -1,0 +1,30 @@
+{
+ "name": "Cosmetic Vault",
+ "short_name": "Cosmetic Vault",
+ "description": "화장품 재고 · 개봉 후 기한 · 다시 살 것",
+ "id": "./cosmetic.html",
+ "start_url": "./cosmetic.html",
+ "scope": "./cosmetic.html",
+ "display": "standalone",
+ "background_color": "#f5f6f8",
+ "theme_color": "#0f766e",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "cosmetic-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "cosmetic-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "cosmetic-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

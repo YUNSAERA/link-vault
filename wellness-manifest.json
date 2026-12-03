@@ -4,7 +4,7 @@
  "description": "미용기기 · 마사지 · 운동 · 이너뷰티 — 오늘 2~3개만",
  "id": "./wellness.html",
  "start_url": "./wellness.html",
- "scope": "./",
+ "scope": "./wellness.html",
  "display": "standalone",
  "background_color": "#f5f6f8",
  "theme_color": "#0f766e",

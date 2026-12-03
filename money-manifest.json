@@ -4,7 +4,7 @@
  "description": "이번 달 흐름 · 빚 갚는 계획 · 손 덜 가는 가계부",
  "id": "./money.html",
  "start_url": "./money.html",
- "scope": "./",
+ "scope": "./money.html",
  "display": "standalone",
  "background_color": "#F2F4F6",
  "theme_color": "#F2F4F6",

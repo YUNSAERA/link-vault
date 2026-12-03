@@ -4,7 +4,7 @@
  "description": "디지털 정리 퀘스트",
  "id": "./cleanup.html",
  "start_url": "./cleanup.html",
- "scope": "./",
+ "scope": "./cleanup.html",
  "display": "standalone",
  "background_color": "#f5f6f8",
  "theme_color": "#0f766e",
