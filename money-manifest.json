@@ -1,0 +1,58 @@
+{
+ "name": "Money Vault",
+ "short_name": "Money",
+ "description": "이번 달 흐름 · 빚 갚는 계획 · 손 덜 가는 가계부",
+ "id": "./money.html",
+ "start_url": "./money.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F2F4F6",
+ "theme_color": "#F2F4F6",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "money-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "money-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "money-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "지출 기록",
+   "short_name": "기록",
+   "description": "금액 칸이 바로 열려요",
+   "url": "./money.html?add=1",
+   "icons": [
+    {
+     "src": "money-icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "카드 문자로 기록",
+   "short_name": "문자로 기록",
+   "description": "카드 승인 문자를 붙여넣어 기록해요",
+   "url": "./money.html?add=sms",
+   "icons": [
+    {
+     "src": "money-icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}
