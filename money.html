@@ -940,7 +940,7 @@ div.tl{display:flex;flex-direction:column}   /* 🗺 일정 (v1.17: 탭 이름 s
   <div class="panel cfg" id="cfg">
     <label for="gu">GitHub 아이디</label><input id="gu" autocomplete="off" autocapitalize="off">
     <label for="gr">데이터 저장소 이름 (비공개 저장소만)</label><input id="gr" autocomplete="off" autocapitalize="off" placeholder="home-vault-data">
-    <label for="gt">토큰 (비밀번호처럼 보관)</label><input id="gt" type="password" autocomplete="off">
+    <label for="gt">토큰 (비밀번호처럼 보관)</label><input id="gt" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="-webkit-text-security:disc" data-lpignore="true" data-1p-ignore data-form-type="other">
     <div class="hint" style="margin-top:var(--in)">Clean Quest · Home Vault · Cosmetic Vault · Wellness Vault 와 같은 연결 정보를 함께 써요. 데이터는 그 저장소의 money.json 에 저장되고, 저장소가 공개면 올리지 않아요.</div>
     <button class="chip" id="gshow" style="margin-top:var(--in)">토큰 보기 / 숨기기</button>
     <div class="row"><button class="add" id="gsave">저장 · 연결</button><button class="soft" id="gout">연결 해제</button></div>
@@ -958,7 +958,7 @@ div.tl{display:flex;flex-direction:column}   /* 🗺 일정 (v1.17: 탭 이름 s
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.27</span>
+    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.28</span>
     <button class="fb" id="bCfg" title="설정" aria-label="설정" data-ic="sliders"></button>
   </footer>
 </div>
@@ -969,7 +969,7 @@ div.tl{display:flex;flex-direction:column}   /* 🗺 일정 (v1.17: 탭 이름 s
 <button class="fab" id="fab" type="button" hidden aria-label="지출 기록 — 이번 달 변동비 금액 칸으로" data-ic="plus"></button><!-- ✨ v1.19 둥근 원 + 플러스 (v1.22 아이콘은 fillIcons) -->
 <script>
 /* =====================================================================
-   Money Vault v1.27 — 코드 지도
+   Money Vault v1.28 — 코드 지도
    대출 · 할부가 많을 때 '매달 얼마가 나가고, 언제 끝나고, 얼마가 남는지'를 한눈에 보는 손 덜 가는 가계부
    고정 지출 · 빚 납입은 매달 저절로 채워지고, 직접 적는 건 변동비(합계만 적어도 됨) · 들어온 보너스뿐
       1. 설정값 .............. 탭 · 지출 분류 · 추가 수입 · 빚 종류 · 갚는 방식 · 예산 칩 · 자주 쓰는 버튼 · 신호등 여유
@@ -1023,6 +1023,7 @@ div.tl{display:flex;flex-direction:column}   /* 🗺 일정 (v1.17: 탭 이름 s
          / v1.17 이름: 탭 '💳 빚' → '💳 부채관리' · '📒 기록' → '📒 전체기록' · 단추 '적기' → '기록' (＋ 기록 · 한 번에 기록 · 문자로 기록 · 이 날짜로 기록)
                 · 그래프 색을 보내 준 그림의 색으로 (부채 #E11D48 · 고정 #6366F1 · 변동 #F59E0B · 여력 #10B981 · 진행 막대 #0D9488) · 글꼴 Inter + Noto Sans KR
          / v1.18 평면 옷 — 연회색 바탕 #F2F4F6 + 흰 카드 (유리 그라데이션 · 그림자 · 세 겹 카드 · 무지개 테두리 · 금색 ＋ 기록 걷어 냄) · 배치 · 간격 · 기능은 그대로
+         / v1.28 토큰 칸: 비밀번호 칸 → 글자를 가린 칸 (크롬 '저장된 비밀번호를 사용하시겠습니까?' 창이 안 뜨게 · 다섯 앱도 같이)
          / v1.27 고침: 금액 칸이 '8천만 · 1억 2천만 · 3천5백 · 전각 숫자'도 읽음 (parseWon — 예전 꼴은 같은 값) · '1000만' → '1,000만' · '−0원' 없앰
                 · Esc 로 모든 입력 칸 닫기 (closeForms) · 키보드 포커스가 다시 그린 뒤에도 그 단추에 · 칸이 닫히면 연 단추로 (btnKey · btnFind)
          / v1.26 정리 (보이는 것 · 계산은 같음): '아이콘 + 이름' 칩 · 고르기 칸 한 곳 (iconOpts · iconSelect — 5곳) · 계획 조건 칩 한 곳 (prefChips)
@@ -2891,7 +2892,7 @@ function tabKeys(e){var K=Object.keys(TABS),i=K.indexOf(S.tab),n=e.key==="ArrowR
 document.querySelector(".tabs").addEventListener("keydown",tabKeys);
 $("qClear").onclick=function(){S.q="";$("q").value="";render();$("q").focus()};
 $("bCfg").onclick=openCfg;
-$("gshow").onclick=function(){var i=$("gt");i.type=i.type==="password"?"text":"password"};
+(function(i){if(!(window.CSS&&CSS.supports("-webkit-text-security","disc")))i.type="password"})($("gt"));$("gshow").onclick=function(){var i=$("gt"),c=window.CSS&&CSS.supports("-webkit-text-security","disc"),v=i.dataset.show!=="1";i.dataset.show=v?"1":"";if(c)i.style.webkitTextSecurity=v?"none":"disc";else i.type=v?"text":"password"};   /* ✨ 토큰 칸은 비밀번호 칸이 아니라 글자를 가린 칸 — 크롬이 로그인 칸으로 알고 비밀번호 저장 · 로그인 창을 띄우지 않게 (가림을 못 하는 브라우저만 비밀번호 칸) */
 $("gsave").onclick=saveConnection;$("gout").onclick=disconnect;
 document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){S.font=b.dataset.f;save();uiSave();applyFont()}});
 document.querySelectorAll("[data-z]").forEach(function(b){b.onclick=function(){S.zoom=+b.dataset.z;save();uiSave();applyZoom()}});

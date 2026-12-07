@@ -11,7 +11,8 @@
 <link rel="manifest" href="wellness-manifest.json">
 <link rel="apple-touch-icon" href="wellness-icon-192.png">
 <link rel="icon" href="wellness-icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&family=Gowun+Dodum&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&family=Gowun+Dodum&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&family=Gowun+Dodum&display=swap"></noscript>
 <style>
 /* =====================================================================
    디자인 토큰 — Clean Quest · Link Vault 와 같은 값 (라이트/다크)
@@ -604,7 +605,7 @@ body.noscroll .msg{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}   
     <div class="gap"></div>
     <label>GitHub 아이디</label><input id="gu" autocomplete="off" autocapitalize="off">
     <label>데이터 저장소 이름 (비공개 저장소 추천)</label><input id="gr" autocomplete="off" autocapitalize="off" placeholder="home-vault-data">
-    <label>토큰 (비밀번호처럼 보관)</label><input id="gt" type="password" autocomplete="off">
+    <label>토큰 (비밀번호처럼 보관)</label><input id="gt" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="-webkit-text-security:disc" data-lpignore="true" data-1p-ignore data-form-type="other">
     <div class="hint" style="margin-top:8px">Clean Quest · Home Vault · Cosmetic Vault 와 같은 연결 정보를 함께 써요. 데이터는 그 저장소의 wellness.json 에 저장돼요.</div>
     <button class="chip" id="gshow" style="margin-top:10px">토큰 보기 / 숨기기</button>
     <div class="row"><button class="add" id="gsave">저장 · 연결</button><button class="soft" id="gout">연결 해제</button><button class="soft" id="gtheme">테마 전환</button></div>
@@ -620,7 +621,7 @@ body.noscroll .msg{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}   
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Wellness Vault v1.7</span>
+    <span class="lab"><i id="dot" class="off"></i>Wellness Vault v1.11</span>
     <button class="fb" id="bCfg" title="설정" aria-label="설정">⚙</button>
   </footer>
 </div>
@@ -660,7 +661,7 @@ body.noscroll .msg{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}   
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
 <script>
 /* =====================================================================
-   Wellness Vault v1.7 — 코드 지도
+   Wellness Vault v1.11 — 코드 지도
    집에 있는 미용기기 · 마사지기 · 괄사 · 운동 도구를 "오늘 2~3개만" 꺼내 쓰고, 영양제 · 컨디션 · 사진으로 변화를 보는 앱
       1. 설정값 .............. 어디 · 언제 · 시간 · 간격 · 부위 · 영양제 때 · 컨디션 · 사진 종류
       2. 상태
@@ -683,7 +684,7 @@ body.noscroll .msg{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}   
      19. 버튼 연결
      -- 다섯 앱 공통 블록 (화면 설정 · 앱 바 · 토큰 지킴이 · 🔎 검색 · 🔌 연결 점검)
      20. 시작
-   버전: v1.0 오늘·기기·기록 / v1.1 간격(할 차례) / v1.2 영양제·부위·점심·창 안 영상·컨디션·리포트 / v1.3 사진 세 가지 / v1.4 정리(리팩토링) / v1.5 매달 사진 알림 · 영양제 남은 날 · 다섯 앱 검색 · 홈 화면 아이콘 / v1.6 🔌 연결 점검 / v1.7 정리(리팩토링)
+   버전: v1.0 오늘·기기·기록 / v1.1 간격(할 차례) / v1.2 영양제·부위·점심·창 안 영상·컨디션·리포트 / v1.3 사진 세 가지 / v1.4 정리(리팩토링) / v1.5 매달 사진 알림 · 영양제 남은 날 · 다섯 앱 검색 · 홈 화면 아이콘 / v1.6 🔌 연결 점검 / v1.7 정리(리팩토링) / v1.8 앱 바에 💰 가계부 / v1.9 💰 숫자를 카드 출금일 기준으로 / v1.10 가계부는 따로 · 더 빨리 열림
    ===================================================================== */
 
 /* =====================================================================
@@ -959,17 +960,18 @@ function pull(){
   loadOthersLocal();
   if(!synced()){setDot("off");return}
   setDot("busy");
+  var others=fetchOthers().catch(function(){});   /* 화장품 · 서랍은 처음부터 같이 받기 (읽기만 · 실패해도 조용히) */
   chain=chain.then(getRemote).then(function(g){if(vsHold(null)){setDot("");return}if(g.d){S.data=g.d;save();render()}setDot("")})
-    .then(function(){return fetchOthers().catch(function(){})})   /* 화장품 · 서랍 (실패해도 조용히) */
+    .then(function(){return others})   /* 화장품 · 서랍 (실패해도 조용히) */
     .catch(function(e){setDot("err");say(errText(e))});
 }
 /* 다른 앱은 읽기만: Cosmetic Vault 화장품 (같이 쓰는 젤 남은 개수) · Home Vault 서랍 (보관 위치 고르기) */
 var COSI=null,HOMEZ=null;
 function loadOthersLocal(){var c=nbRead("cosmeticvault:v1");if(c&&Array.isArray(c.items))COSI=c.items;var h=nbRead("homevault:v1");if(h&&Array.isArray(h.zones))HOMEZ=h.zones}
 async function readOther(file){try{var j=await ghGet(file);return j?JSON.parse(dec(j.content)):null}catch(e){return null}}
-async function fetchOthers(){
-  var c=await readOther("cosmetic.json");if(c&&Array.isArray(c.items)){COSI=c.items;render()}
-  var h=await readOther("home.json");if(h&&Array.isArray(h.zones)){HOMEZ=h.zones;if(S.form)renderForm()}
+async function fetchOthers(){   /* 두 파일을 한꺼번에 */
+  await Promise.all([readOther("cosmetic.json").then(function(c){if(c&&Array.isArray(c.items)){COSI=c.items;render()}}),
+    readOther("home.json").then(function(h){if(h&&Array.isArray(h.zones)){HOMEZ=h.zones;if(S.form)renderForm()}})]);
 }
 function zShort(name){return String(name||"").replace(/^\S+\s/,"")}   /* 앞 이모지 빼기 */
 /* 같이 쓰는 화장품: 이름이 들어간 제품(다 쓴 것 빼고) 개수 */
@@ -1733,7 +1735,7 @@ onBackdrop("sheet",function(){if(!(SES&&SES.run))closeSheet()});   /* 타이머 
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!$("ckSheet").hidden)closeCheck();else if(!$("sheet").hidden)closeSheet()});
 /* 설정 · 백업 */
 $("bCfg").onclick=openCfg;
-$("gshow").onclick=function(){var i=$("gt");i.type=i.type==="password"?"text":"password"};
+(function(i){if(!(window.CSS&&CSS.supports("-webkit-text-security","disc")))i.type="password"})($("gt"));$("gshow").onclick=function(){var i=$("gt"),c=window.CSS&&CSS.supports("-webkit-text-security","disc"),v=i.dataset.show!=="1";i.dataset.show=v?"1":"";if(c)i.style.webkitTextSecurity=v?"none":"disc";else i.type=v?"text":"password"};   /* ✨ 토큰 칸은 비밀번호 칸이 아니라 글자를 가린 칸 — 크롬이 로그인 칸으로 알고 비밀번호 저장 · 로그인 창을 띄우지 않게 (가림을 못 하는 브라우저만 비밀번호 칸) */
 $("gtheme").onclick=toggleTheme;
 $("gsave").onclick=saveConnection;$("gout").onclick=disconnect;
 document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){S.font=b.dataset.f;save();uiSave();applyFont()}});
@@ -1900,6 +1902,7 @@ function vsWhy(c){
   if(c==="403")return "토큰 권한이 부족해요 (Contents: Read and write 필요).";
   if(c==="404")return "아이디 · 저장소 이름, 또는 토큰에 고른 저장소를 확인해 주세요.";
   if(c==="409"||c==="422")return "다른 기기와 동시에 저장하다 밀렸어요.";
+  if(c==="public")return "저장소가 공개라서 GitHub 에 올리지 않았어요 — 비공개로 바꾸면 합쳐서 올라가요.";
   if(!c||c==="network"||c==="Failed to fetch"||c==="Load failed")return "인터넷 연결이 불안정했어요.";
   return "GitHub 저장이 실패했어요 ("+c+").";
 }
@@ -1923,11 +1926,11 @@ function vsAct(k){
     setTimeout(function(){var g=document.getElementById("gt");if(g){g.scrollIntoView({block:"center"});g.focus()}},60)}
   else if(k==="retry"&&VS.rec&&VS.rec.pull)VS.rec.pull();
 }
-function vsFit(){var n=document.querySelector(".appnav"),b=document.getElementById("vsbar");if(n&&b)b.style.maxWidth=getComputedStyle(n).maxWidth}
+function vsFit(){var n=document.querySelector(".appnav")||document.querySelector(".card"),b=document.getElementById("vsbar");if(n&&b)b.style.maxWidth=getComputedStyle(n).maxWidth}
 function vsRender(){
-  var nav=document.querySelector(".appnav");if(!nav)return;
+  var nav=document.querySelector(".appnav"),card=document.querySelector(".card");if(!nav&&!card)return;   /* 앱 바가 없는 앱(Money)은 카드 위에 */
   var bar=document.getElementById("vsbar");
-  if(!bar){bar=document.createElement("div");bar.id="vsbar";bar.className="vsbar";bar.setAttribute("role","status");nav.parentNode.insertBefore(bar,nav.nextSibling)}
+  if(!bar){bar=document.createElement("div");bar.id="vsbar";bar.className="vsbar";bar.setAttribute("role","status");if(nav)nav.parentNode.insertBefore(bar,nav.nextSibling);else card.parentNode.insertBefore(bar,card)}
   var m=vsMsg();bar.textContent="";bar.hidden=!m;if(!m)return;
   bar.className="vsbar "+m.k;vsFit();
   var tx=document.createElement("div");tx.className="vt";
@@ -1949,7 +1952,7 @@ window.addEventListener("storage",function(e){if(e.key&&(/^vault:(pend|tghide)/.
    🔎 다섯 앱 검색 · 🔌 연결 점검 (다섯 앱 공통) — 같은 모양의 덮개 창 두 개
    - 🔎 앱 바 끝 · Ctrl/⌘+K: 이 기기에 저장된 내용 + (연결돼 있으면) GitHub 최신 home · cosmetic · wellness · cleanup 파일에서 찾음
      결과를 누르면 그 앱이 그 검색어로 열림 (링크는 주소를 새 창으로)
-   - 🔌 ⚙ 설정의 '🔌 연결 점검': 사이트에 다섯 앱이 올라가 있는지(버전) · 데이터 저장소 파일 · 링크 저장소 · 토큰 만료일을 한 번에 ✓ · ✗
+   - 🔌 ⚙ 설정의 '🔌 연결 점검': 사이트에 앱이 다 올라가 있는지(버전 · 다섯 앱 + Money) · 데이터 저장소 파일 · 링크 저장소 · 토큰 만료일을 한 번에 ✓ · ✗
      읽기만 함 (아무것도 쓰지 않음) · 이 브라우저에 저장된 연결 정보로 확인
      a. 함께 쓰는 도구 (연결 정보 · GitHub 읽기 · 화면 조각 · 덮개 창)
      b. 🔎 검색 — 앱마다 찾기 · 그리기
@@ -2058,11 +2061,12 @@ function xsGroup(R,g){
 
 /* --- c. 🔌 연결 점검 --- */
 var VC={el:null,run:0};   /* run: '다시 확인' · 닫기마다 +1 → 늦게 온 예전 결과는 버림 */
-var VC_APPS=[["🫙","Clean Quest","cleanup.html"],["🗂️","Link Vault","index.html"],["🏠","Home Vault","home.html"],["🧴","Cosmetic Vault","cosmetic.html"],["🌿","Wellness Vault","wellness.html"]];
+var VC_APPS=[["🫙","Clean Quest","cleanup.html"],["🗂️","Link Vault","index.html"],["🏠","Home Vault","home.html"],["🧴","Cosmetic Vault","cosmetic.html"],["🌿","Wellness Vault","wellness.html"],["💰","Money Vault","money.html"]];
+var VC_ICONS=[["Wellness","wellness"],["Money","money"]];   /* 홈 화면 아이콘이 있는 앱 [이름, 파일 앞부분] */
 /* 데이터 저장소 파일 [그림, 파일, 어느 앱, 없을 때 안내, 꼭 있어야 하면 1] */
 var VC_FILES=[["🏠","home.json","Home Vault","Home Vault에서 처음 저장하면 생겨요"],["🍱","log.json","냉장고 기록","식품을 '다 먹음 · 버림'으로 처음 기록하면 생겨요"],
   ["🫙","cleanup.json","Clean Quest","Clean Quest에서 처음 저장하면 생겨요"],["🧴","cosmetic.json","Cosmetic Vault","Cosmetic Vault에서 처음 저장하면 생겨요"],
-  ["🌿","wellness.json","Wellness Vault","받아 둔 wellness.json 을 이 저장소에 올려 주세요",1]];
+  ["🌿","wellness.json","Wellness Vault","받아 둔 wellness.json 을 이 저장소에 올려 주세요",1],["💰","money.json","Money Vault","받아 둔 money.json 을 이 저장소에 올려 주세요",1]];
 function vcWhy(s,c){
   if(s===401)return "토큰이 맞지 않거나 만료됐어요 (지금 토큰 끝 …"+String(c.token).slice(-4)+")";
   if(s===403)return "권한이 없어요 — 토큰에 이 저장소 · Contents(Read and write)를 줬는지 확인";
@@ -2108,22 +2112,22 @@ function vcFile(box,c,okRepo,live,f){
   svGet(c,f.p).then(live(function(g){var t=g.s===200?(f.ok||vcKB)(g):"";
     if(t)set("ok",t);else if(g.s===404)set(f.miss[0],f.miss[1],f.miss[2]);else set("bad","✗ 못 읽음",vcWhy(g.s,c))}));
 }
-/* 1. 사이트: 다섯 앱 페이지 · 버전 + Wellness 홈 화면 아이콘 */
+/* 1. 사이트: 앱 페이지(다섯 앱 + Money) · 버전 + 홈 화면 아이콘 (Wellness · Money) */
 function vcSite(box,live){
   VC_APPS.forEach(function(a){var set=vcRow(box,a[0],a[1],a[2]);
     fetch(a[2]+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(
       live(function(t){var m=t.match(new RegExp(a[1]+" v([0-9.]+)<"));set("ok","✓ v"+(m?m[1]:"?"))}),
       live(function(e){set("bad",e===404?"✗ 아직 안 올라감":"✗ 못 열었어요",e===404?"link-vault 저장소에 "+a[2]+" 를 올려 주세요":"")}))});
-  var set=vcRow(box,"📲","Wellness 홈 화면 아이콘","wellness-manifest.json · 아이콘 2개");
-  fetch("wellness-manifest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
-    if(!j)return set("warn","⚠ 아직 안 올라감","wellness-manifest.json · wellness-icon-192/512.png 를 link-vault 에 올리면 생겨요");
-    return Promise.all(j.icons.slice(0,2).map(function(i){return fetch(i.src,{method:"HEAD",cache:"no-store"}).then(function(r){return r.ok},function(){return false})}))
-      .then(function(o){var ok=o.every(Boolean);set(ok?"ok":"warn",ok?"✓ 있음":"⚠ 아이콘 파일 빠짐","")})}).catch(function(){set("warn","⚠ 못 열었어요","")});
+  VC_ICONS.forEach(function(a){var set=vcRow(box,"📲",a[0]+" 홈 화면 아이콘",a[1]+"-manifest.json · 아이콘 2개");
+    fetch(a[1]+"-manifest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j)return set("warn","⚠ 아직 안 올라감",a[1]+"-manifest.json · "+a[1]+"-icon-192/512.png 를 link-vault 에 올리면 생겨요");
+      return Promise.all(j.icons.slice(0,2).map(function(i){return fetch(i.src,{method:"HEAD",cache:"no-store"}).then(function(r){return r.ok},function(){return false})}))
+        .then(function(o){var ok=o.every(Boolean);set(ok?"ok":"warn",ok?"✓ 있음":"⚠ 아이콘 파일 빠짐","")})}).catch(function(){set("warn","⚠ 못 열었어요","")})});
 }
 /* 2. 데이터 저장소 (Home · Clean Quest · Cosmetic · Wellness 같이 씀) */
 function vcData(box,live){
   var c=svCfg("homevault:cfg");
-  if(!c)return vcRow(box,"🔑","연결 정보","")("bad","✗ 이 브라우저엔 없음","Home · Clean Quest · Cosmetic · Wellness 중 한 앱의 ⚙ 에서 아이디 · 저장소 · 토큰을 넣고 '저장 · 연결'");
+  if(!c)return vcRow(box,"🔑","연결 정보","")("bad","✗ 이 브라우저엔 없음","Home · Clean Quest · Cosmetic · Wellness · Money 중 한 앱의 ⚙ 에서 아이디 · 저장소 · 토큰을 넣고 '저장 · 연결'");
   vcRepo(box,c,"데이터 저장소",true).then(live(function(ok){
     vcExpiry(vcRow(box,"⏳","토큰 만료일",""),c.repo);
     VC_FILES.forEach(function(f){vcFile(box,c,ok,live,{i:f[0],p:f[1],n:f[2],hold:"저장소 연결부터 확인해 주세요",miss:f[4]?["bad","✗ 없음",f[3]]:["info","아직 없음",f[3]]})});
@@ -2145,7 +2149,7 @@ function vcRunChecks(){
   function live(f){return function(x){if(run===VC.run)return f(x)}}
   B.textContent="";vcSum();
   if(/^https?:/.test(location.protocol))vcSite(vcSec(B,"🌐 사이트 (앱 페이지)","방금 올렸으면 1~2분 뒤에 다시 눌러 보세요"),live);
-  vcData(vcSec(B,"🔒 데이터 저장소","Home Vault · Clean Quest · Cosmetic Vault · Wellness Vault 가 같이 써요"),live);
+  vcData(vcSec(B,"🔒 데이터 저장소","Home · Clean Quest · Cosmetic · Wellness · Money Vault 가 같이 써요"),live);
   vcLinks(vcSec(B,"🗂️ 링크 저장소","Link Vault 는 연결 정보가 따로예요"),live);
   vcSum();
 }
@@ -2164,9 +2168,9 @@ function vcClose(){if(VC.el){VC.run++;svShow(VC.el,false)}}
   var n=document.querySelector(".appnav");
   if(n&&!n.querySelector(".xs-btn")){var b=svEl("button","xs-btn","🔎");b.type="button";b.setAttribute("aria-label","다섯 앱 검색");b.title="다섯 앱 검색 (Ctrl+K)";b.onclick=xsOpen;n.appendChild(b)}
   var g=document.getElementById("gsave"),row=g&&g.parentNode;
-  if(row&&!document.getElementById("vcBtn")){var v=svEl("button","vcbtn","🔌 연결 점검 — 다섯 앱 · 파일 · 토큰 한 번에 확인");v.type="button";v.id="vcBtn";v.onclick=vcOpen;row.parentNode.insertBefore(v,row.nextSibling)}
+  if(row&&!document.getElementById("vcBtn")){var v=svEl("button","vcbtn","🔌 연결 점검 — 앱 · 파일 · 토큰 한 번에 확인");v.type="button";v.id="vcBtn";v.onclick=vcOpen;row.parentNode.insertBefore(v,row.nextSibling)}
   window.addEventListener("keydown",function(e){
-    if((e.ctrlKey||e.metaKey)&&!e.altKey&&String(e.key).toLowerCase()==="k"){e.preventDefault();if(svIsOpen(XS.el))xsClose();else xsOpen();return}
+    if((e.ctrlKey||e.metaKey)&&!e.altKey&&String(e.key).toLowerCase()==="k"&&document.querySelector(".appnav .xs-btn")){e.preventDefault();if(svIsOpen(XS.el))xsClose();else xsOpen();return}
     var close=e.key!=="Escape"?null:svIsOpen(XS.el)?xsClose:svIsOpen(VC.el)?vcClose:null;
     if(close){e.preventDefault();e.stopImmediatePropagation();close()}
   },true);
