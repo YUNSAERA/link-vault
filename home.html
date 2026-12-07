@@ -72,9 +72,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .vsbar .vc{flex:none;width:30px;height:30px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:14px;cursor:pointer}
 :root[data-theme="dark"] .vsbar .va>.pri{color:var(--onacc,#0b1110)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vsbar .va>.pri{color:var(--onacc,#0b1110)}}
-/* ===== 앱 바 다섯 개 + 🔎 (다섯 앱 공통): 좁으면 짧은 이름 → 폰에서는 그림 위 · 이름 아래로 한 줄에 ===== */
+/* ===== 앱 바 여섯 칸(📅 오늘 + 다섯 앱) + 🔎 (공통): 좁으면 짧은 이름 → 700px 아래에서는 그림 위 · 이름 아래로 한 줄에 ===== */
 @media (max-width:859px){.appnav .l{display:none}.appnav .s{display:inline}}
-@media (max-width:520px){
+@media (max-width:700px){
   nav.appnav{gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0 6px;margin-top:-8px;margin-bottom:8px}
   nav.appnav::-webkit-scrollbar{display:none}
   nav.appnav a{flex:1 1 0;min-width:44px;flex-direction:column;justify-content:center;gap:0;padding:6px 2px 5px;border-radius:14px;font-size:17px;line-height:1.25}
@@ -82,6 +82,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   nav.appnav .nb{top:-6px;right:2px}
   nav.appnav .xs-btn{flex:0 0 36px;padding:0;border-radius:14px;font-size:16px}
 }
+@media (max-width:359px){nav.appnav{gap:3px}nav.appnav a{min-width:0;padding:6px 0 5px}nav.appnav .s{font-size:11px;letter-spacing:-.04em}nav.appnav .xs-btn{flex:0 0 30px}}
 /* ===== 🔎 다섯 앱 검색 (다섯 앱 공통) ===== */
 .appnav .xs-btn{flex:none;border:0;border-radius:999px;padding:0 12px;min-height:34px;background:var(--card,#fff);color:var(--sub,#5c5c66);box-shadow:var(--sm,var(--shadow-sm,0 1px 2px rgba(24,24,27,.06)));font-size:15px;cursor:pointer;align-self:stretch}
 .appnav .xs-btn:hover{color:var(--ink,#18181b)}
@@ -434,6 +435,7 @@ select.msel{width:auto;height:30px;padding:0 10px;border-radius:999px;border:0;b
 <body>
 <!-- 다섯 앱 오가기 -->
 <nav class="appnav" aria-label="앱 이동">
+  <a href="today.html">📅 <span class="l">오늘</span><span class="s">오늘</span></a>
   <a href="cleanup.html">🫙 <span class="l">Clean Quest</span><span class="s">정리</span></a>
   <a href="index.html">🗂️ <span class="l">Link Vault</span><span class="s">링크</span></a>
   <a href="home.html" class="on" aria-current="page">🏠 <span class="l">Home Vault</span><span class="s">우리집</span></a>
@@ -554,7 +556,7 @@ select.msel{width:auto;height:30px;padding:0 10px;border-radius:999px;border:0;b
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Home Vault v11.9</span>
+    <span class="lab"><i id="dot" class="off"></i>Home Vault v11.11</span>
     <button class="fb" id="bCopy" title="목록 복사" aria-label="목록 복사">🔗</button>
     <button class="fb" id="bCfg" title="설정" aria-label="설정">⚙</button>
   </footer>
@@ -1788,6 +1790,13 @@ $("bkFile").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileR
   r.onload=function(){try{$("bkBox").value=String(r.result);armRestore(readBackup(String(r.result)),"'"+f.name+"' 파일")}catch(e){say("Home Vault 백업 파일이 아니에요")}};r.readAsText(f);this.value=""};
 /* 다른 앱에 갔다가 돌아오면 최신 내용 받아오기 */
 document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()});
+/* ✨ 옆 탭 · 📅 오늘에서 이 앱 기록을 바꾸면 바로 받기 — 안 받으면 이 탭이 다음에 저장할 때 그 변경을 덮어씀 (입력 중이면 화면만 칸에서 나올 때) */
+window.addEventListener("storage",function(e){
+  if(e.key!==KEY||!e.newValue)return;var p=null;try{p=JSON.parse(e.newValue)}catch(x){}
+  if(!p||!p.data)return;S.data=normAll(p.data);
+  var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){a.addEventListener("blur",function(){render()},{once:true});return}
+  render();
+});
 
 /* =====================================================================
    다섯 앱 공통 — 화면 설정 함께 쓰기 · 앱 바 숫자 · 앱 바 가운데 맞추기 · 🔎 다섯 앱 검색 · 🔌 연결 점검
@@ -2226,6 +2235,7 @@ function vcClose(){if(VC.el){VC.run++;svShow(VC.el,false)}}
 applyFont();applyZoom();
 loadCosLocal();   /* 같은 기기의 화장품 (GitHub 받기 전에도 검색되게) */
 try{var q1=new URLSearchParams(location.search).get("q");if(q1&&q1.trim()){S.q=q1.trim();$("q").value=S.q}}catch(e){}   /* 🔎 다섯 앱 검색에서 넘어오면 그 검색어로 */
+try{var qs0=new URLSearchParams(location.search),t0=qs0.get("tab"),f0=qs0.get("ff");if(TABS[t0])S.tab=t0;if(t0==="fridge"&&(f0==="soon"||f0==="past"))S.ff=f0}catch(e){}   /* ✨ v11.10 📅 오늘의 '냉장고 열기' → 냉장고 · 곧 */
 vsInit({app:"homevault",cfg:function(){return CFG},local:function(){return S.data},run:function(f){op(f)},pull:pull});   /* 토큰 지킴이 */
 render();navBadges();pull();
 </script>

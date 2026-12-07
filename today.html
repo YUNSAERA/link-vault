@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>오늘 · 챙길 것</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<!-- 홈 화면에 앱처럼 추가 (v1.1) -->
+<link rel="manifest" href="today-manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오늘">
+<link rel="apple-touch-icon" href="today-icon-192.png">
+<link rel="icon" href="today-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&family=Gowun+Dodum&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&family=Gowun+Dodum&display=swap"></noscript>
+<style>
+/* =====================================================================
+   디자인 토큰 — Clean Quest · Link Vault 와 같은 값 (라이트/다크)
+   ===================================================================== */
+:root{
+  --body:'Inter','Noto Sans KR','Gowun Dodum',sans-serif;--title:'Inter','Noto Sans KR','Gowun Dodum',sans-serif;
+  --page:#f5f6f8;--card:#ffffff;--ink:#18181b;--sub:#5c5c66;--muted:#767680;--field:#f4f4f5;--line:rgba(24,24,27,.06);
+  --accent:#0f766e;--accent2:#115e59;--soft:rgba(15,118,110,.09);--ring:rgba(15,118,110,.22);--item:#fafafa;--chip:#f4f4f5;--hover:#ececee;
+  --warn:#b45309;--warn-soft:rgba(217,119,6,.12);--danger:#dc2626;--danger-soft:rgba(220,38,38,.1);
+  --sm:0 1px 2px rgba(24,24,27,.03),0 4px 16px -4px rgba(24,24,27,.05);
+  --shadow:0 12px 32px -12px rgba(24,24,27,.08),0 2px 6px -1px rgba(24,24,27,.04);--onacc:#ffffff;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#0b0c0e;--card:#121417;--ink:#f4f4f5;--sub:#b6b6c0;--muted:#9a9aa4;--field:#1b1e23;--line:rgba(255,255,255,.07);
+  --accent:#2dd4bf;--accent2:#5eead4;--soft:rgba(45,212,191,.11);--ring:rgba(45,212,191,.24);--item:#171a1e;--chip:#1d2127;--hover:#242932;
+  --warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--danger:#f87171;--danger-soft:rgba(248,113,113,.14);
+  --sm:0 1px 2px rgba(0,0,0,.35),0 8px 24px -8px rgba(0,0,0,.45);--shadow:0 16px 40px -14px rgba(0,0,0,.6),0 4px 12px -2px rgba(0,0,0,.35);--onacc:#0b1110}}
+:root[data-theme="dark"]{
+  --page:#0b0c0e;--card:#121417;--ink:#f4f4f5;--sub:#b6b6c0;--muted:#9a9aa4;--field:#1b1e23;--line:rgba(255,255,255,.07);
+  --accent:#2dd4bf;--accent2:#5eead4;--soft:rgba(45,212,191,.11);--ring:rgba(45,212,191,.24);--item:#171a1e;--chip:#1d2127;--hover:#242932;
+  --warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);--danger:#f87171;--danger-soft:rgba(248,113,113,.14);
+  --sm:0 1px 2px rgba(0,0,0,.35),0 8px 24px -8px rgba(0,0,0,.45);--shadow:0 16px 40px -14px rgba(0,0,0,.6),0 4px 12px -2px rgba(0,0,0,.35);--onacc:#0b1110}
+
+/* ===== 기본 ===== */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.card,.card *{word-break:keep-all;overflow-wrap:anywhere}
+input,textarea,select{word-break:normal;overflow-wrap:normal}
+body{min-height:100dvh;padding:28px 16px 48px}
+.card{max-width:640px;margin:0 auto;padding:32px;background:var(--card);border-radius:28px;box-shadow:var(--shadow)}
+input,textarea,select{width:100%;border:1px solid transparent;background:var(--field);color:var(--ink);border-radius:14px;padding:12px 15px;font:400 15px/1.5 var(--body);outline:none;transition:background-color .2s,box-shadow .2s,border-color .2s}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:focus,textarea:focus,select:focus{background:var(--card);border-color:var(--ring);box-shadow:0 0 0 4px var(--soft)}
+button{font-family:var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .2s,color .2s,box-shadow .2s}
+button:not(:disabled):active{transform:scale(.96)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ===== 앱 전환 바 ===== */
+.appnav{display:flex;justify-content:center;gap:6px;max-width:640px;margin:0 auto 14px}
+.appnav a{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--sub);text-decoration:none;padding:7px 13px;border-radius:999px;background:var(--card);box-shadow:var(--sm);white-space:nowrap}
+.appnav a:hover{color:var(--ink)}
+.appnav a.on{background:var(--accent);color:var(--onacc)}
+.appnav .s{display:none}
+@media (max-width:420px){.appnav a{padding:7px 11px;font-size:13px}.appnav .l{display:none}.appnav .s{display:inline}}
+
+/* ===== 머리글 ===== */
+.head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.mark{width:40px;height:40px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:19px;flex:none}
+.head-text{flex:1;min-width:0}
+.head h1{font-family:var(--title);font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.025em;margin:0}
+.head-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.badge{background:var(--soft);color:var(--accent);font-weight:600;font-size:13px;min-width:38px;text-align:center;padding:6px 12px;border-radius:999px;flex:none}
+
+/* ===== 검색 · 탭 ===== */
+.search{position:relative;display:flex;align-items:center;margin-bottom:16px}
+.search .ico2{position:absolute;left:15px;color:var(--muted);font-size:16px;pointer-events:none}
+.search input{padding:13px 44px;font-size:15.5px}
+.sclear{position:absolute;right:10px;width:28px;height:28px;border:0;border-radius:999px;background:var(--hover);color:var(--sub);font-size:12px;display:grid;place-items:center;padding:0}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;background:var(--field);border-radius:16px;margin:0 0 24px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;background:transparent;color:var(--sub);font-weight:600;font-size:14px;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;padding:8px 4px;min-height:44px;border-radius:12px}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:var(--sm)}
+.tab .tm{font-size:12px;font-weight:500;color:var(--muted)}
+.tab.on .tm{color:var(--accent)}
+.tab .tm.warn{color:var(--warn);font-weight:600}
+
+/* ===== 공통 요소 ===== */
+.kicker{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.sect-title{font-family:var(--title);font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.45;margin-bottom:16px}
+.sect{background:var(--item);border-radius:22px;padding:22px 24px;margin-bottom:20px;box-shadow:var(--sm)}
+.sect input{background:var(--card)}
+.tabhead{margin-bottom:14px}
+.tabhead .sect-title{margin-bottom:0}
+.row{display:flex;gap:10px}
+.add{background:var(--accent);color:var(--onacc);border:0;border-radius:14px;font-weight:600;font-size:14px;padding:0 20px;min-height:46px;white-space:nowrap;flex:none;box-shadow:0 4px 14px -4px var(--ring)}
+.add:hover{background:var(--accent2)}
+.add.grow{flex:1}
+.soft{background:var(--chip);color:var(--sub);border:0;border-radius:14px;font-weight:600;font-size:14px;padding:10px 15px;min-height:42px}
+.soft:hover{color:var(--ink);background:var(--hover)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:38px;min-width:38px;padding:0 16px;border-radius:999px;border:0;background:var(--chip);color:var(--sub);font-weight:500;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.chip:hover{background:var(--hover);color:var(--ink)}
+.chip.on{background:var(--accent);color:var(--onacc);font-weight:600}
+.chip.warnc.on{background:var(--warn);color:#fff}
+.chip.sm{height:32px;padding:0 12px;font-size:13px}
+.mchip{height:30px;padding:0 11px;border-radius:999px;border:0;background:var(--item);color:var(--sub);font-size:12.5px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center}
+.mchip:hover{background:var(--soft);color:var(--accent)}
+.mchip.acc{background:var(--soft);color:var(--accent)}
+.mchip:disabled{opacity:.4;cursor:default}
+.rb{width:32px;height:32px;border-radius:999px;border:0;background:var(--item);color:var(--sub);font-size:13px;text-decoration:none;display:grid;place-items:center;flex:none;padding:0}
+.rb:hover{color:var(--accent);background:var(--soft)}
+.rb.del:hover{color:var(--danger);background:var(--danger-soft)}
+.empty{text-align:center;color:var(--muted);font-size:15px;line-height:1.6;padding:30px 16px;background:var(--card);border-radius:18px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5}
+.tag{font-size:12px;font-weight:500;padding:1px 8px;border-radius:6px;background:var(--item);color:var(--sub)}
+.iacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+
+/* ===== 오늘 챙길 것 ===== */
+.today{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 16px}
+.today .lbl{font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--accent);margin-right:2px}
+.today .chip{height:34px;font-size:13.5px}
+.today .chip.warnc{background:var(--warn-soft);color:var(--warn);font-weight:600}
+
+/* ===== 목록 카드 · 입력 칸 ===== */
+.fform{display:flex;flex-direction:column;gap:12px}
+.fld{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.fld>span,.flab{font-size:13px;font-weight:600;color:var(--sub)}
+.fform .add{width:100%}
+.fedit .add{background:var(--warn)}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:13px 14px;box-shadow:0 1px 3px rgba(24,24,27,.05)}
+.item.wrap{flex-wrap:wrap}
+.item>.iacts{flex-basis:100%;margin-top:0;padding-left:52px}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--item);display:grid;place-items:center;font-size:18px;flex:none}
+.txt{flex:1;min-width:0}
+.t{font-weight:600;font-size:15.5px;line-height:1.4}
+.d{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:3px}
+.dd{font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;background:var(--soft);color:var(--accent);flex:none;white-space:nowrap}
+.dd.warn{background:var(--warn-soft);color:var(--warn)}
+.dd.bad{background:var(--danger-soft);color:var(--danger)}
+
+/* ===== 설정 패널 ===== */
+.panel{display:none;background:var(--item);border-radius:22px;padding:22px 24px;margin-top:20px;box-shadow:var(--sm)}
+.panel.show{display:block}
+.cfg label{display:block;font-size:13px;font-weight:600;color:var(--sub);margin:14px 0 6px}
+.cfg label:first-child{margin-top:0}
+.cfg input{background:var(--card)}
+.cfg .row{margin-top:14px;flex-wrap:wrap}
+.cfg .gap{height:1px;background:var(--line);margin:20px 0 6px}
+.bkrow{display:flex;gap:8px;flex-wrap:wrap}
+.bkrow .soft,.bkrow label.soft{flex:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap}
+#bkBox{height:90px;resize:vertical;font-size:12.5px;margin-top:8px;background:var(--card)}
+
+/* ===== 알림 토스트 (화면 아래 · 실행 취소 버튼) ===== */
+.msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:14px;background:var(--ink);color:var(--card);box-shadow:var(--shadow);font-size:14px;font-weight:500;line-height:1.45;display:flex;align-items:center;gap:12px}
+.msg:empty{display:none}
+.msg-undo{border:0;background:transparent;color:#5eead4;font-weight:700;font-size:14px;padding:4px 2px;min-height:32px;flex:none}
+:root[data-theme="dark"] .msg-undo{color:#0f766e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .msg-undo{color:#0f766e}}
+
+/* ===== 푸터 ===== */
+.foot{display:flex;align-items:center;gap:8px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.lab{flex:1;min-width:0;font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.lab i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lab i.busy{background:#f59e0b}.lab i.err{background:#ef4444}.lab i.off{background:var(--muted);opacity:.5}
+.fb{width:38px;height:38px;border-radius:999px;border:0;background:var(--field);color:var(--sub);font-size:15px;display:grid;place-items:center;flex:none}
+.fb:hover{background:var(--hover);color:var(--ink)}
+
+
+/* ===== 앱 바 숫자 · 토큰 알림 띠 · 앱 바 (다섯 앱 공통) ===== */
+.appnav a{position:relative}
+.appnav .nb{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#f59e0b;color:#fff;font-size:11px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--page)}
+/* ===== 토큰 · 저장 알림 띠 (다섯 앱 공통) ===== */
+.vsbar{display:flex;align-items:flex-start;gap:10px;margin:0 auto 14px;padding:14px 12px 14px 18px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 34px -18px rgba(0,0,0,.28);font-size:14px;line-height:1.55}
+.vsbar[hidden]{display:none}
+.vsbar .vt{flex:1;min-width:0}
+.vsbar .vt>b{display:block;font-weight:700;margin-bottom:2px}
+.vsbar .vx{font-size:13px;color:var(--sub)}
+.vsbar .va{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vsbar .va>*{border:0;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;line-height:1.3;cursor:pointer;text-decoration:none;background:var(--soft,var(--chip,rgba(127,127,127,.12)));color:var(--ink)}
+.vsbar .va>.pri{background:var(--accent);color:var(--onacc,#fff)}
+.vsbar .vc{flex:none;width:30px;height:30px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:14px;cursor:pointer}
+:root[data-theme="dark"] .vsbar .va>.pri{color:var(--onacc,#0b1110)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vsbar .va>.pri{color:var(--onacc,#0b1110)}}
+/* ===== 앱 바 여섯 칸(📅 오늘 + 다섯 앱) + 🔎 (공통): 좁으면 짧은 이름 → 700px 아래에서는 그림 위 · 이름 아래로 한 줄에 ===== */
+@media (max-width:859px){.appnav .l{display:none}.appnav .s{display:inline}}
+@media (max-width:700px){
+  nav.appnav{gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0 6px;margin-top:-8px;margin-bottom:8px}
+  nav.appnav::-webkit-scrollbar{display:none}
+  nav.appnav a{flex:1 1 0;min-width:44px;flex-direction:column;justify-content:center;gap:0;padding:6px 2px 5px;border-radius:14px;font-size:17px;line-height:1.25}
+  nav.appnav .s{display:block;font-size:11.5px;font-weight:600;letter-spacing:-.01em}
+  nav.appnav .nb{top:-6px;right:2px}
+  nav.appnav .xs-btn{flex:0 0 36px;padding:0;border-radius:14px;font-size:16px}
+}
+@media (max-width:359px){nav.appnav{gap:3px}nav.appnav a{min-width:0;padding:6px 0 5px}nav.appnav .s{font-size:11px;letter-spacing:-.04em}nav.appnav .xs-btn{flex:0 0 30px}}
+/* ===== 🔎 다섯 앱 검색 (다섯 앱 공통) ===== */
+.appnav .xs-btn{flex:none;border:0;border-radius:999px;padding:0 12px;min-height:34px;background:var(--card,#fff);color:var(--sub,#5c5c66);box-shadow:var(--sm,var(--shadow-sm,0 1px 2px rgba(24,24,27,.06)));font-size:15px;cursor:pointer;align-self:stretch}
+.appnav .xs-btn:hover{color:var(--ink,#18181b)}
+html.xs-on,html.xs-on body{overflow:hidden}
+.xs{position:fixed;inset:0;z-index:70;background:rgba(9,9,11,.42);display:flex;justify-content:center;align-items:flex-start;padding:max(14px,env(safe-area-inset-top,0px)) 12px 12px}
+.xs[hidden]{display:none}
+.xsbox{width:100%;max-width:560px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#18181b);border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.xshd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line,rgba(24,24,27,.08))}
+.xshd>span{color:var(--muted,#767680);font-size:18px}
+.xshd input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:16px;padding:8px 0;box-shadow:none}
+.xshd input:focus{box-shadow:none;background:transparent}
+.xsx{flex:none;width:36px;height:36px;border:0;border-radius:999px;background:var(--field,#f4f4f5);color:var(--sub,#5c5c66);font-size:14px;cursor:pointer}
+.xsres{overflow:auto;padding:6px 8px 12px}
+.xsg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 8px 4px;font-size:12.5px;color:var(--muted,#767680);text-decoration:none}
+.xsg b{font-weight:700;color:var(--sub,#5c5c66)}
+.xsg span{color:var(--accent,#0f766e);font-weight:600;white-space:nowrap}
+.xsr{display:flex;flex-direction:column;gap:1px;padding:9px 10px;border-radius:12px;color:var(--ink,#18181b);text-decoration:none}
+.xsr:hover,.xsr:focus-visible{background:var(--soft,rgba(15,118,110,.09))}
+.xsr span{font-size:14.5px;font-weight:600;line-height:1.4}
+.xsr small{font-size:12px;color:var(--muted,#767680);line-height:1.4}
+.xsmore{display:block;padding:4px 10px 6px;font-size:12.5px;font-weight:600;color:var(--accent,#0f766e);text-decoration:none}
+.xsnote{padding:14px 10px;font-size:13px;color:var(--muted,#767680);line-height:1.6}
+.xsnote.small{padding-top:6px;font-size:12px}
+/* ===== 🔌 연결 점검 (다섯 앱 공통) ===== */
+.vcbtn{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;min-height:44px;padding:10px 14px;background:var(--soft,rgba(15,118,110,.09));color:var(--accent,#0f766e);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:center}
+.vcbtn:hover{background:var(--accent,#0f766e);color:var(--onacc,#fff)}
+.vctop{padding:12px 10px 12px 16px}
+.vctop b{flex:1;font-size:16px}
+.vcagain{flex:none;border:0;border-radius:999px;padding:8px 12px;background:var(--field,#f4f4f5);color:var(--sub,#5c5c66);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.vcsum{margin:8px 8px 4px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:700;background:var(--field,#f4f4f5);color:var(--sub,#5c5c66)}
+.vcsum.ok{background:var(--soft,rgba(15,118,110,.09));color:var(--accent,#0f766e)}
+.vcsum.warn{background:var(--warn-soft,rgba(180,83,9,.1));color:var(--warn,#b45309)}
+.vchd{margin:16px 8px 2px;font-size:12.5px;font-weight:700;color:var(--sub,#5c5c66)}
+.vcnote{margin:0 8px 4px;font-size:12px;color:var(--muted,#767680);line-height:1.5}
+.vcbody+.vcnote{margin-top:12px;text-align:center}
+.vcrow{display:flex;align-items:center;gap:10px;padding:9px 8px;border-bottom:1px solid var(--line,rgba(24,24,27,.08))}
+.vcsec>.vcrow:last-child{border-bottom:0}
+.vci{flex:none;width:22px;text-align:center}
+.vcn{flex:1;min-width:0;display:flex;flex-direction:column}
+.vcn b{font-size:14px;font-weight:600}
+.vcn small{font-size:12px;color:var(--muted,#767680);line-height:1.45}
+.vcs{flex:none;max-width:48%;text-align:right;font-size:13px;font-weight:700;color:var(--muted,#767680)}
+.vcrow.ok .vcs{color:var(--accent,#0f766e)}
+.vcrow.warn .vcs{color:var(--warn,#b45309)}
+.vcrow.bad .vcs{color:var(--danger,#dc2626)}
+.vcrow.bad .vcn small,.vcrow.warn .vcn small{color:var(--sub,#5c5c66)}
+/* ===== 📅 오늘 ===== */
+.tcard{background:var(--item);border-radius:22px;padding:16px 18px 10px;margin-bottom:14px;box-shadow:var(--sm)}
+.thd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.thd h2{margin:0;font-family:var(--title);font-size:17px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.tn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-size:12px;font-weight:700}
+.tlink{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:600;text-decoration:none}
+.tlead{font-size:14px;color:var(--sub);margin:2px 0 4px}
+.tlead.done{color:var(--accent);font-weight:600}
+.trow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.trow:last-child{border-bottom:0}
+a.trow{margin:0 -8px;padding:10px 8px;border-radius:12px}
+a.trow:hover,a.trow:focus-visible{background:var(--soft)}
+a.trow:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+.tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:15px;font-weight:600;line-height:1.4}
+.tt small{font-size:12.5px;font-weight:400;color:var(--sub);line-height:1.45}
+.tr{flex:none;font-size:13px;font-weight:600;color:var(--sub);text-align:right}
+.tr.warn{color:var(--warn)}
+.tr.tag{color:var(--accent);background:var(--soft);border-radius:999px;padding:3px 9px;font-size:12px}
+.tgo{flex:none;color:var(--muted);font-size:18px;line-height:1}
+/* v1.1 바로 체크 버튼 줄 (줄 아래 한 줄 전체) */
+.trow.has{flex-wrap:wrap;row-gap:6px}
+.tacts{flex:1 1 100%;display:flex;gap:6px;flex-wrap:wrap}
+.tchip{border:0;border-radius:999px;padding:0 13px;min-height:34px;font-size:13px;font-weight:600;background:var(--soft);color:var(--accent)}
+.tchip.warn{background:var(--warn-soft);color:var(--warn)}
+.tchip:hover{filter:brightness(.97)}
+.tmore{display:block;padding:10px 0 6px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.tok{font-size:14px;color:var(--sub);background:var(--item);border-radius:16px;padding:12px 16px;line-height:1.55}
+.tempty{background:var(--item);border-radius:22px;padding:22px 20px;font-size:14px;color:var(--sub);line-height:1.6}
+.tempty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+.tfrom{font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.5}
+.tfrom:empty{display:none}
+@media (max-width:420px){.card{padding:22px 16px}.tcard{padding:14px 14px 8px}}
+/* 넓은 화면: 다른 앱처럼 넓게 · 칸은 두 줄로 */
+@media (min-width:860px){
+  body{padding:28px 24px 56px}
+  .card{max-width:1160px;padding:36px 40px}
+  .appnav{max-width:1160px;justify-content:flex-start}
+  #secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .tcard{margin-bottom:0}
+  .tok{margin-top:16px}
+}
+@media (min-width:1280px){.card{max-width:1280px}.appnav{max-width:1280px}}
+</style>
+</head>
+<body>
+<!-- 앱 오가기 -->
+<nav class="appnav" aria-label="앱 이동">
+  <a href="today.html" class="on" aria-current="page">📅 <span class="l">오늘</span><span class="s">오늘</span></a>
+  <a href="cleanup.html">🫙 <span class="l">Clean Quest</span><span class="s">정리</span></a>
+  <a href="index.html">🗂️ <span class="l">Link Vault</span><span class="s">링크</span></a>
+  <a href="home.html">🏠 <span class="l">Home Vault</span><span class="s">우리집</span></a>
+  <a href="cosmetic.html">🧴 <span class="l">Cosmetic Vault</span><span class="s">화장품</span></a>
+  <a href="wellness.html">🌿 <span class="l">Wellness Vault</span><span class="s">웰니스</span></a>
+</nav>
+<div class="card" id="mainCard">
+  <header class="head">
+    <div class="mark" aria-hidden="true">📅</div>
+    <div class="head-text"><h1>오늘</h1><div class="head-sub" id="tDate"></div></div>
+    <span class="badge" id="count" title="챙길 것">0</span>
+  </header>
+  <div id="secs"></div>
+  <div class="tok" id="tOk" hidden></div>
+  <div class="foot">
+    <span class="lab"><i id="dot" class="off"></i>오늘 v1.3</span>
+    <button class="fb" id="bRe" type="button" title="GitHub 에서 다시 받기" aria-label="GitHub 에서 다시 받기">↻</button>
+  </div>
+  <div class="tfrom" id="tFrom" role="status"></div>
+</div>
+<!-- 알림 (실행 취소 버튼 포함) -->
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+<script>
+/* =====================================================================
+   📅 오늘 v1.3 — 다섯 앱에서 '오늘 챙길 것'만 한 장에 + 그 자리에서 바로 체크
+   보기: 이 기기 저장소 → 연결돼 있으면 GitHub 최신으로
+   바로 체크(v1.1): 🥬 다 먹음 · 버림 / 🧴 다 썼어요 · 버렸어요 / 🌿 했어요 — 각 앱 버튼과 같은 변경을 그 앱 저장소 · GitHub 에
+   --------------------------------------------------------------------------
+    1. 설정값 · 상태
+    2. 기본 도구
+    3. 데이터 ............... 이 기기 저장소 · GitHub (Clean Quest · Home Vault 와 같은 연결 정보)
+    4. 계산 ................. 정리 · 냉장고 · 화장품 · 웰니스 (각 앱 · 앱 바 숫자와 같은 기준)
+    5. 그리기
+    6. 바로 체크 ............ 각 앱과 같은 변경 · 이 기기 → GitHub (최신본에 다시 적용) · 실패하면 토큰 지킴이처럼 기억 · 실행 취소
+    7. 다섯 앱 공통 블록 (화면 설정 · 앱 바 숫자 · 🔎 검색)
+    8. 시작
+   ===================================================================== */
+
+/* =====================================================================
+   1. 설정값 · 상태
+   ===================================================================== */
+var FONTS={
+  noto:{body:"'Inter','Noto Sans KR','Gowun Dodum',sans-serif",title:"'Inter','Noto Sans KR','Gowun Dodum',sans-serif"},
+  jua:{body:"'Noto Sans KR','Gowun Dodum',sans-serif",title:"'Jua','Noto Sans KR',sans-serif"},
+  gowun:{body:"'Gowun Dodum','Noto Sans KR',sans-serif",title:"'Gowun Dodum','Noto Sans KR',sans-serif"}
+};
+/* 앱 표: ls = 이 기기 저장 이름 · pend = 'GitHub 에 못 올린 변경' 이름(토큰 지킴이 vault:pend:…) · file = 받아서 보는 비공개 저장소 파일
+   files = 바로 체크로 올리는 파일들 (그 파일에 든 칸 · 커밋 글 = 그 앱과 같음) — 정리(cq)는 보기만
+   이 순서대로 GitHub 에서 받음 */
+var APPS={
+  cq:{ls:"cleanquest:v1",pend:"cleanquest",file:"cleanup.json"},
+  home:{ls:"homevault:v1",pend:"homevault",file:"home.json",files:[{path:"home.json",keys:["zones","fridge"],msg:"Update home items",always:true},{path:"log.json",keys:["foodlog"],msg:"Update food log"}]},
+  cos:{ls:"cosmeticvault:v1",pend:"cosmeticvault",file:"cosmetic.json",files:[{path:"cosmetic.json",keys:null,msg:"Update cosmetics"}]},
+  well:{ls:"wellnessvault:v1",pend:"wellnessvault",file:"wellness.json",files:[{path:"wellness.json",keys:null,msg:"Update wellness"}]}};
+var TAPGAP=500;   /* 바로 체크 버튼은 0.5초에 한 번 (더블 탭이면 줄이 사라진 자리로 올라온 아래 줄 버튼까지 눌림) */
+var MAXROWS=5;   /* 칸마다 이만큼만 보이고 나머지는 '외 N개' */
+/* 정리 다음 칸들: 그림 · 이름 · 데이터(data() 의 키) · 줄 만들기 · '열기' 주소 (기한 지난 화장품이 있으면 '지난 것'만) */
+var SECTIONS=[
+  {icon:"🥬",title:"냉장고",key:"home",rows:fridgeRows,href:function(){return "home.html?tab=fridge&ff=soon"}},
+  {icon:"🧴",title:"화장품",key:"cos",rows:cosRows,href:function(R){return R.some(function(r){return r.warn})?"cosmetic.html?cond=past":"cosmetic.html"}},
+  {icon:"🌿",title:"웰니스",key:"well",rows:wellRows,href:function(){return "wellness.html?tab=today"}}];
+var WEEK=["일","월","화","수","목","금","토"];
+var S={theme:"",font:"noto",zoom:1,
+  remote:{},     /* GitHub 에서 받은 것 {cq, home, cos, well} */
+  at:0,when:"",busy:false,err:"",day:"",
+  chain:{},fly:{},   /* 바로 체크: 앱마다 차례로 올리기 · 올리는 중인 개수 (그동안 받은 GitHub 것으로 덮지 않음) */
+  tapAt:0,refT:null,  /* 마지막 바로 체크 시각 (더블 탭 막기) · 옆 탭 변경 뒤 다시 받기 예약 */
+  undo:null};        /* 마지막 바로 체크 되돌리기 {app, fn, inv} */
+
+/* =====================================================================
+   2. 기본 도구
+   ===================================================================== */
+function $(id){return document.getElementById(id)}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i])p.appendChild(arguments[i]);return p}
+function arr(x){return Array.isArray(x)?x:[]}
+function today(){return nbIso(new Date())}
+function dayShift(iso,k){var p=iso.split("-");return nbIso(new Date(+p[0],+p[1]-1,+p[2]+k))}
+function clock(){var t=new Date();return ("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2)}
+function dateLabel(){var t=new Date();return (t.getMonth()+1)+"월 "+t.getDate()+"일 "+WEEK[t.getDay()]+"요일"}
+function applyFont(){var f=FONTS[S.font]||FONTS.noto,r=document.documentElement.style;r.setProperty("--body",f.body);r.setProperty("--title",f.title)}
+function applyZoom(){$("mainCard").style.zoom=S.zoom}
+function setDot(k){$("dot").className=k}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function isObj(x){return !!x&&typeof x==="object"&&!Array.isArray(x)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+/* 목록에서 id 로 찾기 · 빼기 (빈 칸 · 깨진 항목은 건너뜀) */
+function byId(L,id){return arr(L).filter(function(x){return x&&x.id===id})[0]}
+function dropId(L,id){return arr(L).filter(function(x){return !(x&&x.id===id)})}
+/* GitHub 파일 내용(base64) ↔ JSON */
+function unb64(c){return JSON.parse(decodeURIComponent(escape(atob(String(c||"").replace(/\n/g,"")))))}
+function b64(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o,null,1))))}
+/* 화면에 쓰는 글자: 글자 · 숫자만 (깨진 값은 빈 칸 — 각 앱은 읽을 때 이렇게 정리함) · 이름이 비면 '(이름 없음)' */
+function txt(v){return typeof v==="string"?v:typeof v==="number"&&isFinite(v)?String(v):""}
+function nm(v){return txt(v)||"(이름 없음)"}
+/* 남은 날 → 글자 (끝 = "까지" · 지남) */
+function leftText(d){return d<0?(-d)+"일 지남":d===0?"오늘까지":d===1?"내일까지":d+"일 남음"}
+
+/* =====================================================================
+   3. 데이터
+   ===================================================================== */
+function localData(){
+  var q=nbLS(APPS.cq.ls);
+  return{cq:q&&q.d&&Array.isArray(q.d.sources)?q.d:null,recent:q&&q.recent||null,
+    home:nbRead(APPS.home.ls),cos:nbRead(APPS.cos.ls),well:nbRead(APPS.well.ls)};
+}
+/* GitHub 에서 받은 게 있으면 그것, 없으면 이 기기 것 ('방금 한 곳'은 이 기기에만 있음)
+   v1.2: 그 앱에 GitHub 에 못 올린 변경이 있으면 이 기기 것이 더 새것 → 이 기기 것 (그 앱 화면과 같게) */
+function pending(k){return !!nbLS("vault:pend:"+APPS[k].pend)}
+function data(){
+  var L=localData(),R=S.remote;
+  function pickR(k,okR){return okR&&!(pending(k)&&L[k])?R[k]:L[k]}
+  return{cq:pickR("cq",R.cq&&Array.isArray(R.cq.sources)),recent:L.recent,home:pickR("home",R.home),cos:pickR("cos",R.cos),well:pickR("well",R.well)};
+}
+function fetchOne(c,k){
+  return svGet(c,APPS[k].file).then(function(g){
+    if(g.s===404)return;   /* 그 앱을 안 써서 파일이 없음 */
+    if(g.s<200||g.s>=300||!g.j){S.err=String(g.s||"network");return}
+    if(S.fly[k])return;   /* 바로 체크를 올리는 중 → 화면은 그 결과로 */
+    try{S.remote[k]=unb64(g.j.content)}catch(e){S.err="읽기"}
+  });
+}
+/* force 가 아니면 1분에 한 번만 */
+function fetchAll(force){
+  var c=svCfg("homevault:cfg");
+  if(!c){setDot("off");render();return}
+  if(S.busy||(!force&&Date.now()-S.at<60000))return;
+  S.busy=true;S.err="";setDot("busy");renderFrom();
+  Promise.all(Object.keys(APPS).map(function(k){return fetchOne(c,k)})).then(function(){
+    S.busy=false;S.at=Date.now();S.when=clock();setDot(S.err?"err":"");render();
+  });
+}
+
+/* =====================================================================
+   4. 계산 — 각 앱과 같은 기준
+   ===================================================================== */
+/* --- 🫙 정리 (Clean Quest 의 cellsOf · remainingCount · dayCount · streak 과 같음) --- */
+function cqSrcs(d){return arr(d&&d.sources).filter(function(s){return s&&s.id})}   /* 깨진 칸은 건너뜀 (v1.2) */
+function cqCells(s){var a=[],n=new Date(),Y=n.getFullYear(),M=n.getMonth()+1;for(var y=s.from;y<=Y;y++)for(var m=1;m<=12;m++){if(y===Y&&m>M)break;a.push(y+"-"+("0"+m).slice(-2))}return a}
+/* 남은 칸 · 개수 (카운터를 아직 시작 안 했으면 null) */
+function cqLeft(d,s){
+  if(s.type==="count"){var c=(d.counts||{})[s.id];return c&&c.total&&isFinite(+c.left)?Math.max(0,+c.left):null}
+  if(s.type==="list")return arr((d.lists||{})[s.id]).filter(function(i){return i&&!i.done}).length;
+  var g=(d.grid||{})[s.id]||{};return cqCells(s).filter(function(k){var v=g[k]||0;return v!==2&&v!==3}).length;
+}
+/* 다른 앱에서 한 정리 (집 정리한 서랍 · 다 쓰거나 버린 화장품) — 날짜별 개수 */
+function outByDay(D){
+  var by={};function put(k){by[k]=(by[k]||0)+1}
+  if(D.home)arr(D.home.zones).forEach(function(z){arr(z&&z.boxes).forEach(function(b){arr(b&&b.tidy).forEach(function(t){if(typeof t==="string")put(t)})})});
+  if(D.cos)arr(D.cos.items).forEach(function(x){if(x&&x.status==="used"&&nbDays(x.done)!==null)put(x.done)});
+  return by;
+}
+function cqAct(d,id,k){return (((d.act||{})[id])||{})[k]||0}
+function cqMark(d,id,k){return (((d.marks||{})[id])||{})[k]||0}
+function cqDayCount(d,out,k){
+  var n=0;cqSrcs(d).forEach(function(s){n+=cqAct(d,s.id,k)+(cqMark(d,s.id,k)===1?1:0)});
+  return Math.max(n,(d&&d.log||{})[k]||0)+(out[k]||0);
+}
+function cqDayAny(d,out,k){
+  if(((d&&d.log||{})[k]||0)>0||(out[k]||0)>0)return true;
+  return cqSrcs(d).some(function(s){return cqAct(d,s.id,k)>0||cqMark(d,s.id,k)===1});
+}
+function cqStreak(d,out){var k=today(),n=0;if(!cqDayAny(d,out,k))k=dayShift(k,-1);while(cqDayAny(d,out,k)){n++;k=dayShift(k,-1)}return n}
+/* 줄 아래 글자: 남은 칸 · 개수 · 📍 어디까지 (Clean Quest '어디까지 했지'와 같은 모양) · 메모 */
+function cqSub(d,s){
+  var n=cqLeft(d,s),p=[n===null?"카운터 시작 전":"남은 "+n+(s.type==="grid"?"달":"개")];
+  if(typeof s.upto==="string"&&/^\d{4}-\d\d-\d\d$/.test(s.upto)){var u=s.upto.split("-");p.push("📍 "+u[0]+"년 "+(+u[1])+"월 "+(+u[2])+"일 것까지")}
+  if(typeof s.unote==="string"&&s.unote)p.push(s.unote);
+  return p.join(" · ");
+}
+/* 할 곳: 방금 하던 곳(이 기기) → 정한 순서대로, 다 끝낸 건 빼고 3개 */
+function cqRows(D){
+  var d=D.cq,L=cqSrcs(d).filter(function(s){var n=cqLeft(d,s);return n===null||n>0});
+  var r=D.recent&&D.recent.srcId,i=-1;L.forEach(function(s,j){if(s.id===r)i=j});
+  if(i>0)L.unshift(L.splice(i,1)[0]);
+  return L.slice(0,3).map(function(s){
+    return{t:(txt(s.emoji)?txt(s.emoji)+" ":"")+nm(s.name),sub:cqSub(d,s),tag:s.id===r?"↩ 이어서":"",href:"cleanup.html?src="+encodeURIComponent(s.id)};
+  });
+}
+/* 남은 날(days)이 max 이하인 것만 급한 순으로 → 줄 */
+function dueRows(list,days,max,toRow){
+  return list.map(function(x){return{x:x,d:days(x)}}).filter(function(o){return o.d!==null&&o.d<=max})
+    .sort(function(a,b){return a.d-b.d}).map(function(o){return toRow(o.x,o.d)});
+}
+/* --- 🥬 냉장고: 유통기한 3일 안 · 지난 것 (Home Vault '곧' 칩 · 앱 바 숫자와 같음) --- */
+function fridgeRows(h){
+  return dueRows(arr(h&&h.fridge).filter(Boolean),function(f){return nbDays(f.exp)},3,
+    function(f,d){return{t:nm(f.name),r:leftText(d),warn:d<=0,k:"home:"+f.id,
+      acts:[["✓ 다 먹음","",function(){foodOut(f,"eat")}]].concat(d<0?[["🗑 버림","warn",function(){foodOut(f,"toss")}]]:[])}});
+}
+/* --- 🧴 화장품: 기한 30일 안 · 지난 것 (쓰는 중 · 쟁여둠, Cosmetic Vault 와 같은 기한 계산) --- */
+function cosRows(m){
+  return dueRows(arr(m&&m.items).filter(function(x){return x&&x.status!=="used"}),nbCosDays,30,
+    function(x,d){return{t:(txt(x.brand)?txt(x.brand)+" ":"")+nm(x.name),r:d<0?"기한 "+(-d)+"일 지남":leftText(d),warn:d<0,k:"cos:"+x.id,
+      acts:(d<0?[["🗑 버렸어요","warn",function(){cosDone(x,true)}]]:[]).concat(x.status==="active"?[["✓ 다 썼어요","",function(){cosDone(x,false)}]]:[])}});
+}
+/* --- 🌿 웰니스: 📅 할 차례 기기(오래 밀린 것부터) + 💊 7일 안에 떨어지는 영양제 (앱 바 숫자와 같음) --- */
+function everyText(n){return n===7?"주 1회":n%7===0?(n/7)+"주마다":n+"일마다"}
+function wellRows(w){
+  if(!w)return[];
+  var td=today(),last={},dev=[],sup=[];
+  arr(w.log).forEach(function(l){if(l&&l.dev&&typeof l.day==="string"&&(!last[l.dev]||l.day>last[l.dev]))last[l.dev]=l.day});
+  arr(w.devices).forEach(function(d){
+    if(!d||d.on===false||!(+d.every>0)||!last[d.id]||last[d.id]===td)return;
+    var g=nbDays(last[d.id]);if(g===null||-g<+d.every)return;
+    var over=-g-(+d.every);dev.push({t:nm(d.name),sub:everyText(+d.every),r:over?over+"일 밀림":"오늘 할 차례",warn:over>0,o:over,k:"well:"+d.id,acts:[["✓ 했어요","",function(){devDone(d)}]]});
+  });
+  arr(w.supps).forEach(function(s){var e=nbSuppEnd(s);if(s&&s.on!==false&&e!==null&&e<=7)sup.push({t:"💊 "+nm(s.name),r:e<0?"다 떨어졌어요":e===0?"오늘 떨어져요":e+"일 뒤 떨어져요",warn:e<=0,o:e})});
+  dev.sort(function(a,b){return b.o-a.o});sup.sort(function(a,b){return a.o-b.o});
+  return dev.concat(sup);
+}
+
+/* =====================================================================
+   5. 그리기
+   ===================================================================== */
+function row(r){
+  var tx=add(el("span","tt"),el("span",null,r.t),r.sub?el("small",null,r.sub):null);
+  var right=r.tag||r.r?el("span","tr"+(r.warn?" warn":"")+(r.tag?" tag":""),r.tag||r.r):null;
+  if(!r.href){
+    var dv=add(el("div","trow"+(r.acts&&r.acts.length?" has":"")),tx,right);
+    if(r.acts&&r.acts.length){var ta=el("div","tacts");dv.appendChild(ta);
+      r.acts.forEach(function(x,i){var b=el("button","tchip"+(x[1]?" "+x[1]:""),x[0]);b.type="button";b.dataset.k=r.k+":"+i;b.setAttribute("aria-label",r.t+" "+x[0].replace(/^\S+\s/,""));b.onclick=function(){if(tapBusy())return;x[2]()};ta.appendChild(b)})}
+    return dv;
+  }
+  var a=add(el("a","trow go"),tx,right,el("span","tgo","›"));a.href=r.href;return a;
+}
+function card(box,icon,title,href,rows,lead,key){
+  var c=el("section","tcard"),h=el("div","thd"),a=el("a","tlink","열기 →");a.href=href;a.setAttribute("aria-label",title+" 열기");
+  add(h,add(el("h2"),document.createTextNode(icon+" "+title),rows.length&&!lead?el("span","tn",String(rows.length)):null),a);
+  if(key){c.dataset.app=key;a.dataset.k="link:"+key}
+  add(c,h,lead||null);
+  rows.slice(0,MAXROWS).forEach(function(r){c.appendChild(row(r))});
+  if(rows.length>MAXROWS){var m=el("a","tmore","외 "+(rows.length-MAXROWS)+"개 더 보기 →");m.href=href;c.appendChild(m)}
+  box.appendChild(c);
+}
+/* 정리 칸: 오늘 한 것 · 연속 + 할 곳 3개 */
+function cqCard(box,D){
+  if(!D.cq)return false;
+  var out=outByDay(D),n=cqDayCount(D.cq,out,today()),k=cqStreak(D.cq,out),rows=cqRows(D);
+  var lead=el("div","tlead"+(n?" done":""),n?"오늘 활동 "+n+"건"+(k>1?" · 🔥 "+k+"일째":""):k?"오늘은 아직이에요 · 🔥 "+k+"일 이어가기":"오늘 한 칸부터 시작해요");
+  if(!rows.length)rows=[{t:"🎉 정리할 곳을 모두 끝냈어요"}];
+  card(box,"🫙","정리","cleanup.html",rows,lead,"cq");
+  return true;
+}
+function renderFrom(){
+  var c=svCfg("homevault:cfg");
+  $("tFrom").textContent=!c?"이 기기 기록 기준 · GitHub 연결은 다른 앱 ⚙ 에서":S.busy?"GitHub 받는 중…":S.err?"GitHub 받기 실패 ("+S.err+") — 이 기기 기록 기준":S.when?"GitHub 최신 · "+S.when:"";
+}
+/* 다시 그려도 포커스는 같은 버튼에 (GitHub 에 올린 뒤 다시 그릴 때 · 키보드) */
+function keepFocus(fn){
+  var a=document.activeElement,k=a&&a.dataset?a.dataset.k:"";fn();
+  if(k)[].some.call(document.querySelectorAll("[data-k]"),function(e){if(e.dataset.k===k){e.focus();return true}return false});
+}
+function render(){keepFocus(draw)}
+function draw(){
+  var D=data(),box=$("secs"),ok=[],n=0;box.textContent="";S.day=today();
+  $("tDate").textContent=dateLabel();
+  var any=cqCard(box,D);
+  SECTIONS.forEach(function(x){
+    var d=D[x.key];if(!d)return;any=true;   /* 안 쓰는 앱은 아예 안 나옴 */
+    var rows=x.rows(d);if(!rows.length){ok.push(x.icon+" "+x.title);return}
+    n+=rows.length;card(box,x.icon,x.title,x.href(rows),rows,null,x.key);
+  });
+  if(!any)box.appendChild(add(el("div","tempty"),el("b",null,"아직 모을 기록이 없어요"),
+    el("div",null,"Clean Quest · Home Vault · Cosmetic Vault · Wellness Vault 에 적은 것 중 오늘 챙길 것만 여기에 모여요. GitHub 연결은 그 앱들의 ⚙ 설정과 같이 써요.")));
+  var t=$("tOk");t.hidden=!ok.length;t.textContent=ok.length?"✓ "+ok.join(" · ")+" — 오늘 챙길 것 없어요":"";
+  $("count").textContent=String(n);$("count").title="챙길 것 "+n+"개";
+  renderFrom();
+}
+
+/* =====================================================================
+   6. 바로 체크
+   - fn 은 '있는 칸만' 고쳐서 이 기기 전체 데이터에도 · GitHub 파일 하나(home.json · log.json …)에도 같은 결과
+   - fn 안의 id · 날짜 · 시각은 밖에서 미리 정함 (GitHub 최신본에 다시 적용해도 같게 — 각 앱 op 와 같은 규칙)
+   ===================================================================== */
+/* 🥬 Home Vault '다 먹음'(eat) · 기한 지난 걸 ✕(toss) 와 같음: 냉장고에서 빼고 log.json 에 {id:"e"+식품 id, n, k, d} (같은 식품은 한 번만) */
+function foodOut(f,kind){
+  var td=today(),lg={id:"e"+f.id,n:f.name,k:kind,d:td},cur=data().home,at=arr(cur&&cur.fridge).map(function(i){return i&&i.id}).indexOf(f.id);
+  var loc=nbRead("homevault:v1"),had=!!byId(loc&&loc.foodlog,lg.id);   /* 원래 있던 기록이면 실행 취소 때 남김 */
+  commit("home",function(x){
+    if(Array.isArray(x.fridge))x.fridge=dropId(x.fridge,f.id);
+    if(Array.isArray(x.foodlog)&&!byId(x.foodlog,lg.id))x.foodlog.push(lg);
+    return x;
+  },function(x){
+    if(Array.isArray(x.fridge)&&!byId(x.fridge,f.id))x.fridge.splice(Math.max(0,Math.min(at,x.fridge.length)),0,clone(f));
+    if(Array.isArray(x.foodlog)&&!had)x.foodlog=dropId(x.foodlog,lg.id);
+    return x;
+  },kind==="eat"?"'"+f.name+"' 다 먹었어요":"'"+f.name+"' 버렸어요 (기한 지남)");
+}
+/* 🧴 Cosmetic Vault '✓ 다 썼어요'(finish) · '🗑 버렸어요'(toss) 와 같음: 다 쓴 것으로 · 오늘 날짜 · 버림 표시 */
+function cosDone(x,toss){
+  var td=today(),pv={status:x.status,done:x.done,tossed:x.tossed};
+  commit("cos",function(d){var y=byId(d&&d.items,x.id);if(y){y.status="used";y.done=td;if(toss)y.tossed=true}return d},
+    function(d){var y=byId(d&&d.items,x.id);if(y){y.status=pv.status;["done","tossed"].forEach(function(k){if(pv[k]===undefined)delete y[k];else y[k]=pv[k]})}return d},
+    toss?"🗑 '"+x.name+"' 버렸어요 → 다 쓴 것 (Clean Quest +10 XP)":"✓ '"+x.name+"' 다 썼어요");
+}
+/* 🌿 Wellness Vault '했어요'(logUse) 와 같음: 기록 {id, dev, day, at, min = 그 기기 기본 시간} */
+function devDone(dv){
+  var id=uid(),day=today(),at=clock(),m=Math.max(1,Math.min(180,Math.round(+dv.min)||10));
+  commit("well",function(x){x.log=arr(x.log);if(!byId(x.log,id))x.log.push({id:id,dev:dv.id,day:day,at:at,min:m});return x},
+    function(x){x.log=dropId(x.log,id);return x},
+    "✓ '"+dv.name+"' 했어요 ("+m+"분)");
+}
+/* 더블 탭 막기: 방금(0.5초 안) 눌렀으면 무시 */
+function tapBusy(){var t=Date.now();if(t-S.tapAt<TAPGAP)return true;S.tapAt=t;return false}
+/* 바꾸기: ① 이 기기 저장소(그 앱 것) ② 화면의 GitHub 사본 ③ 다시 그림 · 알림 ④ GitHub (앱마다 차례로) */
+function commit(app,fn,inv,msg,undoing){
+  var A=APPS[app],loc=saveLocal(A,fn);
+  if(S.remote[app])S.remote[app]=fn(clone(S.remote[app]));
+  S.undo=undoing?null:{app:app,fn:inv,inv:fn};
+  render();navBadges();say(msg,!undoing);
+  if(!undoing)focusNext(app);
+  var c=svCfg("homevault:cfg");if(!c)return;   /* 연결 안 됨 → 이 기기에만 (그 앱과 같음) */
+  S.fly[app]=(S.fly[app]||0)+1;setDot("busy");
+  S.chain[app]=(S.chain[app]||Promise.resolve()).then(function(){return pushFiles(c,A,fn,loc&&loc.after)}).then(function(out){
+    var main=out[A.files[0].path];if(main)S.remote[app]=main;
+    S.fly[app]--;S.err="";S.when=clock();setDot("");render();
+  },function(e){S.fly[app]--;pushFail(app,A,loc,inv,String(e&&e.message||"network"))});
+}
+/* 그 앱의 이 기기 저장소에 바로 (설정 등 다른 칸은 그대로) → {before, after} · 저장소가 없으면 null */
+function saveLocal(A,fn){
+  var raw=nbLS(A.ls);if(!(raw&&isObj(raw.data)))return null;
+  var before=clone(raw.data);raw.data=fn(clone(raw.data));lsSet(A.ls,raw);
+  return{before:before,after:raw.data};
+}
+/* 누른 줄이 사라지니 같은 칸의 다음 버튼으로 (없으면 그 칸 '열기') */
+function focusNext(app){var cd=document.querySelector('.tcard[data-app="'+app+'"]'),nx=cd&&(cd.querySelector(".tchip")||cd.querySelector(".tlink"));if(nx)nx.focus()}
+/* GitHub 에 못 올림: 이 기기에서 바뀌었으면 토큰 지킴이와 같은 기억(vault:pend:앱) → 그 앱을 열면 최신본과 합쳐서 올림 · 아니면 화면만 되돌림 */
+function pushFail(app,A,loc,inv,code){
+  S.err=code;setDot("err");
+  if(loc&&!same(loc.before,loc.after)){
+    var k="vault:pend:"+A.pend,p=nbLS(k);
+    if(p){p.n=(p.n||0)+1;p.code=code;lsSet(k,p)}else lsSet(k,{base:loc.before,n:1,code:code,at:Date.now()});
+    say("GitHub 저장 실패 ("+code+") — 이 기기엔 남겨 뒀어요. 그 앱을 열면 합쳐서 올려요");
+  }else{if(S.remote[app])S.remote[app]=inv(clone(S.remote[app]));say("GitHub 저장 실패 ("+code+") — 다시 해 주세요")}
+  render();
+}
+/* 그 앱의 GitHub 파일들에 차례로 → {경로: 올린 내용 · 안 바뀌었으면 그대로 · 건너뛰면 null} */
+function pushFiles(c,A,fn,local){
+  var out={};
+  return A.files.reduce(function(p,f){return p.then(function(){return putMerged(c,f,fn,local,0).then(function(r){out[f.path]=r})})},Promise.resolve()).then(function(){return out});
+}
+function pick(d,keys){if(!keys)return d;var o={};keys.forEach(function(k){o[k]=d[k]});return o}
+function hasAny(o){return Object.keys(o).some(function(k){return arr(o[k]).length>0})}
+/* 최신본을 받아 fn 을 다시 적용해서 올림 · 충돌(409 · 422)이면 두 번까지 다시 · 파일이 없으면 이 기기 것을 올림 (그 앱과 같음) */
+function putMerged(c,f,fn,local,tries){
+  return svGet(c,f.path).then(function(g){
+    var body,sha=null;
+    if(g.s===404){
+      if(!local)return null;body=pick(local,f.keys);
+      if(!f.always&&!hasAny(body))return null;   /* 빈 파일은 만들지 않음 */
+    }else{
+      if(g.s<200||g.s>=300||!g.j)throw new Error(String(g.s||"network"));
+      var cur;try{cur=unb64(g.j.content)}catch(e){throw new Error("읽기")}
+      body=fn(clone(cur));if(same(body,cur))return cur;
+      sha=g.j.sha;
+    }
+    return ghPut(c,f.path,{message:f.msg,content:b64(body),sha:sha||undefined}).then(function(r){
+        if((r.status===409||r.status===422)&&tries<2)return putMerged(c,f,fn,local,tries+1);
+        if(!r.ok)throw new Error(String(r.status));
+        return body;
+      },function(){throw new Error("network")});
+  });
+}
+/* GitHub 파일 올리기 (sha 가 없으면 새 파일) */
+function ghPut(c,path,rq){
+  return fetch("https://api.github.com/repos/"+encodeURIComponent(c.user)+"/"+encodeURIComponent(c.repo)+"/contents/"+path,
+    {method:"PUT",headers:{"Authorization":"Bearer "+c.token,"Accept":"application/vnd.github+json"},body:JSON.stringify(rq)});
+}
+/* 알림 (화면 아래) · 실행 취소는 8초 */
+var msgT=null;
+function say(m,undo){
+  var box=$("msg");box.textContent="";clearTimeout(msgT);if(!m)return;
+  box.appendChild(el("span","mt",m));
+  if(undo&&S.undo){var u=S.undo,b=el("button","msg-undo","실행 취소");b.type="button";
+    b.onclick=function(){if(S.undo!==u)return;S.undo=null;commit(u.app,u.fn,u.inv,"되돌렸어요",true)};box.appendChild(b)}
+  msgT=setTimeout(function(){box.textContent=""},undo&&S.undo?8000:4500);
+}
+
+/* =====================================================================
+   7. 다섯 앱 공통 블록
+   ===================================================================== */
+/* =====================================================================
+   다섯 앱 공통 — 화면 설정 함께 쓰기 · 앱 바 숫자 · 앱 바 가운데 맞추기 · 🔎 다섯 앱 검색 · 🔌 연결 점검
+   Clean Quest · Link Vault · Home Vault · Cosmetic Vault · Wellness Vault 다섯 파일에 똑같은 코드 (고칠 땐 다섯 곳 같이)
+   다섯 앱이 같은 주소(yunsaera.github.io/link-vault)라서 서로의 '이 기기 저장소'를 바로 읽을 수 있음
+   ===================================================================== */
+/* 테마 · 글꼴 · 화면 크기: 한 앱에서 바꾸면 다섯 앱 모두 (vault:ui) */
+function uiLoad(){try{var u=JSON.parse(localStorage.getItem("vault:ui")||"null");if(u){if(typeof u.theme==="string")S.theme=u.theme;if(u.font)S.font=u.font;if(u.zoom)S.zoom=+u.zoom}}catch(e){}}
+function uiSave(){try{localStorage.setItem("vault:ui",JSON.stringify({theme:S.theme,font:S.font,zoom:S.zoom}))}catch(e){}}
+function uiApply(){var r=document.documentElement;if(S.theme)r.setAttribute("data-theme",S.theme);else r.removeAttribute("data-theme");applyFont();applyZoom()}
+/* 앱 바 숫자: 🏠 식품 3일 안 · 지남 / 🧴 화장품 30일 안 · 지남 / 🌿 간격 기기 할 차례 + 영양제 7일 안에 떨어짐 (각 앱과 같은 기준, 지금 앱은 빼고) */
+function nbDays(x){if(typeof x!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x))return null;var p=x.split("-"),t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.round((new Date(+p[0],+p[1]-1,+p[2])-t)/864e5)}
+function nbLS(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}   /* 이 기기 저장소 JSON (없거나 깨졌으면 null) */
+function nbRead(k){var p=nbLS(k);return p&&p.data?p.data:null}   /* 각 앱 저장 {data} 의 data */
+function nbIso(t){return t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2)}
+/* 화장품 실제 기한: 유통기한 vs 개봉한 날 + 개봉 후 개월 (쟁여둔 건 유통기한만) 중 빠른 날 */
+function nbCosDays(x){
+  var e=x.expiry||"",p="";
+  if(x.status!=="stock"&&nbDays(x.opened)!==null&&+x.pao>0){var q=x.opened.split("-"),t=new Date(+q[0],+q[1]-1+(+x.pao),1),last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(+q[2],last));p=nbIso(t)}
+  return nbDays(p&&(!e||p<e)?p:e);
+}
+/* 영양제 다 떨어지는 날까지 남은 날 (시작일 + 한 통 개수 ÷ 하루 개수) · 안 적었으면 null */
+function nbSuppEnd(s){if(!s||!(+s.count>0)||!(+s.per>0)||nbDays(s.start)===null)return null;var p=s.start.split("-");return nbDays(nbIso(new Date(+p[0],+p[1]-1,+p[2]+Math.floor(+s.count/+s.per))))}
+function nbWell(w){
+  var td=nbIso(new Date()),last={},n=0;
+  (Array.isArray(w.log)?w.log:[]).forEach(function(l){if(l&&l.dev&&typeof l.day==="string"&&(!last[l.dev]||l.day>last[l.dev]))last[l.dev]=l.day});
+  w.devices.forEach(function(d){if(!d||d.on===false||!(+d.every>0)||!last[d.id]||last[d.id]===td)return;var g=nbDays(last[d.id]);if(g!==null&&-g>=+d.every)n++});
+  (Array.isArray(w.supps)?w.supps:[]).forEach(function(s){var e=nbSuppEnd(s);if(s&&s.on!==false&&e!==null&&e<=7)n++});
+  return n;
+}
+function navCounts(){
+  var c={},h=nbRead("homevault:v1"),m=nbRead("cosmeticvault:v1"),w=nbRead("wellnessvault:v1");
+  if(w&&Array.isArray(w.devices))c["wellness.html"]=nbWell(w);
+  if(h&&Array.isArray(h.fridge))c["home.html"]=h.fridge.filter(function(f){var d=f?nbDays(f.exp):null;return d!==null&&d<=3}).length;
+  if(m&&Array.isArray(m.items))c["cosmetic.html"]=m.items.filter(function(x){if(!x||x.status==="used")return false;var d=nbCosDays(x);return d!==null&&d<=30}).length;
+  return c;
+}
+function navBadges(){
+  var c=navCounts();
+  document.querySelectorAll(".appnav a").forEach(function(a){
+    var old=a.querySelector(".nb");if(old)a.removeChild(old);
+    var n=c[a.getAttribute("href")];if(!n||a.classList.contains("on"))return;
+    var b=document.createElement("span");b.className="nb";b.textContent=n>9?"9+":String(n);a.setAttribute("title",(a.getAttribute("href")==="wellness.html"?"할 차례 · 영양제 챙길 것 ":"기한 챙길 것 ")+n+"개");a.appendChild(b);
+  });
+  navFit();
+}
+/* 앱 바가 옆으로 밀릴 만큼 좁으면 지금 앱을 가운데로 */
+function navFit(){var n=document.querySelector(".appnav"),o=n&&n.querySelector("a.on");if(!o||n.scrollWidth<=n.clientWidth+1)return;
+  n.scrollLeft+=o.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-o.offsetWidth)/2}
+window.addEventListener("resize",navFit);
+/* 다른 탭 · 같은 노션 페이지의 다른 블록에서 바꾸면 바로 따라감 */
+window.addEventListener("storage",function(e){if(e.key==="vault:ui"){uiLoad();uiApply()}navBadges()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)navBadges()});
+/* =====================================================================
+   🔑 토큰 지킴이 · 저장 못 한 변경 지키기 (다섯 앱 공통)
+   - GitHub 저장이 실패하면 (토큰 만료 401 · 인터넷 끊김 …) 바꾸기 전 모습(base)을 이 기기에 기억 → "vault:pend:앱"
+     다시 연결되면 GitHub 최신본에 '이 기기에서 바꾼 것만' 합쳐서 올림 (다른 기기에서 바꾼 것도 그대로)
+   - 토큰 만료일은 config.json 의 tokens[].expires 로 알림 (GitHub 은 브라우저에 만료일을 알려주지 않음)
+   - 각 앱이 부르는 것: vsInit(시작) · vsSeen(오류 코드) · vsFail(저장 실패) · vsHold(저장 성공 결과 받기 전)
+   ===================================================================== */
+var VS={app:"",cfg:null,rec:null,recovering:false,auth:0,code:"",tokens:null};   /* auth: 0 모름 · 1 정상 · -1 거부(401) */
+var VS_TOKEN_PAGE="https://github.com/settings/personal-access-tokens";
+
+/* --- 3-way 병합: base(바꾸기 전) · m(이 기기) · t(GitHub 최신) --- */
+function vJ(x){return x===undefined?"\u0000":JSON.stringify(x)}
+function vSame(a,b){return vJ(a)===vJ(b)}
+function vObj(x){return !!x&&typeof x==="object"&&!Array.isArray(x)}
+function vIdList(a){return Array.isArray(a)&&a.every(function(x){return vObj(x)&&x.id!=null&&x.id!==""})}
+function vPrims(a){return Array.isArray(a)&&a.every(function(x){return x===null||typeof x!=="object"})}
+function vMerge(b,m,t){
+  if(vSame(m,b))return t;               /* 이 기기는 안 바꿈 → GitHub 것 */
+  if(vSame(t,b)||vSame(t,m))return m;   /* GitHub 은 안 바뀜 → 이 기기 것 */
+  if(m===undefined)return t;            /* 이 기기는 지웠는데 다른 기기가 고침 → 고친 것 살림 */
+  if(t===undefined)return m;            /* 다른 기기가 지웠는데 이 기기가 고침 → 고친 것 살림 */
+  if(Array.isArray(m)&&Array.isArray(t)){
+    var bl=Array.isArray(b)?b:[];
+    if(vIdList(m)&&vIdList(t)&&vIdList(bl))return vMergeList(bl,m,t);   /* id 있는 목록: 항목마다 */
+    if(vPrims(m)&&vPrims(t)&&vPrims(bl))return vMergeSet(bl,m,t);     /* 날짜 같은 값 목록: 더하고 뺀 것만 */
+    return m;
+  }
+  if(vObj(m)&&vObj(t)){
+    var bo=vObj(b)?b:{},o={},seen=Object.create(null);
+    [m,t,bo].forEach(function(src){Object.keys(src).forEach(function(k){
+      if(seen[k])return;seen[k]=1;var v=vMerge(bo[k],m[k],t[k]);if(v!==undefined)o[k]=v})});
+    return o;
+  }
+  return m;                             /* 같은 칸을 양쪽이 바꿈 → 이 기기 것 */
+}
+function vMergeList(b,m,t){
+  function ix(L){var o=Object.create(null);L.forEach(function(x){o[String(x.id)]=x});return o}
+  var B=ix(b),M=ix(m),ids=[],val=Object.create(null),T=ix(t),prev=null;
+  m.forEach(function(x){var id=String(x.id);if(id in val)return;var v=vMerge(B[id],x,T[id]);val[id]=v;if(v!==undefined)ids.push(id)});
+  /* GitHub 에만 있는 것 (다른 기기가 넣은 것) → 맨 뒤에 붙은 건 맨 뒤로, 나머지는 GitHub 에서 바로 앞 항목 다음에 */
+  var lastK=-1;t.forEach(function(x,i){if(String(x.id) in M)lastK=i});
+  t.forEach(function(x,i){var id=String(x.id);
+    if(!(id in M)&&!(id in val)){var v=vMerge(B[id],undefined,x);val[id]=v;
+      if(v!==undefined){if(i>lastK)ids.push(id);else ids.splice(prev===null?0:ids.indexOf(prev)+1,0,id)}}
+    if(ids.indexOf(id)>=0)prev=id});
+  return ids.map(function(id){return val[id]});
+}
+function vMergeSet(b,m,t){
+  var gone=Object.create(null),seen=Object.create(null),out=[];
+  b.forEach(function(x){if(m.indexOf(x)<0)gone[vJ(x)]=1});
+  t.forEach(function(x){var k=vJ(x);if(!gone[k]&&!seen[k]){seen[k]=1;out.push(x)}});
+  m.forEach(function(x){var k=vJ(x);if(!seen[k]&&b.indexOf(x)<0){seen[k]=1;out.push(x)}});
+  return out;
+}
+
+/* --- 저장 못 한 변경 (이 기기) --- */
+function vsKey(){return "vault:pend:"+VS.app}
+function vsPend(){return nbLS(vsKey())}
+function vsPut(p){try{if(p)localStorage.setItem(vsKey(),JSON.stringify(p));else localStorage.removeItem(vsKey())}catch(e){}}
+/* o = {app, cfg(): 연결 정보, local(): 지금 데이터, run(fn): op 로 보내기, pull(): 다시 받아오기} */
+function vsInit(o){
+  VS.app=o.app;VS.cfg=o.cfg;VS.rec=o;
+  if(/^https?:$/.test(location.protocol))   /* 파일로 열었을 땐 건너뜀 */
+    fetch("config.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null})
+      .then(function(c){VS.tokens=c&&Array.isArray(c.tokens)?c.tokens:[];vsRender()},function(){VS.tokens=[]});
+  window.addEventListener("resize",vsFit);
+  vsRender();
+}
+/* 동기화 오류 코드 (각 앱 errText 가 부름) */
+function vsSeen(code){VS.code=String(code||"");if(VS.code==="401")VS.auth=-1;vsRender()}
+/* 저장 실패: 바꾸기 전 모습을 기억 (이미 있으면 건수만) */
+function vsFail(fn,e,before){
+  var c=String(e&&e.message||"");
+  if(fn&&fn._vsRecover)VS.recovering=false;
+  else if(before!==undefined){
+    var p=vsPend();
+    if(p){p.n=(p.n||0)+1;p.code=c;vsPut(p)}
+    else if(!(VS.rec&&vSame(before,VS.rec.local())))vsPut({base:before,n:1,code:c,at:Date.now()});   /* 바뀐 게 없으면(연결만) 안 셈 */
+  }
+  vsSeen(c);
+}
+/* 저장 · 받아오기 성공 결과를 화면에 쓰기 전에: 저장 못 한 변경이 있으면 쓰지 말고(true) 합쳐 올리기 시작 */
+function vsHold(fn){
+  VS.auth=1;VS.code="";
+  var p=vsPend();
+  if(fn&&fn._vsRecover){VS.recovering=false;if(p){vsPut(null);if(typeof say==="function")say("이 기기에만 있던 변경 "+p.n+"건을 GitHub에 합쳐서 올렸어요")}vsRender();return false}
+  vsRender();
+  if(!p||!VS.rec)return false;
+  if(!VS.recovering){
+    VS.recovering=true;
+    setTimeout(function(){
+      var q=vsPend();if(!q){VS.recovering=false;return}
+      var mine=JSON.parse(JSON.stringify(VS.rec.local())),f=function(r){return vMerge(q.base,mine,r)};
+      f._vsRecover=1;VS.rec.run(f);
+    },0);
+  }
+  return true;
+}
+
+/* --- 알림 띠 --- */
+function vsTok(repo){var r=String(repo||"").toLowerCase();return (VS.tokens||[]).filter(function(t){return t&&String(t.repo||"").toLowerCase()===r})[0]||null}
+function vsWhy(c){
+  if(c==="403")return "토큰 권한이 부족해요 (Contents: Read and write 필요).";
+  if(c==="404")return "아이디 · 저장소 이름, 또는 토큰에 고른 저장소를 확인해 주세요.";
+  if(c==="409"||c==="422")return "다른 기기와 동시에 저장하다 밀렸어요.";
+  if(c==="public")return "저장소가 공개라서 GitHub 에 올리지 않았어요 — 비공개로 바꾸면 합쳐서 올라가요.";
+  if(!c||c==="network"||c==="Failed to fetch"||c==="Load failed")return "인터넷 연결이 불안정했어요.";
+  return "GitHub 저장이 실패했어요 ("+c+").";
+}
+function vsHideKey(t){return "vault:tghide:"+nbIso(new Date())+":"+(t?t.expires:"")}
+function vsMsg(){
+  var c=VS.cfg?VS.cfg():{},conn=!!(c&&c.user&&c.repo&&c.token),p=vsPend(),t=conn?vsTok(c.repo):null,left=t?nbDays(t.expires):null;
+  var keep=p?"저장 못 한 변경 "+p.n+"건은 이 기기에 그대로 있어요. ":"";
+  if(conn&&VS.auth===-1)return{k:"bad",t:"🔑 토큰을 확인해 주세요",
+    x:(left!==null&&left<0?"토큰 만료일("+t.expires+")이 지났어요. ":"토큰이 만료됐거나 다른 토큰이 들어가 있어요. ")+keep+"새 토큰을 넣으면 "+(p?"GitHub 최신본과 합쳐서 자동으로 올라가요.":"바로 다시 저장돼요."),
+    a:[["⚙ 새 토큰 넣기","cfg",1],["토큰 다시 만들기 ↗","link"]]};
+  if(p&&!conn)return{k:"pend",t:"☁ 저장 못 한 변경 "+p.n+"건",x:"GitHub 연결이 끊겨 있어요. ⚙에서 다시 연결하면 GitHub 최신본과 합쳐서 올려요.",a:[["⚙ 연결하기","cfg",1]]};
+  if(p)return{k:"pend",t:"☁ 저장 못 한 변경 "+p.n+"건",x:vsWhy(p.code||VS.code)+" "+keep+"연결되면 GitHub 최신본과 합쳐서 올려요.",a:[["다시 시도","retry",1]]};
+  if(!conn||left===null||left>30)return null;
+  try{if(localStorage.getItem(vsHideKey(t)))return null}catch(e){}
+  if(left<0&&VS.auth===1)return{k:"info",t:"🔑 토큰은 잘 되고 있어요",x:"config.json 의 만료일("+t.expires+")이 지났어요. 새 토큰의 만료일로 고쳐 두면 알림이 정확해져요.",a:[],c:1};
+  if(left<0)return{k:"soon",t:"🔑 토큰 만료일("+t.expires+")이 지났어요",x:"저장이 안 되면 토큰을 다시 만들어 ⚙에 넣어 주세요.",a:[["토큰 다시 만들기 ↗","link",1]],c:1};
+  return{k:"soon",t:"🔑 토큰이 "+(left===0?"오늘":left+"일 뒤")+" 만료돼요 ("+t.expires+")",x:"만료되면 저장이 멈춰요. 미리 다시 만들어서 ⚙에 넣어 두세요.",a:[["토큰 다시 만들기 ↗","link",1]],c:1};
+}
+function vsAct(k){
+  if(k==="cfg"){var c=document.getElementById("cfg"),b=document.getElementById("bCfg");if(c&&b&&!c.classList.contains("show"))b.click();
+    setTimeout(function(){var g=document.getElementById("gt");if(g){g.scrollIntoView({block:"center"});g.focus()}},60)}
+  else if(k==="retry"&&VS.rec&&VS.rec.pull)VS.rec.pull();
+}
+function vsFit(){var n=document.querySelector(".appnav")||document.querySelector(".card"),b=document.getElementById("vsbar");if(n&&b)b.style.maxWidth=getComputedStyle(n).maxWidth}
+function vsRender(){
+  var nav=document.querySelector(".appnav"),card=document.querySelector(".card");if(!nav&&!card)return;   /* 앱 바가 없는 앱(Money)은 카드 위에 */
+  var bar=document.getElementById("vsbar");
+  if(!bar){bar=document.createElement("div");bar.id="vsbar";bar.className="vsbar";bar.setAttribute("role","status");if(nav)nav.parentNode.insertBefore(bar,nav.nextSibling);else card.parentNode.insertBefore(bar,card)}
+  var m=vsMsg();bar.textContent="";bar.hidden=!m;if(!m)return;
+  bar.className="vsbar "+m.k;vsFit();
+  var tx=document.createElement("div");tx.className="vt";
+  var h=document.createElement("b");h.textContent=m.t;var x=document.createElement("div");x.className="vx";x.textContent=m.x;
+  tx.appendChild(h);tx.appendChild(x);
+  if(m.a.length){var as=document.createElement("div");as.className="va";
+    m.a.forEach(function(a){var e;
+      if(a[1]==="link"){e=document.createElement("a");e.href=VS_TOKEN_PAGE;e.target="_blank";e.rel="noopener"}
+      else{e=document.createElement("button");e.type="button";e.onclick=function(){vsAct(a[1])}}
+      e.textContent=a[0];if(a[2])e.className="pri";as.appendChild(e)});
+    tx.appendChild(as)}
+  bar.appendChild(tx);
+  if(m.c){var cl=document.createElement("button");cl.type="button";cl.className="vc";cl.textContent="✕";cl.setAttribute("aria-label","오늘은 그만 보기");
+    cl.onclick=function(){var c=VS.cfg?VS.cfg():{};try{localStorage.setItem(vsHideKey(vsTok(c.repo)),"1")}catch(e){}vsRender()};bar.appendChild(cl)}
+}
+/* 다른 앱(같은 기기)에서 연결 정보를 고치면 이 앱 띠도 다시 */
+window.addEventListener("storage",function(e){if(e.key&&(/^vault:(pend|tghide)/.test(e.key)||/:cfg$/.test(e.key)))vsRender()});
+/* =====================================================================
+   🔎 다섯 앱 검색 · 🔌 연결 점검 (다섯 앱 공통) — 같은 모양의 덮개 창 두 개
+   - 🔎 앱 바 끝 · Ctrl/⌘+K: 이 기기에 저장된 내용 + (연결돼 있으면) GitHub 최신 home · cosmetic · wellness · cleanup 파일에서 찾음
+     결과를 누르면 그 앱이 그 검색어로 열림 (링크는 주소를 새 창으로)
+   - 🔌 ⚙ 설정의 '🔌 연결 점검': 사이트에 앱이 다 올라가 있는지(버전 · 다섯 앱 + Money) · 데이터 저장소 파일 · 링크 저장소 · 토큰 만료일을 한 번에 ✓ · ✗
+     읽기만 함 (아무것도 쓰지 않음) · 이 브라우저에 저장된 연결 정보로 확인
+     a. 함께 쓰는 도구 (연결 정보 · GitHub 읽기 · 화면 조각 · 덮개 창)
+     b. 🔎 검색 — 앱마다 찾기 · 그리기
+     c. 🔌 연결 점검 — 사이트 · 데이터 저장소 · 링크 저장소
+     d. 붙이기 (🔎 버튼 · 🔌 버튼 · 단축키)
+   ===================================================================== */
+/* --- a. 함께 쓰는 도구 --- */
+/* 연결 정보 (homevault:cfg · linkvault:cfg) — 아이디 · 저장소 · 토큰이 다 있을 때만 */
+function svCfg(k){var c=nbLS(k);return c&&c.user&&c.repo&&c.token?c:null}
+/* GitHub 읽기만 → {s 상태 (인터넷이 끊기면 0), j 응답} · path 가 비면 저장소 정보 */
+function svGet(c,path){
+  return fetch("https://api.github.com/repos/"+encodeURIComponent(c.user)+"/"+encodeURIComponent(c.repo)+(path?"/contents/"+path:"")+"?t="+Date.now(),
+    {headers:{"Authorization":"Bearer "+c.token,"Accept":"application/vnd.github+json"},cache:"no-store"})
+    .then(function(r){return r.json().catch(function(){return null}).then(function(j){return{s:r.status,j:j}})},function(){return{s:0,j:null}});
+}
+/* 저장소 안 JSON 파일 내용 · 없거나 못 읽으면 null */
+function svJson(c,file){return svGet(c,file).then(function(g){
+  try{return g.s>=200&&g.s<300&&g.j?JSON.parse(decodeURIComponent(escape(atob(String(g.j.content||"").replace(/\n/g,""))))):null}catch(e){return null}})}
+/* 화면 조각: 태그 · 클래스 · 글자 · 넣을 곳 */
+function svEl(tag,cls,text,box){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(box)box.appendChild(e);return e}
+/* 덮개 창 만들기: 바깥이나 ✕ 를 누르면 close */
+function svOverlay(id,cls,label,inner,close){
+  var o=svEl("div",cls);o.id=id;o.hidden=true;o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",label);
+  o.innerHTML='<div class="xsbox">'+inner+'</div>';document.body.appendChild(o);
+  o.addEventListener("click",function(e){if(e.target===o)close()});o.querySelector(".xsx").onclick=close;
+  return o;
+}
+function svIsOpen(o){return !!o&&!o.hidden}
+/* 열기 · 닫기 — 덮개 창이 하나라도 열려 있으면 뒤 화면이 안 밀림 (html.xs-on) */
+function svShow(o,on){o.hidden=!on;document.documentElement.classList.toggle("xs-on",svIsOpen(XS.el)||svIsOpen(VC.el))}
+
+/* --- b. 🔎 다섯 앱 검색 --- */
+var XS={el:null,remote:{},at:0,busy:false};
+var XS_CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+var XS_FILES=["home.json","cosmetic.json","wellness.json","cleanup.json"];   /* GitHub 에서 받아 찾는 파일 (links 는 이 기기에서) */
+function xsNorm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g,"")}
+function xsCho(s){var o="";for(var i=0;i<s.length;i++){var k=s.charCodeAt(i);o+=(k>=0xAC00&&k<=0xD7A3)?XS_CHO.charAt(Math.floor((k-0xAC00)/588)):s.charAt(i)}return o}
+/* 맞는지: 글자 중 하나라도 검색어를 품으면 (초성만 쳐도) */
+function xsMatcher(raw){var q=xsNorm(raw),cho=/[ㄱ-ㅎ]/.test(q)?xsCho(q):null;
+  return function(){for(var i=0;i<arguments.length;i++){var n=xsNorm(arguments[i]);if(n&&(n.indexOf(q)>=0||(cho&&xsCho(n).indexOf(cho)>=0)))return true}return false}}
+/* 최신 파일 받기 (1분에 한 번) */
+function xsRefresh(){
+  var c=svCfg("homevault:cfg");
+  if(XS.busy||Date.now()-XS.at<60000||!c)return;
+  XS.busy=true;xsPaint();
+  Promise.all(XS_FILES.map(function(f){return svJson(c,f).then(function(d){if(d)XS.remote[f]=d})}))
+    .then(function(){XS.busy=false;XS.at=Date.now();xsPaint()});
+}
+/* 찾을 데이터: GitHub 에서 받은 게 있으면 그것, 없으면 이 기기 저장소 */
+function xsData(){
+  var lv=nbLS("linkvault:v1"),cq=nbLS("cleanquest:v1"),rc=XS.remote["cleanup.json"];
+  return{links:lv&&Array.isArray(lv.items)?lv.items:[],cq:rc&&Array.isArray(rc.sources)?rc:(cq&&cq.d?cq.d:null),
+    home:XS.remote["home.json"]||nbRead("homevault:v1"),cos:XS.remote["cosmetic.json"]||nbRead("cosmeticvault:v1"),well:XS.remote["wellness.json"]||nbRead("wellnessvault:v1")};
+}
+function xsArr(x){return Array.isArray(x)?x:[]}
+function xsZone(n){return String(n||"").replace(/^\S+\s/,"")}   /* 앞 이모지 빼기 */
+/* 앱마다 찾기 (D 데이터, m 맞는지) → [{t 제목, s 어디, url 링크면 주소}] */
+function xsLinks(D,m){return D.links.filter(function(i){return i&&m(i.title,i.url,i.memo)}).map(function(i){
+  var h="";try{h=new URL(i.url).hostname.replace(/^www\./,"")}catch(e){}return{t:i.title||i.url,s:h||"링크",url:/^https?:\/\//.test(i.url||"")?i.url:""}})}
+function xsClean(D,m){var R=[];if(!D.cq)return R;
+  xsArr(D.cq.sources).forEach(function(s){if(!s)return;if(m(s.name))R.push({t:(s.emoji?s.emoji+" ":"")+s.name,s:"정리할 곳"});
+    xsArr((D.cq.lists||{})[s.id]).forEach(function(it){if(it&&m(it.t))R.push({t:it.t,s:s.name+" 체크리스트"+(it.done?" · 완료":"")})})});
+  return R}
+function xsHome(D,m){var R=[];if(!D.home)return R;
+  xsArr(D.home.zones).forEach(function(z){xsArr(z&&z.boxes).forEach(function(b){if(!b)return;if(m(b.name))R.push({t:b.name,s:xsZone(z.name)});
+    xsArr(b.items).forEach(function(it){if(it&&m(it.name))R.push({t:it.name,s:xsZone(z.name)+" · "+b.name})})})});
+  xsArr(D.home.fridge).forEach(function(f){if(f&&m(f.name,f.cat))R.push({t:f.name,s:"냉장고"+(f.exp?" · "+f.exp+"까지":"")})});
+  return R}
+function xsCos(D,m){return D.cos?xsArr(D.cos.items).filter(function(x){return x&&x.status!=="used"&&m(x.brand,x.name)}).map(function(x){
+  return{t:(x.brand?x.brand+" ":"")+x.name,s:x.location?"📍 "+x.location:x.status==="stock"?"쟁여둠":"쓰는 중"}}):[]}
+function xsWell(D,m){var R=[];if(!D.well)return R;
+  xsArr(D.well.devices).forEach(function(d){if(d&&m(d.name,d.kind,d.place,d.part))R.push({t:d.name,s:[d.kind,d.place?"📍 "+d.place:""].filter(Boolean).join(" · ")||"기기"})});
+  xsArr(D.well.supps).forEach(function(s){if(s&&m(s.name,s.benefit))R.push({t:"💊 "+s.name,s:s.timing||"영양제"})});
+  return R}
+/* 결과 순서 · 앱 주소 (= 로 끝나면 검색어를 붙여 그 앱이 검색한 채로 열림) */
+var XS_APPS=[["🗂️","Link Vault","index.html?q=",xsLinks],["🫙","Clean Quest","cleanup.html",xsClean],["🏠","Home Vault","home.html?q=",xsHome],
+  ["🧴","Cosmetic Vault","cosmetic.html?q=",xsCos],["🌿","Wellness Vault","wellness.html?tab=dev&q=",xsWell]];
+function xsFind(raw){
+  var m=xsMatcher(raw),D=xsData(),q=encodeURIComponent(String(raw).trim());
+  return XS_APPS.map(function(a){return{icon:a[0],name:a[1],href:/=$/.test(a[2])?a[2]+q:a[2],rows:a[3](D,m)}}).filter(function(g){return g.rows.length});
+}
+function xsOpen(){
+  if(!XS.el){
+    XS.el=svOverlay("xs","xs","다섯 앱 검색",'<div class="xshd"><span aria-hidden="true">⌕</span><input id="xsq" placeholder="다섯 앱에서 찾기 · 초성도 돼요" autocomplete="off" enterkeyhint="search"><button type="button" class="xsx" aria-label="검색 닫기">✕</button></div><div class="xsres" id="xsres"></div>',xsClose);
+    XS.el.querySelector("#xsq").oninput=xsPaint;
+  }
+  svShow(XS.el,true);xsPaint();xsRefresh();
+  setTimeout(function(){var i=document.getElementById("xsq");i.focus();i.select()},30);
+}
+function xsClose(){if(XS.el)svShow(XS.el,false)}
+function xsPaint(){
+  if(!svIsOpen(XS.el))return;
+  var R=document.getElementById("xsres"),raw=document.getElementById("xsq").value;R.textContent="";
+  if(!xsNorm(raw))svEl("div","xsnote","예: 젤 · 여권 · 괄사 · 유산균 — 링크 · 정리 · 우리집 · 화장품 · 웰니스를 한 번에 찾아요 (초성 ㅇㄱ 도 돼요)",R);
+  else{var G=xsFind(raw);if(!G.length)svEl("div","xsnote","다섯 앱에서 '"+raw.trim()+"'을 못 찾았어요",R);G.forEach(function(g){xsGroup(R,g)})}
+  if(XS.busy)svEl("div","xsnote","🔄 GitHub 최신 내용 받는 중…",R);
+  else if(!svCfg("homevault:cfg"))svEl("div","xsnote small","이 기기에 저장된 내용에서 찾았어요 · 연결하면 다른 기기에서 바꾼 것도 찾아요",R);
+}
+/* 앱 한 묶음: 머리(앱 · 개수 · 앱에서 보기) + 앞 5개 + 'N개 더' */
+function xsGroup(R,g){
+  var h=svEl("a","xsg",null,R);h.href=g.href;svEl("b",null,g.icon+" "+g.name+" "+g.rows.length,h);svEl("span",null,"앱에서 보기 →",h);
+  g.rows.slice(0,5).forEach(function(r){var a=svEl("a","xsr",null,R);a.href=r.url||g.href;if(r.url){a.target="_blank";a.rel="noopener"}
+    svEl("span",null,r.t,a);svEl("small",null,r.s,a)});
+  if(g.rows.length>5)svEl("a","xsmore","+ "+(g.rows.length-5)+"개 더",R).href=g.href;
+}
+
+/* --- c. 🔌 연결 점검 --- */
+var VC={el:null,run:0};   /* run: '다시 확인' · 닫기마다 +1 → 늦게 온 예전 결과는 버림 */
+var VC_APPS=[["🫙","Clean Quest","cleanup.html"],["🗂️","Link Vault","index.html"],["🏠","Home Vault","home.html"],["🧴","Cosmetic Vault","cosmetic.html"],["🌿","Wellness Vault","wellness.html"],["💰","Money Vault","money.html"]];
+var VC_ICONS=[["Wellness","wellness"],["Money","money"]];   /* 홈 화면 아이콘이 있는 앱 [이름, 파일 앞부분] */
+/* 데이터 저장소 파일 [그림, 파일, 어느 앱, 없을 때 안내, 꼭 있어야 하면 1] */
+var VC_FILES=[["🏠","home.json","Home Vault","Home Vault에서 처음 저장하면 생겨요"],["🍱","log.json","냉장고 기록","식품을 '다 먹음 · 버림'으로 처음 기록하면 생겨요"],
+  ["🫙","cleanup.json","Clean Quest","Clean Quest에서 처음 저장하면 생겨요"],["🧴","cosmetic.json","Cosmetic Vault","Cosmetic Vault에서 처음 저장하면 생겨요"],
+  ["🌿","wellness.json","Wellness Vault","받아 둔 wellness.json 을 이 저장소에 올려 주세요",1],["💰","money.json","Money Vault","받아 둔 money.json 을 이 저장소에 올려 주세요",1]];
+function vcWhy(s,c){
+  if(s===401)return "토큰이 맞지 않거나 만료됐어요 (지금 토큰 끝 …"+String(c.token).slice(-4)+")";
+  if(s===403)return "권한이 없어요 — 토큰에 이 저장소 · Contents(Read and write)를 줬는지 확인";
+  if(s===404)return "저장소를 못 찾았어요 — 아이디 · 저장소 이름, 또는 토큰에서 이 저장소를 골랐는지 확인";
+  if(s===0)return "인터넷 연결을 확인해 주세요";return "GitHub 응답 "+s;
+}
+function vcKB(g){return "✓ "+Math.max(1,Math.round(((g.j&&g.j.size)||0)/1024))+"KB"}
+/* 구역: 제목 + 안내 + 줄 상자 (늦게 오는 결과도 제 구역 안에 들어가게) */
+function vcSec(box,title,note){svEl("div","vchd",title,box);if(note)svEl("div","vcnote",note,box);return svEl("div","vcsec",null,box)}
+/* 한 줄 (처음엔 '확인 중…') → 바꾸는 함수 set(종류 ok · bad · warn · info, 상태 글자, 안내) */
+function vcRow(box,icon,name,sub){
+  var r=svEl("div","vcrow wait",null,box),n;svEl("span","vci",icon,r);n=svEl("span","vcn",null,r);svEl("b",null,name,n);
+  var sm=svEl("small",null,sub||"",n),st=svEl("span","vcs","확인 중…",r);
+  return function(kind,text,hint){r.className="vcrow "+kind;st.textContent=text;if(hint!=null)sm.textContent=hint;vcSum()};
+}
+/* 맨 위 요약: 확인 중 (n/전체) · 확인할 것 N개 · 모두 괜찮아요 */
+function vcSum(){
+  if(!VC.el)return;
+  var all=VC.el.querySelectorAll(".vcrow").length,bad=VC.el.querySelectorAll(".vcrow.bad,.vcrow.warn").length,wait=VC.el.querySelectorAll(".vcrow.wait").length,S1=VC.el.querySelector(".vcsum");
+  S1.className="vcsum "+(wait?"wait":bad?"warn":"ok");
+  S1.textContent=wait?"확인 중… ("+(all-wait)+"/"+all+")":bad?"⚠ 확인할 것 "+bad+"개 — 아래 빨간 · 노란 줄":"✓ 모두 괜찮아요";
+}
+/* 토큰 만료일 (config.json 의 tokens[].expires · GitHub 은 브라우저에 알려주지 않음) */
+function vcExpiry(set,repo){var t=vsTok(repo),d=t?nbDays(t.expires):null;
+  if(d===null)set("info","만료일 모름","config.json 에 이 토큰의 만료일을 적어 두면 미리 알려 줘요");
+  else if(d<0)set("bad","만료일 지남 ("+t.expires+")","새 토큰을 만들어 ⚙ 에 넣고 config.json 날짜도 고쳐 주세요");
+  else set(d<=14?"warn":"ok",(d===0?"오늘 만료":"D-"+d)+" · "+t.expires,d<=14?"곧 만료돼요 — 미리 새 토큰을 만들어 두세요":"")}
+/* 저장소 연결 한 줄 → 연결되면 true (privOk: 비공개여야 하는 저장소면 공개일 때 ⚠) */
+function vcRepo(box,c,label,privOk){
+  var set=vcRow(box,"🔑",label,c.user+"/"+c.repo+" · 토큰 끝 …"+String(c.token).slice(-4));
+  return svGet(c,"").then(function(g){
+    if(g.s!==200){set("bad","✗ 연결 안 됨",vcWhy(g.s,c));return false}
+    var pv=!!(g.j&&g.j.private);
+    if(privOk&&!pv)set("warn","⚠ 공개 저장소","개인 기록이 누구나 볼 수 있어요 — GitHub 저장소 Settings 에서 Private 로 바꿔 주세요");
+    else set("ok","✓ 연결됨"+(pv?" · 🔒 비공개":""));
+    return true;
+  });
+}
+/* 저장소 안 파일(폴더) 한 줄 — f {i 그림, p 경로, n 설명, miss 없을 때 [종류, 글자, 안내], hold 저장소부터 안 될 때 안내, ok 있을 때 글자} */
+function vcFile(box,c,okRepo,live,f){
+  var set=vcRow(box,f.i,f.p,f.n);
+  if(!okRepo)return set("info","–",f.hold||"");
+  svGet(c,f.p).then(live(function(g){var t=g.s===200?(f.ok||vcKB)(g):"";
+    if(t)set("ok",t);else if(g.s===404)set(f.miss[0],f.miss[1],f.miss[2]);else set("bad","✗ 못 읽음",vcWhy(g.s,c))}));
+}
+/* 1. 사이트: 앱 페이지(다섯 앱 + Money) · 버전 + 홈 화면 아이콘 (Wellness · Money) */
+function vcSite(box,live){
+  VC_APPS.forEach(function(a){var set=vcRow(box,a[0],a[1],a[2]);
+    fetch(a[2]+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(
+      live(function(t){var m=t.match(new RegExp(a[1]+" v([0-9.]+)<"));set("ok","✓ v"+(m?m[1]:"?"))}),
+      live(function(e){set("bad",e===404?"✗ 아직 안 올라감":"✗ 못 열었어요",e===404?"link-vault 저장소에 "+a[2]+" 를 올려 주세요":"")}))});
+  VC_ICONS.forEach(function(a){var set=vcRow(box,"📲",a[0]+" 홈 화면 아이콘",a[1]+"-manifest.json · 아이콘 2개");
+    fetch(a[1]+"-manifest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j)return set("warn","⚠ 아직 안 올라감",a[1]+"-manifest.json · "+a[1]+"-icon-192/512.png 를 link-vault 에 올리면 생겨요");
+      return Promise.all(j.icons.slice(0,2).map(function(i){return fetch(i.src,{method:"HEAD",cache:"no-store"}).then(function(r){return r.ok},function(){return false})}))
+        .then(function(o){var ok=o.every(Boolean);set(ok?"ok":"warn",ok?"✓ 있음":"⚠ 아이콘 파일 빠짐","")})}).catch(function(){set("warn","⚠ 못 열었어요","")})});
+}
+/* 2. 데이터 저장소 (Home · Clean Quest · Cosmetic · Wellness 같이 씀) */
+function vcData(box,live){
+  var c=svCfg("homevault:cfg");
+  if(!c)return vcRow(box,"🔑","연결 정보","")("bad","✗ 이 브라우저엔 없음","Home · Clean Quest · Cosmetic · Wellness · Money 중 한 앱의 ⚙ 에서 아이디 · 저장소 · 토큰을 넣고 '저장 · 연결'");
+  vcRepo(box,c,"데이터 저장소",true).then(live(function(ok){
+    vcExpiry(vcRow(box,"⏳","토큰 만료일",""),c.repo);
+    VC_FILES.forEach(function(f){vcFile(box,c,ok,live,{i:f[0],p:f[1],n:f[2],hold:"저장소 연결부터 확인해 주세요",miss:f[4]?["bad","✗ 없음",f[3]]:["info","아직 없음",f[3]]})});
+    vcFile(box,c,ok,live,{i:"📷",p:"wellness-photos",n:"Wellness 사진 (얼굴 · 앞가슴 · 등)",miss:["info","아직 없음","컨디션에서 사진을 남기면 생겨요"],
+      ok:function(g){return Array.isArray(g.j)?"✓ "+g.j.length+"장":""}});
+  }));
+}
+/* 3. 링크 저장소 (Link Vault 는 연결 정보가 따로) */
+function vcLinks(box,live){
+  var l=svCfg("linkvault:cfg");
+  if(!l)return vcRow(box,"🔑","연결 정보","")("info","이 브라우저엔 없음","Link Vault 를 이 브라우저에서 동기화하려면 Link Vault ⚙ 에서 연결");
+  vcRepo(box,l,"링크 저장소",false).then(live(function(ok){
+    vcExpiry(vcRow(box,"⏳","토큰 만료일",""),l.repo);
+    vcFile(box,l,ok,live,{i:"🗂️",p:"links.json",n:"Link Vault 링크 목록",miss:["info","아직 없음","Link Vault 에서 처음 저장하면 생겨요"]});
+  }));
+}
+function vcRunChecks(){
+  var B=VC.el.querySelector(".vcbody"),run=++VC.run;
+  function live(f){return function(x){if(run===VC.run)return f(x)}}
+  B.textContent="";vcSum();
+  if(/^https?:/.test(location.protocol))vcSite(vcSec(B,"🌐 사이트 (앱 페이지)","방금 올렸으면 1~2분 뒤에 다시 눌러 보세요"),live);
+  vcData(vcSec(B,"🔒 데이터 저장소","Home · Clean Quest · Cosmetic · Wellness · Money Vault 가 같이 써요"),live);
+  vcLinks(vcSec(B,"🗂️ 링크 저장소","Link Vault 는 연결 정보가 따로예요"),live);
+  vcSum();
+}
+function vcOpen(){
+  if(!VC.el){
+    VC.el=svOverlay("vc","xs vc","연결 점검",'<div class="xshd vctop"><b>🔌 연결 점검</b><button type="button" class="vcagain">다시 확인</button><button type="button" class="xsx" aria-label="연결 점검 닫기">✕</button></div><div class="xsres"><div class="vcsum"></div><div class="vcbody"></div><div class="vcnote">읽기만 해요 · 아무것도 바꾸지 않아요</div></div>',vcClose);
+    VC.el.querySelector(".vcagain").onclick=vcRunChecks;
+  }
+  svShow(VC.el,true);vcRunChecks();
+  setTimeout(function(){VC.el.querySelector(".xsx").focus()},30);
+}
+function vcClose(){if(VC.el){VC.run++;svShow(VC.el,false)}}
+
+/* --- d. 붙이기: 앱 바 끝 🔎 · ⚙ 설정 '저장 · 연결' 줄 아래 🔌 · Ctrl/⌘+K · Esc (다른 창보다 먼저, 위에 뜬 검색부터) --- */
+(function(){
+  var n=document.querySelector(".appnav");
+  if(n&&!n.querySelector(".xs-btn")){var b=svEl("button","xs-btn","🔎");b.type="button";b.setAttribute("aria-label","다섯 앱 검색");b.title="다섯 앱 검색 (Ctrl+K)";b.onclick=xsOpen;n.appendChild(b)}
+  var g=document.getElementById("gsave"),row=g&&g.parentNode;
+  if(row&&!document.getElementById("vcBtn")){var v=svEl("button","vcbtn","🔌 연결 점검 — 앱 · 파일 · 토큰 한 번에 확인");v.type="button";v.id="vcBtn";v.onclick=vcOpen;row.parentNode.insertBefore(v,row.nextSibling)}
+  window.addEventListener("keydown",function(e){
+    if((e.ctrlKey||e.metaKey)&&!e.altKey&&String(e.key).toLowerCase()==="k"&&document.querySelector(".appnav .xs-btn")){e.preventDefault();if(svIsOpen(XS.el))xsClose();else xsOpen();return}
+    var close=e.key!=="Escape"?null:svIsOpen(XS.el)?xsClose:svIsOpen(VC.el)?vcClose:null;
+    if(close){e.preventDefault();e.stopImmediatePropagation();close()}
+  },true);
+})();
+
+/* =====================================================================
+   8. 시작
+   ===================================================================== */
+uiLoad();uiApply();
+$("bRe").onclick=function(){fetchAll(true)};
+/* 다시 보거나 다른 탭에서 바꾸면 · 자정이 지나면 다시 그림 */
+document.addEventListener("visibilitychange",function(){if(!document.hidden){render();fetchAll(false)}});
+/* 옆 탭(같은 기기)에서 그 앱 기록이 바뀌면: 그 앱은 이 기기 기록으로 바로 (그 앱이 GitHub 결과까지 저장함) → 3초 뒤 GitHub 에서 다시 받아 맞춤 */
+window.addEventListener("storage",function(e){
+  var k=Object.keys(APPS).filter(function(x){return APPS[x].ls===e.key})[0];
+  if(k&&!S.fly[k]){delete S.remote[k];clearTimeout(S.refT);S.refT=setTimeout(function(){fetchAll(true)},3000)}
+  render();
+});
+setInterval(function(){if(S.day!==today())render()},60000);
+render();navBadges();fetchAll(true);
+</script>
+</body>
+</html>

@@ -245,9 +245,9 @@ body{padding:28px 16px 48px}
 .vsbar .vc{flex:none;width:30px;height:30px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:14px;cursor:pointer}
 :root[data-theme="dark"] .vsbar .va>.pri{color:var(--onacc,#0b1110)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vsbar .va>.pri{color:var(--onacc,#0b1110)}}
-/* ===== 앱 바 다섯 개 + 🔎 (다섯 앱 공통): 좁으면 짧은 이름 → 폰에서는 그림 위 · 이름 아래로 한 줄에 ===== */
+/* ===== 앱 바 여섯 칸(📅 오늘 + 다섯 앱) + 🔎 (공통): 좁으면 짧은 이름 → 700px 아래에서는 그림 위 · 이름 아래로 한 줄에 ===== */
 @media (max-width:859px){.appnav .l{display:none}.appnav .s{display:inline}}
-@media (max-width:520px){
+@media (max-width:700px){
   nav.appnav{gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0 6px;margin-top:-8px;margin-bottom:8px}
   nav.appnav::-webkit-scrollbar{display:none}
   nav.appnav a{flex:1 1 0;min-width:44px;flex-direction:column;justify-content:center;gap:0;padding:6px 2px 5px;border-radius:14px;font-size:17px;line-height:1.25}
@@ -255,6 +255,7 @@ body{padding:28px 16px 48px}
   nav.appnav .nb{top:-6px;right:2px}
   nav.appnav .xs-btn{flex:0 0 36px;padding:0;border-radius:14px;font-size:16px}
 }
+@media (max-width:359px){nav.appnav{gap:3px}nav.appnav a{min-width:0;padding:6px 0 5px}nav.appnav .s{font-size:11px;letter-spacing:-.04em}nav.appnav .xs-btn{flex:0 0 30px}}
 /* ===== 🔎 다섯 앱 검색 (다섯 앱 공통) ===== */
 .appnav .xs-btn{flex:none;border:0;border-radius:999px;padding:0 12px;min-height:34px;background:var(--card,#fff);color:var(--sub,#5c5c66);box-shadow:var(--sm,var(--shadow-sm,0 1px 2px rgba(24,24,27,.06)));font-size:15px;cursor:pointer;align-self:stretch}
 .appnav .xs-btn:hover{color:var(--ink,#18181b)}
@@ -309,6 +310,7 @@ html.xs-on,html.xs-on body{overflow:hidden}
 <body>
 <!-- 다섯 앱 오가기 -->
 <nav class="appnav" aria-label="앱 이동">
+  <a href="today.html">📅 <span class="l">오늘</span><span class="s">오늘</span></a>
   <a href="cleanup.html">🫙 <span class="l">Clean Quest</span><span class="s">정리</span></a>
   <a href="index.html" class="on" aria-current="page">🗂️ <span class="l">Link Vault</span><span class="s">링크</span></a>
   <a href="home.html">🏠 <span class="l">Home Vault</span><span class="s">우리집</span></a>
@@ -387,7 +389,7 @@ html.xs-on,html.xs-on body{overflow:hidden}
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Link Vault v6.12</span>
+    <span class="lab"><i id="dot" class="off"></i>Link Vault v6.13</span>
     <button class="fb" id="bCompact" title="컴팩트 보기" aria-label="컴팩트 보기">▤</button>
     <button class="fb" id="bDice" title="랜덤 링크 뽑기" aria-label="랜덤 링크 뽑기">🎲</button>
     <button class="fb" id="bMd" title="노션용 마크다운 복사" aria-label="노션용 마크다운 복사">M↓</button>
@@ -399,7 +401,7 @@ html.xs-on,html.xs-on body{overflow:hidden}
 
 <script>
 /* ==========================================================================
-   Link Vault v6.12 — 코드 지도
+   Link Vault v6.13 — 코드 지도
    --------------------------------------------------------------------------
     0. 설정값 · 상태 ........ 기본 카테고리, 저장 키, 자동 분류 규칙, S(앱 상태)
     1. 기본 도구 ............ $, el, btn, 주소 해석·중복 판정, 복사

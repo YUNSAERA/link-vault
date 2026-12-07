@@ -1214,6 +1214,24 @@ button{touch-action:manipulation}
 .clean-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .clean-toolbar .chips{margin:0}
 #src .clean-toolbar{grid-column:1/-1}
+/* ✨ v19.0 대상 순서 바꾸기 */
+.chip .ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#src .ord{grid-column:1/-1}
+.ord{background:var(--item);border-radius:22px;padding:6px 16px 10px;box-shadow:var(--shadow-sm);margin-bottom:20px;max-width:620px}
+.ord-hint{font-size:13px;color:var(--sub);padding:10px 2px 4px;line-height:1.5}
+.ordl{list-style:none;margin:0;padding:0}
+.ordr{display:flex;align-items:center;gap:8px;padding:8px 4px;margin:0 -4px;border-radius:12px;border-bottom:1px solid var(--line)}
+.ordr:last-child{border-bottom:0}
+.ordn{flex:none;width:24px;height:24px;border-radius:999px;background:var(--chip);color:var(--sub);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.ordnm{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere;color:var(--ink)}
+.ordb{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--chip);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.ordb .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ordb:disabled{opacity:.28;cursor:default}
+.ordr.moved{animation:ordFlash .7s ease}
+@keyframes ordFlash{from{background:rgba(20,184,166,.16)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.ordr.moved{animation:none}}
+@media (max-width:340px){.ordr{gap:6px}.ordb{width:36px}.ordn{display:none}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .src{position:relative;overflow:hidden}
 .src-top-strip{position:absolute;top:0;left:0;right:0;height:3px;background:var(--field)}
 .src-top-strip>i{display:block;height:100%;background:linear-gradient(90deg,var(--fill1),var(--fill2));transition:width .35s ease}
@@ -1286,9 +1304,9 @@ body.calm-embed .msg{box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .vsbar .vc{flex:none;width:30px;height:30px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:14px;cursor:pointer}
 :root[data-theme="dark"] .vsbar .va>.pri{color:var(--onacc,#0b1110)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vsbar .va>.pri{color:var(--onacc,#0b1110)}}
-/* ===== 앱 바 다섯 개 + 🔎 (다섯 앱 공통): 좁으면 짧은 이름 → 폰에서는 그림 위 · 이름 아래로 한 줄에 ===== */
+/* ===== 앱 바 여섯 칸(📅 오늘 + 다섯 앱) + 🔎 (공통): 좁으면 짧은 이름 → 700px 아래에서는 그림 위 · 이름 아래로 한 줄에 ===== */
 @media (max-width:859px){.appnav .l{display:none}.appnav .s{display:inline}}
-@media (max-width:520px){
+@media (max-width:700px){
   nav.appnav{gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0 6px;margin-top:-8px;margin-bottom:8px}
   nav.appnav::-webkit-scrollbar{display:none}
   nav.appnav a{flex:1 1 0;min-width:44px;flex-direction:column;justify-content:center;gap:0;padding:6px 2px 5px;border-radius:14px;font-size:17px;line-height:1.25}
@@ -1296,6 +1314,7 @@ body.calm-embed .msg{box-shadow:0 4px 16px rgba(0,0,0,.18)}
   nav.appnav .nb{top:-6px;right:2px}
   nav.appnav .xs-btn{flex:0 0 36px;padding:0;border-radius:14px;font-size:16px}
 }
+@media (max-width:359px){nav.appnav{gap:3px}nav.appnav a{min-width:0;padding:6px 0 5px}nav.appnav .s{font-size:11px;letter-spacing:-.04em}nav.appnav .xs-btn{flex:0 0 30px}}
 /* ===== 🔎 다섯 앱 검색 (다섯 앱 공통) ===== */
 .appnav .xs-btn{flex:none;border:0;border-radius:999px;padding:0 12px;min-height:34px;background:var(--card,#fff);color:var(--sub,#5c5c66);box-shadow:var(--sm,var(--shadow-sm,0 1px 2px rgba(24,24,27,.06)));font-size:15px;cursor:pointer;align-self:stretch}
 .appnav .xs-btn:hover{color:var(--ink,#18181b)}
@@ -1358,6 +1377,26 @@ html.xs-on,html.xs-on body{overflow:hidden}
 body.compact .homeq{padding:14px 16px;margin-bottom:12px}
 .homeq .hwarn{background:var(--warn-soft);color:var(--warn);border-radius:14px;padding:11px 14px;margin-top:12px;font-size:14px;font-weight:600;line-height:1.5;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .homeq .hwarn a{color:inherit;font-size:13px;white-space:nowrap}
+/* ✨ v19.2 집 정리 · 화장품: 작은 칸 두 개 나란히 (하나라도 펼치거나 하나뿐이면 한 줄씩) */
+.xrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.xrow[hidden]{display:none}
+.xrow>.homeq{margin:0;min-width:0}
+.xrow.stack>.homeq{grid-column:1/-1}
+.xrow>.homeq.tile{padding:0}
+.xtile{width:100%;height:100%;display:flex;align-items:center;gap:10px;padding:14px 14px 14px 16px;border:0;border-radius:inherit;background:transparent;color:var(--ink);text-align:left;font:inherit}
+.xt-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.xt-tx b{font-size:15px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xt-tx small{font-size:12.5px;color:var(--sub);line-height:1.4}
+.xt-tx small.warn{color:var(--warn);font-weight:600}
+.xt-ar{color:var(--muted);font-size:14px;flex:none}
+.homeq .hrow .xfold{flex:none;width:36px;height:36px;border:0;border-radius:999px;background:var(--chip);color:var(--sub);font-size:14px;padding:0}
+.homeq .hrow .hacts{display:flex;align-items:center;gap:8px}
+body.compact .xrow{gap:8px;margin-bottom:12px}
+body.compact .xtile{padding:10px 12px}
+/* ✨ v19.2 카운터: 남은 개수 바로 적기 */
+.ybtns.cntset{flex-wrap:nowrap;margin-top:12px}
+.cntset input{flex:1;min-width:0;padding:10px 14px;font-size:14px}
+.cntset button{flex:none}
 /* 📊 주간 리포트 */
 .weekrep .hrow{align-items:flex-start;flex-wrap:nowrap}
 .weekrep .wrline{font-size:17px;font-weight:700;color:var(--ink);line-height:1.5;margin:10px 0 6px;letter-spacing:-.01em}
@@ -1374,6 +1413,7 @@ body.compact .homeq{padding:14px 16px;margin-bottom:12px}
 <body>
 <!-- 다섯 앱 오가기 -->
 <nav class="appnav" aria-label="앱 이동">
+  <a href="today.html">📅 <span class="l">오늘</span><span class="s">오늘</span></a>
   <a href="cleanup.html" class="on" aria-current="page">🫙 <span class="l">Clean Quest</span><span class="s">정리</span></a>
   <a href="index.html">🗂️ <span class="l">Link Vault</span><span class="s">링크</span></a>
   <a href="home.html">🏠 <span class="l">Home Vault</span><span class="s">우리집</span></a>
@@ -1397,8 +1437,10 @@ body.compact .homeq{padding:14px 16px;margin-bottom:12px}
   <div class="homeq weekrep" id="weekrep" hidden></div><!-- 일요일마다 지난주 리포트 -->
   <div class="top2" id="top2"><div class="mission" id="mission"></div>
   <div class="upto" id="upto"></div></div>
+  <div class="xrow" id="xrow"><!-- ✨ v19.2 다른 앱 카드: 평소엔 나란히 작은 칸, 누르면 펼침 -->
   <div class="homeq" id="homeq"></div><!-- Home Vault 집 정리 -->
   <div class="homeq" id="cosq" hidden></div><!-- Cosmetic Vault 화장품 정리 -->
+  </div>
   <div id="src"></div>
   <div id="logv" hidden></div>
   <div id="garden" hidden></div>
@@ -1448,17 +1490,18 @@ body.compact .homeq{padding:14px 16px;margin-bottom:12px}
     <textarea id="jsonBox" placeholder="복원할 JSON을 여기에 붙여넣으세요"></textarea>
   </div>
   <div class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Clean Quest v18.9</span>
+    <span class="lab"><i id="dot" class="off"></i>Clean Quest v19.3</span>
     <span class="save-stamp" id="saveStamp"></span><!-- 저장·동기화 시각 -->
     <button class="fb" id="bCfg" title="설정" aria-label="설정">⚙</button>
   </div>
 </div>
 <!-- 알림을 화면 아래 토스트로 (실행 취소 버튼 포함) -->
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
+<div class="vh" id="ordLive" aria-live="polite"></div>
 
 <script>
 /* ==========================================================================
-   Clean Quest v18.9 — 코드 지도
+   Clean Quest v19.3 — 코드 지도
    --------------------------------------------------------------------------
     0. 설정값 · 상태 ........ 키 이름, 칸 상태 뜻, 레벨/정원 표, S(앱 상태)
     1. 기본 도구 ............ $, el, btn, 날짜 글자 만들기, 연타 방지
@@ -1468,7 +1511,7 @@ body.compact .homeq{padding:14px 16px;margin-bottom:12px}
     5. 계산 ................ 진행률, XP, 연속 기록, 추천 한 칸 · Home Vault 집 정리 · 화장품 · 냉장고 기록 (읽기만)
     6. 동작 ................ 칸 누르기, 체크, 카운터, 대상 추가/삭제
     7. 공통 화면 ............ 알림, 전체 그리기, Lv 카드, 상태 바
-    8. 정리 탭 ............. 📊 지난주 리포트, 미션, 어디까지 했지, 집 정리 · 화장품 카드, 대상 카드
+    8. 정리 탭 ............. 📊 지난주 리포트, 미션, 어디까지 했지, 집 정리 · 화장품 카드, 대상 카드 (+ 순서 바꾸기)
     9. 기록 탭 ............. 잔디, 월간, 주간 (+ 그 주 리포트)
    10. 정원 탭 ............. 테라리움 그림, 서울 시간대 빛
    11. 설정 패널 ........... GitHub, 화면 크기/글꼴/여백, JSON 백업
@@ -1526,13 +1569,16 @@ var S={
   mission:null,tab:"clean",lv:"green",cat:"all",my:CY,mm:CM,ws:null,
   ed:{},del:null,addOpen:false,nt:"list",ne:"",up:{},dv:{},
   pickedDay:"",armed:null,gTap:0,lvUp:null,
+  ord:false,ordFlash:null,   /* ✨ v19.0 순서 바꾸기 화면 · 방금 옮긴 줄 */
+  jumpSrc:"",                /* v19.3 ?src= 대상이 아직 없으면 GitHub 에서 받은 뒤 이동 */
   /* --- 이 기기에만 저장 (PERSIST 목록) --- */
   theme:"",zoom:1,font:"noto",shown:null,tstyle:"bottle",uptoOpen:false,
   focusSrc:"all",collapsed:{},recent:null,session:null,
   density:"comfortable",calmEmbed:false,lastSavedAt:"",lastSyncedAt:"",
-  reportSeen:""           /* 닫은 주간 리포트의 주 (그 주 일요일 날짜) */
+  reportSeen:"",          /* 닫은 주간 리포트의 주 (그 주 일요일 날짜) */
+  xopen:{}                /* ✨ v19.2 펼친 다른 앱 카드 {home, cos} — 기본은 접힘 */
 };
-var PERSIST=["theme","zoom","font","shown","tstyle","uptoOpen","focusSrc","collapsed","recent","session","density","calmEmbed","lastSavedAt","lastSyncedAt","reportSeen"];
+var PERSIST=["theme","zoom","font","shown","tstyle","uptoOpen","focusSrc","collapsed","recent","session","density","calmEmbed","lastSavedAt","lastSyncedAt","reportSeen","xopen"];
 
 /* ==========================================================================
    1. 기본 도구
@@ -1603,6 +1649,7 @@ function loadState(){
     if(p.focusSrc)S.focusSrc=p.focusSrc;
     if(isObj(p.collapsed))S.collapsed=p.collapsed;
     if(isObj(p.recent))S.recent=p.recent;
+    if(isObj(p.xopen))S.xopen=p.xopen;
     if(isObj(p.session))S.session={date:p.session.date||"",cleared:+p.session.cleared||0,xpGain:+p.session.xpGain||0};
     if(p.density==="compact"||p.density==="comfortable")S.density=p.density;
     if(p.calmEmbed!=null)S.calmEmbed=!!p.calmEmbed;
@@ -1693,7 +1740,8 @@ function pull(){
   /* 다른 앱 파일 4개(집 정리 · 화장품 · 냉장고 · 웰니스)는 처음부터 한꺼번에 받기 — 읽기만 · 실패해도 조용히 */
   var others=Promise.all([fetchHome(),fetchCos(),fetchFood(),fetchWell()].map(function(p){return p.catch(function(){})}));
   chain=chain.then(remoteGet)
-    .then(function(g){if(vsHold(null)){setDot("");return}if(g.d){S.d=g.d;S.lastSyncedAt=clock();save();render()}setDot("")})
+    .then(function(g){if(vsHold(null)){setDot("");return}if(g.d){S.d=g.d;S.lastSyncedAt=clock();save();render()}setDot("");
+      if(S.jumpSrc){var j=S.jumpSrc;S.jumpSrc="";if(srcById(j))jumpTo(j)}})
     .then(function(){return others})
     .catch(onSyncFail);
 }
@@ -1749,6 +1797,9 @@ function diffPatch(a,b){
     var x=sa[id]?sa[id].v:undefined,y=sb[id]?sb[id].v:undefined;
     if(!same(x,y))P.push(["sources",id,sa[id]?sa[id].i:-1,clone(x)]);
   });
+  /* ✨ v19.0 순서: 양쪽에 다 있는 대상끼리 순서가 바뀌었을 때만 (넣기 · 지우기는 위에서 자리까지 기억) */
+  var oa=commonIds(a.sources,b.sources),ob=commonIds(b.sources,a.sources);
+  if(!same(oa,ob))P.push(["order",null,null,oa]);
   return P;
 }
 /* 배열 L 에서 id 항목을 v 로 되돌림 (v 없으면 삭제, 없던 항목이면 원래 자리에 끼움) */
@@ -1761,6 +1812,7 @@ function restoreById(L,id,idx,v){
 function applyPatch(d,p){
   var sec=p[0],k=p[1],sub=p[2],v=p[3];
   if(sec==="sources"){restoreById(d.sources,k,sub,v);return}
+  if(sec==="order"){applyOrder(d.sources,v);return}
   d[sec]=d[sec]||{};
   if(sec==="lists"){restoreById(d.lists[k]=d.lists[k]||[],sub.id,sub.i,v);return}
   if(sub==null){if(v===undefined)delete d[sec][k];else d[sec][k]=clone(v);return}
@@ -1813,6 +1865,8 @@ function yearDone(d,s,y){
 }
 function lastCheck(s){var m=(S.d.days||{})[s.id]||{},last="";Object.keys(m).forEach(function(k){if(m[k]===2&&k>last)last=k});return last}
 
+/* 날짜별 체크에서 '완료'(2)인 날 수 */
+function daysDone(d,s){var dm=(d.days||{})[s.id]||{},n=0;Object.keys(dm).forEach(function(k){if(dm[k]===2)n++});return n}
 /* XP: 월 칸 완료 10 · 진행 중 3 · 해당 없음 1 · 날짜 체크 1 · 체크리스트 5 · 카운터 1개당 2 */
 function xp(){
   var x=0;
@@ -1821,7 +1875,7 @@ function xp(){
     else if(s.type==="list"){(S.d.lists[s.id]||[]).forEach(function(i){if(i.done)x+=5})}
     else{
       cellsOf(s).forEach(function(k){var v=st(S.d,s,k);x+=v===2?10:v===1?3:v===3?1:0});
-      var dm=(S.d.days||{})[s.id]||{};Object.keys(dm).forEach(function(k){if(dm[k]===2)x+=1});
+      x+=daysDone(S.d,s);
     }
   });
   return x+homeEvents().length*HOME_XP+cosEvents().length*COS_XP;   /* 집 정리 · 화장품 경험치 */
@@ -1836,7 +1890,7 @@ function doneUnits(d){
   d.sources.forEach(function(s){
     if(s.type==="count"){var c=d.counts[s.id];if(c)n+=Math.max(0,c.total-c.left)}
     else if(s.type==="list")(d.lists[s.id]||[]).forEach(function(i){if(i.done)n++});
-    else{cellsOf(s).forEach(function(k){if(st(d,s,k)===2)n++});var dm=(d.days||{})[s.id]||{};Object.keys(dm).forEach(function(k){if(dm[k]===2)n++})}
+    else{cellsOf(s).forEach(function(k){if(st(d,s,k)===2)n++});n+=daysDone(d,s)}
   });
   return n;
 }
@@ -2085,9 +2139,17 @@ function dayBulk(s,y,m,mode){
 /* --- 카운터 --- */
 function setCount(s,n){op(function(d){d.counts[s.id]={total:n,left:n};return d},{src:s.id,label:n+"개 시작"})}
 function chg(s,delta){
+  if(!S.d.counts[s.id]||tapGuard(120))return;
+  moveCount(s,delta);
+}
+/* ✨ v19.2 '지금 남은 개수' 바로 적기: 줄면 그만큼 정리(-), 늘면 그만큼 추가(+) — 버튼으로 한 것과 같은 기록 */
+function setLeft(s,n){
   var c=S.d.counts[s.id];if(!c)return;
-  if(tapGuard(120))return;
-  var left=Math.max(0,c.left+delta);
+  if(n===c.left){say("이미 남은 "+n+"개예요");return}
+  moveCount(s,n-c.left);
+}
+function moveCount(s,delta){
+  var c=S.d.counts[s.id],left=Math.max(0,c.left+delta);
   op(function(d){
     var x=d.counts[s.id]||{total:0,left:0};
     if(delta<0)x.left=Math.max(0,x.left+delta);else{x.left+=delta;x.total+=delta}
@@ -2128,6 +2190,32 @@ function deleteSource(s){
     return d;
   },{msg:"'"+s.name+"' 대상을 삭제했어요"});
 }
+/* ✨ v19.0 대상 순서
+   applyOrder: ids 에 있는 대상끼리만 그 순서로 (그 대상들이 있던 자리에 차례로) — 다른 기기에서 새로 넣은 대상은 제자리
+   moveSrc: to = "top"(맨 위로) · -1(한 칸 위로) · 1(한 칸 아래로) */
+function commonIds(L,M){var o=Object.create(null);(M||[]).forEach(function(x){o[x.id]=1});return (L||[]).filter(function(x){return o[x.id]}).map(function(x){return x.id})}
+function applyOrder(L,ids){
+  var rank=Object.create(null),slots=[],items=[];(ids||[]).forEach(function(id,i){if(!(id in rank))rank[id]=i});
+  L.forEach(function(x,i){if(x.id in rank){slots.push(i);items.push(x)}});
+  items.sort(function(a,b){return rank[a.id]-rank[b.id]});
+  slots.forEach(function(p,k){L[p]=items[k]});
+  return L;
+}
+function moveSrc(id,to){
+  var ids=S.d.sources.map(function(x){return x.id}),i=ids.indexOf(id),j=to==="top"?0:i+to;
+  if(i<0||j<0||j>=ids.length||j===i)return;
+  ids.splice(i,1);ids.splice(j,0,id);
+  S.ordFlash={id:id,at:Date.now()};
+  op(function(d){applyOrder(d.sources,ids);return d});
+  var s=srcById(id),lv=$("ordLive");if(s&&lv)lv.textContent=s.name+" — "+(j+1)+"번째";
+  /* 맨 위 · 맨 아래로 가서 누른 버튼이 꺼졌으면 같은 줄의 켜진 버튼으로 */
+  var a=document.activeElement;
+  if(!a||a===document.body||a.disabled){
+    var row=[].filter.call(document.querySelectorAll(".ordr"),function(r){return r.dataset.sid===id})[0],
+        b=row&&[].filter.call(row.querySelectorAll(".ordb"),function(x){return !x.disabled})[0];
+    if(b)b.focus();
+  }
+}
 /* 어디까지 했지 메모 (날짜 · 메모 둘 다 비우면 기록 삭제) */
 function setUp(s,dv,nv){
   op(function(d){
@@ -2148,16 +2236,16 @@ function toggleDay(id,date){
 }
 
 /* --- 화면 이동 · 레벨업 --- */
-function setTab(t){S.tab=t;render()}
+function setTab(t){S.tab=t;S.ord=false;render()}
 function setFocus(id){S.focusSrc=id;S.mission=null;save();render()}
 function toggleFold(id){if(S.collapsed[id])delete S.collapsed[id];else S.collapsed[id]=true;save();render()}
 /* 대상 카드로 이동 (접혀 있으면 펼침, openUp 이면 메모 입력창까지) */
 function jumpTo(id,openUp){
   if(!srcById(id))return;
-  S.tab="clean";S.collapsed[id]=false;if(openUp)S.up[id]=true;save();render();
+  S.tab="clean";S.ord=false;S.collapsed[id]=false;if(openUp)S.up[id]=true;save();render();
   scrollToEl($("src-"+id));
 }
-function openAddForm(){S.addOpen=true;render();scrollToEl(document.querySelector(".addbox"),"end")}
+function openAddForm(){S.addOpen=true;S.ord=false;render();scrollToEl(document.querySelector(".addbox"),"end")}
 function checkLevelUp(){
   var l=lvl();
   if(S.shown==null){S.shown=l;save();return}
@@ -2204,13 +2292,13 @@ function renderAll(){
     renderHero();
     renderStatus();
     var t=S.tab;
-    ["weekrep","top2","mission","upto","src","homeq","cosq"].forEach(function(id){$(id).hidden=t!=="clean"});
+    ["weekrep","top2","mission","upto","src","xrow","homeq","cosq"].forEach(function(id){$(id).hidden=t!=="clean"});
     $("logv").hidden=t!=="log";
     $("garden").hidden=t!=="garden";
     $("hero").hidden=t==="garden";
     $("statusBar").hidden=t==="garden";
     Object.keys(TABS).forEach(function(k){$(TABS[k]).className="tab"+(t===k?" on":"")});
-    if(t==="clean"){renderWeekRep();renderMission();renderUpto();renderHomeQ();renderCosQ();renderSrc()}
+    if(t==="clean"){renderWeekRep();renderMission();renderUpto();renderXrow();renderSrc()}
     else if(t==="log")renderLog();
     else renderGarden();
     checkLevelUp();
@@ -2249,6 +2337,8 @@ function palette(onPick,cur){
   EMO.forEach(function(e){w.appendChild(btn("pe"+(e===cur?" on":""),e,function(){onPick(e)}))});
   return w;
 }
+/* ✦ 전체 + 대상 (미션 필터 · 기록 탭 필터) */
+function srcOpts(){return [{id:"all",label:"✦ 전체"}].concat(S.d.sources.map(function(s){return {id:s.id,label:s.emoji+" "+s.name}}))}
 function chipRow(cls,items,isOn,onPick){
   var w=el("div",cls);
   items.forEach(function(c){w.appendChild(btn("chip"+(isOn(c)?" on":""),c.label,function(){onPick(c)}))});
@@ -2265,8 +2355,7 @@ function renderMission(){
   if(!S.mission)pickMission();
   m.appendChild(el("div","mission-kicker","TODAY'S FOCUS"));
   if(S.d.sources.length>1){
-    var opts=[{id:"all",label:"✦ 전체"}].concat(S.d.sources.map(function(s){return {id:s.id,label:s.emoji+" "+s.name}}));
-    m.appendChild(chipRow("fchips",opts,function(c){return S.focusSrc===c.id},function(c){setFocus(c.id)}));
+    m.appendChild(chipRow("fchips",srcOpts(),function(c){return S.focusSrc===c.id},function(c){setFocus(c.id)}));
   }
   if(!S.mission){missionEmpty(m);nextHint(m);return}
 
@@ -2432,31 +2521,52 @@ function renderWeekRep(){
   if(S.reportSeen===ws||!r.any){W.hidden=true;return}
   W.appendChild(reportCard(r,true));
 }
+/* 다른 앱 카드 공통: 머리 줄 (kicker · 제목 · 그 앱 열기) · 최근 3건 (오늘 / 월/일) */
+function vaultHead(kicker,title,app,href,key){
+  var a=el("a","hlink",app+" 열기 →");a.href=href;
+  var f=btn("xfold","▾",function(){setXopen(key,false)});f.dataset.k="xf-"+key;f.setAttribute("aria-label",title.replace(/^\S+\s/,"")+" 접기");f.setAttribute("aria-expanded","true");
+  return add(el("div","hrow"),add(el("div"),el("div","mission-kicker",kicker),el("div","mission-title",title)),add(el("div","hacts"),a,f));
+}
+/* ✨ v19.2 접힌 카드 = 작은 칸 하나 (그림 · 이름 · 한 줄 요약 · ▸) — 누르면 펼침 */
+function xTile(box,key,icon,name,sub,warn){
+  box.classList.add("tile");
+  var b=btn("xtile",null,function(){setXopen(key,true)});b.dataset.k="xt-"+key;b.setAttribute("aria-expanded","false");
+  add(b,add(el("span","xt-tx"),el("b",null,icon+" "+name),el("small",warn?"warn":null,sub)),el("span","xt-ar","▸"));
+  box.appendChild(b);
+}
+/* 펼치기 · 접기 (이 기기가 기억) — 펼치면 '접기'로, 접으면 그 칸으로 포커스 (키보드 · 화면 읽기) */
+function setXopen(key,on){
+  S.xopen[key]=on;save();render();
+  var e=document.querySelector('[data-k="'+(on?"xf-":"xt-")+key+'"]');if(e)e.focus();
+}
+function xBox(id){var b=$(id);b.textContent="";b.classList.remove("tile");return b}
+/* 이번 주(일요일부터) 기록 수 */
+function weekCount(ev){var w=ds(sundayOf(new Date()));return ev.filter(function(e){return e.date>=w}).length}
+/* 두 카드 그리고, 둘 다 접혀 있고 둘 다 보일 때만 나란히 */
+function renderXrow(){
+  renderHomeQ();renderCosQ();
+  var hs=$("homeq").classList.contains("tile"),c=$("cosq");
+  $("xrow").classList.toggle("stack",!(hs&&!c.hidden&&c.classList.contains("tile")));
+}
+function evRows(box,ev,text){
+  ev.slice(0,3).forEach(function(e){box.appendChild(add(el("div","hev"),el("span",null,text(e)),el("small",null,e.date===today()?"오늘":shortDay(e.date))))});
+}
 /* Home Vault 집 정리 카드 */
 function renderHomeQ(){
-  var H=$("homeq");H.textContent="";
-  var ev=homeEvents(),wk=sundayOf(new Date()),wks=ds(wk),week=ev.filter(function(e){return e.date>=wks}).length;
-  var top=el("div","hrow"),left=el("div");
-  left.appendChild(el("div","mission-kicker","HOME VAULT"));
-  left.appendChild(el("div","mission-title","🏠 집 정리"));
-  top.appendChild(left);
-  var a=el("a","hlink","Home Vault 열기 →");a.href="home.html";top.appendChild(a);
-  H.appendChild(top);
+  var H=xBox("homeq"),ev=homeEvents(),week=weekCount(ev);
+  if(!S.xopen.home){xTile(H,"home","🏠","집 정리",ev.length?"이번 주 "+week+"번 정리":"아직 기록 없음");return}
+  H.appendChild(vaultHead("HOME VAULT","🏠 집 정리","Home Vault","home.html","home"));
   if(!ev.length){H.appendChild(el("div","hempty","Home Vault에서 서랍을 펼치고 '🧹 정리 완료'를 누르면 여기에 쌓여요. 한 번에 +"+HOME_XP+" XP, 잔디에도 칸이 채워져요."));return}
   var sm=el("div","hsum");sm.innerHTML="정리한 서랍 <b>"+ev.length+"</b>번 · 이번 주 <b>"+week+"</b>번 · <b>+"+(ev.length*HOME_XP)+" XP</b>";H.appendChild(sm);
-  ev.slice(0,3).forEach(function(e){var r=el("div","hev");r.appendChild(el("span",null,"🧹 "+e.box+" · "+e.zone.replace(/^\S+\s/,"")));r.appendChild(el("small",null,e.date===today()?"오늘":(+e.date.slice(5,7))+"/"+(+e.date.slice(8))));H.appendChild(r)});
+  evRows(H,ev,function(e){return "🧹 "+e.box+" · "+e.zone.replace(/^\S+\s/,"")});
 }
 /* Cosmetic Vault 화장품 카드: 기한 지난 것 버리기 미션 + 다 쓴 · 버린 기록 (화장품을 안 쓰면 안 보임) */
 function renderCosQ(){
-  var C=$("cosq");C.textContent="";
+  var C=xBox("cosq");
   if(!COSM.items||!COSM.items.length){C.hidden=true;return}
-  var ev=cosEvents(),bad=cosExpired(),wks=ds(sundayOf(new Date())),week=ev.filter(function(e){return e.date>=wks}).length;
-  var top=el("div","hrow"),left=el("div");
-  left.appendChild(el("div","mission-kicker","COSMETIC VAULT"));
-  left.appendChild(el("div","mission-title","🧴 화장품 정리"));
-  top.appendChild(left);
-  var a=el("a","hlink","Cosmetic Vault 열기 →");a.href="cosmetic.html";top.appendChild(a);
-  C.appendChild(top);
+  var ev=cosEvents(),bad=cosExpired(),week=weekCount(ev);
+  if(!S.xopen.cos){xTile(C,"cos","🧴","화장품",bad.length?"⚠ 기한 지남 "+bad.length+"개":ev.length?"이번 주 "+week+"개 비움":"아직 기록 없음",bad.length>0);return}
+  C.appendChild(vaultHead("COSMETIC VAULT","🧴 화장품 정리","Cosmetic Vault","cosmetic.html","cos"));
   if(bad.length){
     var w=el("div","hwarn");
     w.appendChild(el("span",null,"⚠ 기한 지난 화장품 "+bad.length+"개 · "+bad.slice(0,3).map(function(x){return x.name}).join(", ")+(bad.length>3?" 외 "+(bad.length-3):"")+" — 버리고 '🗑 버렸어요'를 누르면 +"+COS_XP+" XP"));
@@ -2464,7 +2574,7 @@ function renderCosQ(){
   }
   if(!ev.length){C.appendChild(el("div","hempty","Cosmetic Vault에서 '다 썼어요'나 '🗑 버렸어요'를 누르면 여기에 쌓여요. 한 개에 +"+COS_XP+" XP, 잔디에도 칸이 채워져요."));return}
   var sm=el("div","hsum");sm.innerHTML="다 쓰거나 버린 화장품 <b>"+ev.length+"</b>개 · 이번 주 <b>"+week+"</b>개 · <b>+"+(ev.length*COS_XP)+" XP</b>";C.appendChild(sm);
-  ev.slice(0,3).forEach(function(e){var r=el("div","hev");r.appendChild(el("span",null,(e.tossed?"🗑 ":"✓ ")+e.name+(e.tossed?" 버림":" 다 씀")));r.appendChild(el("small",null,e.date===today()?"오늘":(+e.date.slice(5,7))+"/"+(+e.date.slice(8))));C.appendChild(r)});
+  evRows(C,ev,function(e){return (e.tossed?"🗑 ":"✓ ")+e.name+(e.tossed?" 버림":" 다 씀")});
 }
 function renderUpto(){
   var U=$("upto");U.textContent="";
@@ -2491,15 +2601,41 @@ function renderUpto(){
 /* --- 대상 카드 목록 --- */
 function renderSrc(){
   var R=$("src");R.textContent="";
+  if(S.d.sources.length<2)S.ord=false;
   if(S.d.sources.length>1)R.appendChild(srcToolbar());
+  if(S.ord){R.appendChild(orderBox());return}
   S.d.sources.forEach(function(s){R.appendChild(srcCard(s))});
   addForm(R);
 }
 function srcToolbar(){
-  var tg=add(el("div","chips"),
-    btn("chip","모두 접기",function(){S.d.sources.forEach(function(x){S.collapsed[x.id]=true});save();render()}),
-    btn("chip","모두 펼치기",function(){S.collapsed={};save();render()}));
+  var ob=btn("chip"+(S.ord?" on":""),null,function(){S.ord=!S.ord;S.ordFlash=null;render()});
+  ob.dataset.k="ordtg";ob.setAttribute("aria-pressed",S.ord?"true":"false");
+  if(S.ord)ob.textContent="완료";else add(ob,ordIcon("sort"),document.createTextNode("순서 바꾸기"));
+  var tg=add(el("div","chips"),   /* 순서 화면에선 '완료' 하나만 */
+    !S.ord&&btn("chip","모두 접기",function(){S.d.sources.forEach(function(x){S.collapsed[x.id]=true});save();render()}),
+    !S.ord&&btn("chip","모두 펼치기",function(){S.collapsed={};save();render()}),ob);
   return add(el("div","clean-toolbar"),el("span","mission-kicker","SOURCES · "+S.d.sources.length),tg);
+}
+/* ✨ v19.0 순서 바꾸기: 자주 하는 대상을 위로 (어디까지 했지 · 필터 칩도 이 순서) */
+function ordIcon(k){
+  var D={top:"M6 5h12M12 19V9M7 14l5-5 5 5","-1":"M12 19V5M6 11l6-6 6 6","1":"M12 5v14M6 13l6 6 6-6",sort:"M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"};
+  var ns="http://www.w3.org/2000/svg",sv=document.createElementNS(ns,"svg"),pa=document.createElementNS(ns,"path");
+  sv.setAttribute("viewBox","0 0 24 24");sv.setAttribute("class","ic");sv.setAttribute("aria-hidden","true");pa.setAttribute("d",D[String(k)]);sv.appendChild(pa);return sv;
+}
+function ordBtn(s,to,off,label){
+  var b=btn("ordb",null,function(){moveSrc(s.id,to)});b.appendChild(ordIcon(to));
+  b.disabled=off;b.dataset.k="ob"+to+"_"+s.id;b.title=label;b.setAttribute("aria-label",s.name+" "+label);return b;
+}
+function orderBox(){
+  var L=S.d.sources,n=L.length,fl=S.ordFlash&&Date.now()-S.ordFlash.at<700?S.ordFlash.id:null,ol=el("ol","ordl");
+  ol.setAttribute("aria-label","정리 대상 순서");
+  L.forEach(function(s,i){
+    var r=el("li","ordr"+(s.id===fl?" moved":""));r.dataset.sid=s.id;
+    add(r,el("span","ordn",String(i+1)),el("span","ordnm",s.emoji+" "+s.name),
+      ordBtn(s,"top",i===0,"맨 위로"),ordBtn(s,-1,i===0,"한 칸 위로"),ordBtn(s,1,i===n-1,"한 칸 아래로"));
+    ol.appendChild(r);
+  });
+  return add(el("div","ord"),el("div","ord-hint","자주 하는 걸 위로 올려 두세요. '어디까지 했지'와 필터 칩도 이 순서로 보여요."),ol);
 }
 function srcCard(s){
   var folded=!!S.collapsed[s.id],pc=pct(s);
@@ -2686,6 +2822,14 @@ function countBody(card,s){
   yb.appendChild(btn("sub","초기화",function(){resetCount(s)}));
   card.appendChild(yb);
   if(c.left>0)card.appendChild(el("div","tip","하루 3개씩 정리하면 약 "+Math.ceil(c.left/3)+"일 소요됩니다."));
+  card.appendChild(leftInput(s));
+}
+/* ✨ v19.2 '지금 남은 개수' 줄: 앱에 보이는 숫자를 그대로 적으면 줄어든 만큼 정리로 (0 이상 정수만) */
+function leftInput(s){
+  var li=el("input");li.type="number";li.min="0";li.inputMode="numeric";li.placeholder="지금 남은 개수 바로 적기";li.dataset.k="left-"+s.id;li.setAttribute("aria-label",s.name+" 지금 남은 개수");
+  function go(){var t=li.value.trim(),n=Number(t);if(!t||!(n>=0)||Math.floor(n)!==n){say("0 이상 숫자로 적어 주세요");return}li.value="";setLeft(s,n)}
+  li.onkeydown=function(e){if(e.key==="Enter")go()};
+  return add(el("div","ybtns cntset"),li,btn("sub","적기",go));
 }
 
 /* --- 카드 안: 체크리스트 --- */
@@ -2766,8 +2910,11 @@ function barCard(title,pc){
   c.appendChild(bar(pc));
   return c;
 }
-function statRow(items){
-  var w=el("div","stats");
+/* 기록 탭 ‹ › : 한 달 · 한 주씩 */
+function stepMonth(k){S.mm+=k;if(S.mm<1){S.mm=12;S.my--}if(S.mm>12){S.mm=1;S.my++}render()}
+function stepWeek(k){S.ws=new Date(S.ws.getFullYear(),S.ws.getMonth(),S.ws.getDate()+7*k);render()}
+function statRow(items,cls){
+  var w=el("div",cls||"stats");
   items.forEach(function(a){w.appendChild(add(el("div"),el("b",null,String(a[0])),el("span",null,a[1])))});
   return w;
 }
@@ -2784,18 +2931,15 @@ function renderLog(){
   var pv=el("button",null,"‹"),nx=el("button",null,"›"),lab=el("span");
   if(S.lv==="month"){
     lab.textContent=S.my+"년 "+S.mm+"월";
-    pv.onclick=function(){S.mm--;if(S.mm<1){S.mm=12;S.my--}render()};
-    nx.onclick=function(){S.mm++;if(S.mm>12){S.mm=1;S.my++}render()};
+    pv.onclick=function(){stepMonth(-1)};nx.onclick=function(){stepMonth(1)};
   }else{
     var e=new Date(S.ws);e.setDate(e.getDate()+6);
     lab.textContent=(S.ws.getMonth()+1)+"월 "+S.ws.getDate()+"일 - "+(e.getMonth()+1)+"월 "+e.getDate()+"일";
-    pv.onclick=function(){S.ws=new Date(S.ws.getFullYear(),S.ws.getMonth(),S.ws.getDate()-7);render()};
-    nx.onclick=function(){S.ws=new Date(S.ws.getFullYear(),S.ws.getMonth(),S.ws.getDate()+7);render()};
+    pv.onclick=function(){stepWeek(-1)};nx.onclick=function(){stepWeek(1)};
   }
   L.appendChild(add(el("div","lnav"),pv,lab,nx));
 
-  var opts=[{id:"all",label:"✦ 전체"}].concat(S.d.sources.map(function(s){return {id:s.id,label:s.emoji+" "+s.name}}));
-  L.appendChild(chipRow("chips",opts,function(c){return S.cat===c.id},function(c){S.cat=c.id;render()}));
+  L.appendChild(chipRow("chips",srcOpts(),function(c){return S.cat===c.id},function(c){S.cat=c.id;render()}));
 
   if(S.lv==="month")monthView(L);else weekView(L);
   L.appendChild(el("div","help","날짜 셀을 누르면 완료(✓) → 휴식(쉼) → 기본 상태로 전환됩니다. 정리한 날은 자동으로 기록됩니다."));
@@ -3135,11 +3279,7 @@ function renderGarden(){
   t1.style.cssText="display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:700;letter-spacing:-0.02em";
   lc.appendChild(add(t1,el("span",null,"Lv."+lv+" · "+ttl(lv)),el("span",null,"다음 레벨까지 "+need+" XP")));
   lc.appendChild(bar(x%100));
-  var gs=el("div","gs4");
-  [[x,"경험치"],[g.cells+g.items+g.removed,"정리 완료"],[streak(),"현재 연속"],[bestStreak(),"최고 연속"]].forEach(function(a){
-    gs.appendChild(add(el("div"),el("b",null,String(a[0])),el("span",null,a[1])));
-  });
-  lc.appendChild(gs);
+  lc.appendChild(statRow([[x,"경험치"],[g.cells+g.items+g.removed,"정리 완료"],[streak(),"현재 연속"],[bestStreak(),"최고 연속"]],"gs4"));
   G.appendChild(lc);
 
   /* 생태 요소 */
@@ -3730,6 +3870,7 @@ function init(){
   render();
   renderStamp();
   navBadges();
+  try{var s1=new URLSearchParams(location.search).get("src");if(s1&&srcById(s1))jumpTo(s1);else if(s1)S.jumpSrc=s1}catch(e){}   /* ✨ v19.2 📅 오늘에서 대상을 누르면 (v19.3: 없으면 받은 뒤) */
   pull();
 }
 init();
