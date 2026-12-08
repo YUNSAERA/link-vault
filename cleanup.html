@@ -25,7 +25,7 @@
   --card:#ffffff;
   --ink:#18181b;
   --sub:#5c5c66;
-  --muted:#767680;
+  --muted:#696973;
   --field:#f4f4f5;
   --line:rgba(24,24,27,0.06);
   --accent:#0f766e;
@@ -467,7 +467,7 @@ button:focus-visible{
   min-width:0;
 }
 .c:not(.fut):hover{transform:scale(1.08)}
-.c.s1{background:#f59e0b;color:#ffffff;font-weight:600}
+.c.s1{background:#f59e0b;color:#422006;font-weight:600}
 .c.s2{background:var(--accent);color:#ffffff;font-weight:600}
 :root[data-theme="dark"] .c.s2{color:#0b1110}
 @media (prefers-color-scheme:dark){
@@ -1089,10 +1089,9 @@ button:focus-visible{
   *{animation:none!important;transition:none!important}
 }
 
-@media (max-width:540px){
-  body{padding:16px 12px 36px}
-  .card{padding:22px 18px;border-radius:24px}
-  .hero,.mission,.src,.gcard,.addbox,.panel,.terrarium-stage,.gh-box{padding:18px;border-radius:20px}
+@media (max-width:540px){  /* 여백 · 글씨는 맨 아래 ✨ v19.4 폰 블록에서 */
+  .card{border-radius:24px}
+  .hero,.mission,.src,.gcard,.addbox,.panel,.terrarium-stage,.gh-box{border-radius:20px}
   .mgrid,.ag{grid-template-columns:1fr}
   .env-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wk{grid-template-columns:88px repeat(7,minmax(0,1fr));gap:4px}
@@ -1159,10 +1158,8 @@ button{touch-action:manipulation}
 .upgo{grid-column:2;grid-row:1/3;align-self:center;font-size:13px;background:var(--accent-soft);padding:6px 12px;border-radius:999px}
 .upsum{font-size:14px}
 @media (max-width:540px){
-  .card{padding:20px 16px}
-  .hero,.mission,.src,.gcard,.addbox,.panel,.terrarium-stage,.gh-box,.upto{padding:18px 16px}
+  .terrarium-stage,.gh-box{padding:18px 16px}
   .chips{gap:8px}
-  .gr{gap:3px}
 }
 
 /* ===== wide screens: use the space (2 columns), phones stay 1 column ===== */
@@ -1291,7 +1288,7 @@ body.calm-embed .msg{box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .appnav a.on{background:var(--accent);color:var(--card)}
 .appnav .s{display:none}
 .appnav a{position:relative}
-.appnav .nb{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#f59e0b;color:#fff;font-size:11px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--page)}
+.appnav .nb{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#b45309;color:#fff;font-size:11px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--page)}
 /* ===== 토큰 · 저장 알림 띠 (다섯 앱 공통) ===== */
 .vsbar{display:flex;align-items:flex-start;gap:10px;margin:0 auto 14px;padding:14px 12px 14px 18px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 34px -18px rgba(0,0,0,.28);font-size:14px;line-height:1.55}
 .vsbar[hidden]{display:none}
@@ -1323,20 +1320,20 @@ html.xs-on,html.xs-on body{overflow:hidden}
 .xs[hidden]{display:none}
 .xsbox{width:100%;max-width:560px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#18181b);border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 .xshd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line,rgba(24,24,27,.08))}
-.xshd>span{color:var(--muted,#767680);font-size:18px}
+.xshd>span{color:var(--muted,#696973);font-size:18px}
 .xshd input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:16px;padding:8px 0;box-shadow:none}
 .xshd input:focus{box-shadow:none;background:transparent}
 .xsx{flex:none;width:36px;height:36px;border:0;border-radius:999px;background:var(--field,#f4f4f5);color:var(--sub,#5c5c66);font-size:14px;cursor:pointer}
 .xsres{overflow:auto;padding:6px 8px 12px}
-.xsg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 8px 4px;font-size:12.5px;color:var(--muted,#767680);text-decoration:none}
+.xsg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 8px 4px;font-size:12.5px;color:var(--muted,#696973);text-decoration:none}
 .xsg b{font-weight:700;color:var(--sub,#5c5c66)}
 .xsg span{color:var(--accent,#0f766e);font-weight:600;white-space:nowrap}
 .xsr{display:flex;flex-direction:column;gap:1px;padding:9px 10px;border-radius:12px;color:var(--ink,#18181b);text-decoration:none}
 .xsr:hover,.xsr:focus-visible{background:var(--soft,rgba(15,118,110,.09))}
 .xsr span{font-size:14.5px;font-weight:600;line-height:1.4}
-.xsr small{font-size:12px;color:var(--muted,#767680);line-height:1.4}
+.xsr small{font-size:12px;color:var(--muted,#696973);line-height:1.4}
 .xsmore{display:block;padding:4px 10px 6px;font-size:12.5px;font-weight:600;color:var(--accent,#0f766e);text-decoration:none}
-.xsnote{padding:14px 10px;font-size:13px;color:var(--muted,#767680);line-height:1.6}
+.xsnote{padding:14px 10px;font-size:13px;color:var(--muted,#696973);line-height:1.6}
 .xsnote.small{padding-top:6px;font-size:12px}
 /* ===== 🔌 연결 점검 (다섯 앱 공통) ===== */
 .vcbtn{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;min-height:44px;padding:10px 14px;background:var(--soft,rgba(15,118,110,.09));color:var(--accent,#0f766e);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:center}
@@ -1348,15 +1345,15 @@ html.xs-on,html.xs-on body{overflow:hidden}
 .vcsum.ok{background:var(--soft,rgba(15,118,110,.09));color:var(--accent,#0f766e)}
 .vcsum.warn{background:var(--warn-soft,rgba(180,83,9,.1));color:var(--warn,#b45309)}
 .vchd{margin:16px 8px 2px;font-size:12.5px;font-weight:700;color:var(--sub,#5c5c66)}
-.vcnote{margin:0 8px 4px;font-size:12px;color:var(--muted,#767680);line-height:1.5}
+.vcnote{margin:0 8px 4px;font-size:12px;color:var(--muted,#696973);line-height:1.5}
 .vcbody+.vcnote{margin-top:12px;text-align:center}
 .vcrow{display:flex;align-items:center;gap:10px;padding:9px 8px;border-bottom:1px solid var(--line,rgba(24,24,27,.08))}
 .vcsec>.vcrow:last-child{border-bottom:0}
 .vci{flex:none;width:22px;text-align:center}
 .vcn{flex:1;min-width:0;display:flex;flex-direction:column}
 .vcn b{font-size:14px;font-weight:600}
-.vcn small{font-size:12px;color:var(--muted,#767680);line-height:1.45}
-.vcs{flex:none;max-width:48%;text-align:right;font-size:13px;font-weight:700;color:var(--muted,#767680)}
+.vcn small{font-size:12px;color:var(--muted,#696973);line-height:1.45}
+.vcs{flex:none;max-width:48%;text-align:right;font-size:13px;font-weight:700;color:var(--muted,#696973)}
 .vcrow.ok .vcs{color:var(--accent,#0f766e)}
 .vcrow.warn .vcs{color:var(--warn,#b45309)}
 .vcrow.bad .vcs{color:var(--danger,#dc2626)}
@@ -1408,6 +1405,58 @@ body.compact .xtile{padding:10px 12px}
 .weekrep .wrx{flex:none;width:34px;height:34px;border:0;border-radius:999px;background:var(--chip);color:var(--muted);font-size:14px;cursor:pointer}
 .weekrep .hlink{margin-top:12px;border:0;cursor:pointer;display:flex;width:max-content}
 #logv .weekrep{margin:14px 0 16px}
+/* ✨ v19.5 다 끝난 것 · 🏁 끝나는 날 예상 */
+.fin-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin:4px 4px 10px}
+.pace{font-size:13px;color:var(--sub);line-height:1.5;margin-top:8px}
+/* ✨ v19.6 🎯 이번 주 목표 (Lv 카드 안) */
+.goal{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.goal .gl{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.goal .gbtn{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;width:100%;min-height:36px;border:0;background:transparent;padding:4px 0;margin:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border-radius:10px}
+.goal .gt{font-size:14px;font-weight:600}
+.goal .gv{font-size:13px;color:var(--sub);white-space:nowrap;margin-left:auto}   /* 좁으면 다음 줄 오른쪽 */
+.goal .gv b{font-size:16px;font-weight:700;color:var(--accent)}
+.goal .gpen{margin-left:6px;color:var(--muted);font-size:12px}
+.goal .bar{margin-top:4px}
+.goal .gbtns,.goal .gchips{display:flex;gap:6px;flex-wrap:wrap}
+.goal .gchips{margin:10px 0}
+.goal .grow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.goal .gin{width:84px;padding:7px 12px}
+.goal .gsave{min-height:36px;padding:0 16px}
+.goal .gsub{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--chip);color:var(--sub);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.goal .gu{font-size:14px;color:var(--sub)}
+.goal .tip{margin-top:8px}
+/* ✨ v19.4 폰에서 한눈에 더 많이 — 글씨 한 단계 · 카드 안팎 여백 줄임 (PC 는 그대로 · 누르는 칸 32px 이상)
+   '여백: 촘촘하게'(body.compact)는 폰에서 이보다 한 단계 더 좁게 (맨 아래) */
+@media (max-width:540px){
+  body{padding:12px 8px 28px}
+  .card{padding:16px 12px}
+  .head{margin-bottom:16px}
+  .head h1{font-size:20px}
+  .hero,.mission,.upto,.homeq,.gcard,.addbox,.panel,.ord{padding:14px;margin-bottom:14px}
+  .src{padding:14px 12px;margin-bottom:14px}
+  .hero .t1{font-size:17px}
+  .status-bar{margin:-4px 0 12px}
+  .status-pill{min-height:30px;padding:4px 10px}
+  .tabs{margin-bottom:14px}
+  .tab{padding:8px;min-height:38px;font-size:14px}
+  .mission-kicker{font-size:11px;margin-bottom:4px}
+  .mission-title{font-size:16px}
+  .src .sh{font-size:15px;gap:2px}
+  .sh-toggle{gap:6px}
+  .rem-badge{font-size:11px;padding:2px 7px}
+  .sh-pct{font-size:14px}
+  .src .dots{padding:4px 6px;min-width:32px;min-height:32px}
+  .src.folded{padding-top:10px;padding-bottom:10px}
+  .chip{height:32px;padding:0 12px;font-size:12.5px}
+  .next-step-hint{font-size:13px;padding:10px 12px;margin-top:10px}
+  .cnt{font-size:28px;margin:12px 0 2px}
+  .xrow{gap:8px;margin-bottom:14px}
+  .xtile{padding:10px 12px}
+  .pace{font-size:12.5px;margin-top:6px}
+  body.compact{padding:10px 6px 24px}
+  body.compact .card{padding:14px 10px}
+  body.compact .hero,body.compact .mission,body.compact .upto,body.compact .src,body.compact .homeq,body.compact .gcard,body.compact .addbox,body.compact .panel,body.compact .terrarium-stage,body.compact .gh-box{padding:12px 10px;margin-bottom:10px}
+}
 </style>
 </head>
 <body>
@@ -1464,6 +1513,8 @@ body.compact .xtile{padding:10px 12px}
     </div>
     <label>화면 크기</label>
     <div class="chips" id="zs">
+      <button class="chip" data-z="0.8">아주 작게</button>
+      <button class="chip" data-z="0.9">작게</button>
       <button class="chip" data-z="1">기본</button>
       <button class="chip" data-z="1.1">크게</button>
       <button class="chip" data-z="1.2">아주 크게</button>
@@ -1490,7 +1541,7 @@ body.compact .xtile{padding:10px 12px}
     <textarea id="jsonBox" placeholder="복원할 JSON을 여기에 붙여넣으세요"></textarea>
   </div>
   <div class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Clean Quest v19.3</span>
+    <span class="lab"><i id="dot" class="off"></i>Clean Quest v19.11</span>
     <span class="save-stamp" id="saveStamp"></span><!-- 저장·동기화 시각 -->
     <button class="fb" id="bCfg" title="설정" aria-label="설정">⚙</button>
   </div>
@@ -1501,14 +1552,14 @@ body.compact .xtile{padding:10px 12px}
 
 <script>
 /* ==========================================================================
-   Clean Quest v19.3 — 코드 지도
+   Clean Quest v19.11 — 코드 지도
    --------------------------------------------------------------------------
     0. 설정값 · 상태 ........ 키 이름, 칸 상태 뜻, 레벨/정원 표, S(앱 상태)
     1. 기본 도구 ............ $, el, btn, 날짜 글자 만들기, 연타 방지
     2. 데이터 저장 .......... 기본 대상, 정규화, 이 기기 저장/불러오기
     3. GitHub 동기화 · op ... 모든 데이터 변경은 op() 한 곳을 지나감
     4. 실행 취소 ............ 바뀐 칸만 기억했다가 그 칸만 되돌림
-    5. 계산 ................ 진행률, XP, 연속 기록, 추천 한 칸 · Home Vault 집 정리 · 화장품 · 냉장고 기록 (읽기만)
+    5. 계산 ................ 진행률, XP, 연속 기록, 추천 한 칸 · 🏁 끝나는 날 예상 · 🎯 이번 주 목표 · Home Vault 집 정리 · 화장품 · 냉장고 기록 (읽기만)
     6. 동작 ................ 칸 누르기, 체크, 카운터, 대상 추가/삭제
     7. 공통 화면 ............ 알림, 전체 그리기, Lv 카드, 상태 바
     8. 정리 탭 ............. 📊 지난주 리포트, 미션, 어디까지 했지, 집 정리 · 화장품 카드, 대상 카드 (+ 순서 바꾸기)
@@ -1566,6 +1617,9 @@ var CFG={user:"",repo:"",token:""};
 var S={
   d:null,                 /* 데이터: GitHub cleanup.json 과 같은 모양 */
   /* --- 화면 상태 (새로고침하면 초기화) --- */
+  justFin:{},             /* ✨ v19.5 방금 끝낸 대상 — 이번엔 그 자리 (다음에 열면 맨 아래) */
+  goalEd:false,           /* ✨ v19.6 🎯 목표 고치는 칸 열림 */
+  goalMsg:null,           /* ✨ v19.6 방금 채운 목표 알림 {m, at} */
   mission:null,tab:"clean",lv:"green",cat:"all",my:CY,mm:CM,ws:null,
   ed:{},del:null,addOpen:false,nt:"list",ne:"",up:{},dv:{},
   pickedDay:"",armed:null,gTap:0,lvUp:null,
@@ -1621,9 +1675,18 @@ function seed(){return{sources:[
   {id:"hdd",name:"외장하드 1",emoji:"💾",type:"list"}],grid:{},counts:{},lists:{},act:{},marks:{},log:{},days:{}}}
 
 function norm(d){
-  d=d||{};
-  if(!Array.isArray(d.sources)||!d.sources.length)d.sources=seed().sources;
-  ["grid","counts","lists","act","marks","log","days"].forEach(function(k){d[k]=d[k]||{}});
+  d=isObj(d)&&!Array.isArray(d)?d:{};
+  /* ✨ v19.11 깨진 값 막기 — 예전엔 화면 일부(Lv 카드 · 미션 · 기록)가 오류로 안 그려짐
+     대상: 줄(객체)이고 id 가 있는 것만 · 시작 연도가 이상하면 3년 전부터(추가할 때와 같은 규칙) · 날짜 칸이 글자가 아니면 지움
+     할 일 목록: 줄(객체)이고 id 나 글자가 있는 것만 · id 없으면 새로 / 기록(act · marks): 대상마다 객체 */
+  var src=(Array.isArray(d.sources)?d.sources:[]).filter(function(s){return isObj(s)&&!Array.isArray(s)&&s.id});
+  d.sources=src.length?src:seed().sources;
+  d.sources.forEach(function(s){
+    if(s.type==="grid"){var y=Math.floor(+s.from);s.from=y>=1900&&y<=CY?y:CY-3}
+    ["upto","uat"].forEach(function(k){if(k in s&&typeof s[k]!=="string")delete s[k]})});
+  ["grid","counts","lists","act","marks","log","days"].forEach(function(k){d[k]=isObj(d[k])?d[k]:{}});
+  Object.keys(d.lists).forEach(function(k){d.lists[k]=(Array.isArray(d.lists[k])?d.lists[k]:[]).filter(function(i){return isObj(i)&&!Array.isArray(i)&&!!(i.id||i.t)});d.lists[k].forEach(function(i){if(!i.id)i.id=uid()})});
+  ["act","marks"].forEach(function(k){Object.keys(d[k]).forEach(function(i){if(!isObj(d[k][i]))d[k][i]={}})});
   return d;
 }
 function cleanTok(t){t=String(t||"");var m=t.match(/(github_pat_|ghp_|gho_|ghu_|ghs_|ghr_)[A-Za-z0-9_]+/);return m?m[0]:t.replace(/[^\x21-\x7e]/g,"")}
@@ -1714,10 +1777,11 @@ function onSyncFail(e){setDot("err");say(errText(e))}
 
 var chain=Promise.resolve();
 function op(fn,o){
-  o=o||{};
+  o=o||{};fn=withRec(fn,o.noCount);   /* ✨ v19.5 남은 개수 · v19.6 정리한 개수 기록 (GitHub 최신본에도 같이) */
   var before=clone(S.d),xb=xp(),ub=doneUnits(before),next;
   try{next=norm(fn(clone(S.d)))}catch(e){if(window.console)console.error(e);say("처리 중 문제가 생겨서 반영하지 않았어요");return}
   S.d=next;
+  S.d.sources.forEach(function(s){if(finOf(S.d,s)&&!finOf(before,s))S.justFin[s.id]=true});   /* 방금 끝냄 → 이번엔 그 자리 */
   trackSession(xp()-xb,doneUnits(S.d)-ub,o.undo);
   if(o.src)setRecent(o.src,o.label);
   if(!o.undo&&!o.noUndo)rememberUndo(before,S.d);
@@ -1726,7 +1790,8 @@ function op(fn,o){
   save();
   render();
   /* 레벨업 축하 문구가 있으면 그걸 우선 보여줌 (실행 취소 버튼은 그대로) */
-  if(o.msg||S.lvUp)say(S.lvUp||o.msg,!o.undo);
+  var gm=goalHit(before,o);S.goalMsg=gm?{m:gm,at:Date.now()}:null;if(gm)burst();   /* ✨ v19.6 🎯 목표를 막 채움 → 바로 이어지는 알림에도 붙음 (다음 변경에선 지움) */
+  if(o.msg||S.lvUp||gm)say(S.lvUp||o.msg||gm,!o.undo);
   if(!synced())return;
   setDot("busy");
   chain=chain.then(function(){return remoteApply(fn,0)})
@@ -1838,9 +1903,15 @@ function cellsOf(s){
 }
 function st(d,s,k){return ((d.grid[s.id]||{})[k])||0}
 function dgt(d,s,k){return (((d.days||{})[s.id])||{})[k]||0}
-function counterStarted(s){var c=S.d.counts[s.id];return !!(c&&c.total)}
 /* 카운터는 시작 전이면 진행률을 보여줄 '일'이 없음 */
-function hasWork(s){return s.type!=="count"||counterStarted(s)}
+function hasWork(s){return workOf(S.d,s)}
+function workOf(d,s){var c=(d.counts||{})[s.id];return s.type!=="count"||!!(c&&c.total)}
+/* 남은 개수 (월 칸 = 비었거나 진행 중인 달 · 체크리스트 = 안 한 것 · 카운터 = 남은 수) */
+function remOf(d,s){
+  if(s.type==="count"){var c=(d.counts||{})[s.id];return c&&c.total?c.left:0}
+  if(s.type==="list")return ((d.lists||{})[s.id]||[]).filter(function(i){return !i.done}).length;
+  return cellsOf(s).filter(function(k){var v=st(d,s,k);return v!==2&&v!==3}).length;
+}
 function pct(s,d){
   d=d||S.d;
   if(s.type==="count"){var c=d.counts[s.id];return c&&c.total?Math.round((c.total-c.left)/c.total*100):0}
@@ -1849,10 +1920,83 @@ function pct(s,d){
   if(!rel.length)return 100;
   return Math.round(rel.filter(function(k){return st(d,s,k)===2}).length/rel.length*100);
 }
-function remainingCount(s){
-  if(s.type==="count"){var c=S.d.counts[s.id];return c&&c.total?c.left:0}
-  if(s.type==="list")return (S.d.lists[s.id]||[]).filter(function(i){return !i.done}).length;
-  return cellsOf(s).filter(function(k){var v=st(S.d,s,k);return v!==2&&v!==3}).length;
+function remainingCount(s){return remOf(S.d,s)}
+/* ✨ v19.5 다 끝남 = 할 일이 있었고 남은 0 · 100% */
+function finOf(d,s){return workOf(d,s)&&remOf(d,s)===0&&pct(s,d)===100}
+/* 목록 맨 아래 · 처음엔 접힘 — 이번에 방금 끝낸 건(S.justFin) 다시 열 때까지 그 자리 */
+function sunk(s){return finOf(S.d,s)&&!S.justFin[s.id]}
+function isFolded(s){var c=S.collapsed[s.id];return c===true||(c!==false&&sunk(s))}
+
+/* ✨ v19.5 🏁 끝나는 날 예상
+   hist = {대상 id: {날짜: 그날 마지막 남은 개수}} — op() 가 바꿀 때마다 기록 (남은 개수가 바뀐 날만)
+   처음 기록하는 대상은 바꾸기 전 개수를 '어제'로 (오늘 한 만큼도 속도에 들어가게) · 최근 HIST_DAYS 일 + 그 전 마지막 하나만 남김
+   속도 = 최근 PACE_DAYS 일 동안 줄어든 개수 ÷ 지난 날 (기록이 PACE_MIN 일보다 짧으면 PACE_MIN 일로 넉넉히) */
+var PACE_DAYS=28,PACE_MIN=7,HIST_DAYS=35;
+function dayAdd(n){var t=new Date();t.setDate(t.getDate()+n);return ds(t)}
+function dayGap(a,b){return Math.round((pdate(b)-pdate(a))/864e5)}
+function isDay(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)}
+/* {날짜: 숫자} 만 골라 새 객체로 (깨진 값 · 날짜 아닌 키는 버림) — 남은 개수 기록(hist) · 정리한 개수(dn) */
+function dayNums(o){var r={};if(isObj(o))Object.keys(o).forEach(function(k){if(isDay(k)&&typeof o[k]==="number")r[k]=o[k]});return r}
+/* 바꾸기(fn)를 감싸 기록까지: 남은 개수(hist) · 정리한 개수(dn — noCount 거나 합쳐 올리기면 안 셈) */
+function withRec(fn,noCount){var w=function(d){
+  d=norm(d);var pre={},u0=doneUnits(d);d.sources.forEach(function(s){if(workOf(d,s))pre[s.id]=remOf(d,s)});
+  d=norm(fn(d));recHist(d,pre);recDone(d,noCount||fn._vsRecover?0:doneUnits(d)-u0);return d};   /* 합쳐 올리기(_vsRecover)는 이미 센 변경 → 다시 안 셈 */
+  if(fn._vsRecover)w._vsRecover=fn._vsRecover;   /* 토큰 지킴이 '합쳐 올리기' 표시는 그대로 넘김 */
+  return w}
+function recHist(d,pre){
+  var t=today(),y=dayAdd(-1),old=dayAdd(-HIST_DAYS),H=isObj(d.hist)?d.hist:{},out={};
+  d.sources.forEach(function(s){
+    var h=dayNums(H[s.id]),ks=Object.keys(h).sort(),o={};ks.forEach(function(k){o[k]=h[k]});   /* 날짜 순으로 */
+    if(workOf(d,s)){
+      var r=remOf(d,s),last=ks.length?o[ks[ks.length-1]]:undefined;
+      if(!ks.length&&pre.hasOwnProperty(s.id)){o[y]=pre[s.id];last=pre[s.id]}
+      if(o.hasOwnProperty(t)||last!==r)o[t]=r;
+    }
+    Object.keys(o).filter(function(k){return k<old}).sort().slice(0,-1).forEach(function(k){delete o[k]});
+    if(Object.keys(o).length)out[s.id]=o;
+  });
+  if(Object.keys(out).length)d.hist=out;else delete d.hist;
+}
+/* {rate 하루에 줄어드는 개수, left 남은 날, span 비교한 날 수} · 줄어든 게 없으면 null */
+function paceOf(s){
+  if(!hasWork(s))return null;var r=remainingCount(s);if(r<=0)return null;
+  var t=today(),from=dayAdd(-PACE_DAYS),h=dayNums((S.d.hist||{})[s.id]),ks=Object.keys(h).filter(function(k){return k<t}).sort();
+  if(!ks.length)return null;
+  var base=ks.filter(function(k){return k<=from}).pop()||ks[0],span=dayGap(base,t),done=h[base]-r;
+  if(span<1||!(done>0))return null;
+  var rate=done/Math.max(PACE_MIN,span);return{rate:rate,left:Math.max(1,Math.ceil(r/rate)),span:span};
+}
+function r1(x){return String(Math.round(x*10)/10)}
+
+/* ✨ v19.6 🎯 이번 주 목표 — d.goal = {n 한 주 목표} · d.dn = {날짜: 그날 정리한 개수} (최근 DONE_DAYS 일)
+   정리한 개수 = doneUnits(완료한 월 칸 · 날짜 체크 · 체크리스트 · 카운터로 줄인 수)가 늘어난 만큼 · 되돌리면 줄어듦 (하루 0 아래로는 안 감)
+   대상 삭제 · 카운터 시작/초기화 · 백업 복원은 op(…,{noCount}) 로 세지 않음 · 주 = 일요일 ~ 토요일 */
+var DONE_DAYS=70;
+function recDone(d,du){
+  var t=today(),old=dayAdd(-DONE_DAYS),o=dayNums(d.dn);
+  Object.keys(o).forEach(function(k){if(k<old||!(o[k]>0))delete o[k]});
+  if(du)o[t]=Math.max(0,(o[t]||0)+du);
+  if(!o[t])delete o[t];
+  if(Object.keys(o).length)d.dn=o;else delete d.dn;
+}
+function doneIn(d,keys){var D=dayNums(d.dn);return keys.reduce(function(n,k){return n+(D[k]||0)},0)}
+function thisWeek(){return ds(sundayOf(new Date()))}   /* 이번 주 일요일 */
+function weekDone(d){return doneIn(d||S.d,weekDates(thisWeek()))}
+function goalN(){var g=S.d.goal;return isObj(g)&&+g.n>0?Math.min(999,Math.floor(+g.n)):0}
+/* 추천: 지난 4주 (정리한 개수 기록이 없던 날은 그날 활동 수로) 한 주 평균 × 1.2 → 5 단위로 올림 · 기록이 없으면 10 */
+function goalSuggest(){
+  var n=0,D=dayNums(S.d.dn);
+  [1,2,3,4].forEach(function(w){weekDates(shiftWeek(thisWeek(),-w)).forEach(function(k){n+=D.hasOwnProperty(k)?D[k]:(S.d.log[k]||0)})});
+  return n?Math.min(995,Math.max(5,Math.ceil(n/4*1.2/5)*5)):10;
+}
+/* 이번 op 로 목표를 막 채웠으면 축하 글 */
+function goalHit(before,o){var g=goalN();if(!g||o.undo)return "";var a=weekDone(before),b=weekDone(S.d);return a<g&&b>=g?"🎯 이번 주 목표 "+g+"개 달성!":""}
+function weekOf(t){return ["첫째","둘째","셋째","넷째","다섯째"][Math.min(4,Math.floor((t.getDate()-1)/7))]+" 주"}
+function paceText(s,p){
+  var u=s.type==="grid"?"칸":"개",e=pdate(dayAdd(p.left)),w;
+  if(p.left>730)w="2년 넘게 걸려요";
+  else w=(p.left<=1?"내일":p.left<=6?p.left+"일 뒤("+(e.getMonth()+1)+"월 "+e.getDate()+"일)":(e.getFullYear()!==new Date().getFullYear()?e.getFullYear()+"년 ":"")+(e.getMonth()+1)+"월 "+weekOf(e))+"쯤 끝나요";
+  return "🏁 이 속도면 "+w+" · "+(p.span<PACE_MIN?"기록 "+p.span+"일째라 넉넉히 잡았어요":"최근 "+p.span+"일 "+(p.rate>=1?"하루 약 "+r1(p.rate):"일주일에 약 "+r1(p.rate*7))+u+"씩");
 }
 function yearDone(d,s,y){
   var any=false;
@@ -1988,7 +2132,7 @@ function bestStreak(){
   return best;
 }
 /* 이번 주(일~토) 기록한 날 수 */
-function weekDays(){var sun=sundayOf(new Date()),td=today(),n=0;for(var i=0;i<7;i++){var d=new Date(sun);d.setDate(d.getDate()+i);var k=ds(d);if(k<=td&&dayAny(k))n++}return n}
+function weekDays(){var td=today();return weekDates(thisWeek()).filter(function(k){return k<=td&&dayAny(k)}).length}
 function yearContributionsCount(){
   var ago=new Date();ago.setFullYear(ago.getFullYear()-1);
   var minKey=ds(ago),td=today(),total=0;
@@ -2136,8 +2280,14 @@ function dayBulk(s,y,m,mode){
   },{src:s.id,label:m+"월",msg:y+"년 "+m+"월 "+(mode==="all"?"전체 완료":"비우기")+" 했어요"});
 }
 
+/* --- ✨ v19.6 🎯 이번 주 목표 정하기 · 끄기 (n=0) — 한 번 정하면 매주 같은 목표 --- */
+function setGoal(n){
+  S.goalEd=false;op(function(d){if(n>0)d.goal={n:n};else delete d.goal;return d},{noUndo:true});
+  say(!n?"이번 주 목표를 껐어요":"🎯 한 주 목표 "+n+"개"+(weekDone()>=n?" — 이번 주는 벌써 채웠어요 🎉":" — 매주 일요일에 새로 세요"));   /* 실행 취소 단추 없이 (앞 변경을 되돌리지 않게) */
+}
+
 /* --- 카운터 --- */
-function setCount(s,n){op(function(d){d.counts[s.id]={total:n,left:n};return d},{src:s.id,label:n+"개 시작"})}
+function setCount(s,n){op(function(d){d.counts[s.id]={total:n,left:n};return d},{src:s.id,label:n+"개 시작",noCount:true})}
 function chg(s,delta){
   if(!S.d.counts[s.id]||tapGuard(120))return;
   moveCount(s,delta);
@@ -2159,7 +2309,7 @@ function moveCount(s,delta){
   },{src:s.id,label:"남은 "+left+"개",msg:s.name+" "+(delta>0?"+"+delta:delta)+" · 남은 "+left+"개"});
   if(delta<0&&S.d.counts[s.id].left===0){burst();say(s.name+" 항목을 모두 정리했어요.",true)}
 }
-function resetCount(s){op(function(d){delete d.counts[s.id];return d},{msg:s.name+" 카운터를 초기화했어요"})}
+function resetCount(s){op(function(d){delete d.counts[s.id];return d},{msg:s.name+" 카운터를 초기화했어요",noCount:true})}
 
 /* --- 체크리스트 --- */
 function setItem(s,id,val){
@@ -2188,7 +2338,7 @@ function deleteSource(s){
     d.sources=d.sources.filter(function(x){return x.id!==s.id});
     delete d.grid[s.id];delete d.counts[s.id];delete d.lists[s.id];delete d.days[s.id];
     return d;
-  },{msg:"'"+s.name+"' 대상을 삭제했어요"});
+  },{msg:"'"+s.name+"' 대상을 삭제했어요",noCount:true});
 }
 /* ✨ v19.0 대상 순서
    applyOrder: ids 에 있는 대상끼리만 그 순서로 (그 대상들이 있던 자리에 차례로) — 다른 기기에서 새로 넣은 대상은 제자리
@@ -2238,7 +2388,8 @@ function toggleDay(id,date){
 /* --- 화면 이동 · 레벨업 --- */
 function setTab(t){S.tab=t;S.ord=false;render()}
 function setFocus(id){S.focusSrc=id;S.mission=null;save();render()}
-function toggleFold(id){if(S.collapsed[id])delete S.collapsed[id];else S.collapsed[id]=true;save();render()}
+function toggleFold(id){var s=srcById(id);if(!s)return;if(isFolded(s))unfold(s);else S.collapsed[id]=true;save();render()}
+function unfold(s){if(finOf(S.d,s))S.collapsed[s.id]=false;else delete S.collapsed[s.id]}   /* 다 끝난 건(방금 끝낸 것도) 펼친 걸 기억 */
 /* 대상 카드로 이동 (접혀 있으면 펼침, openUp 이면 메모 입력창까지) */
 function jumpTo(id,openUp){
   if(!srcById(id))return;
@@ -2262,6 +2413,7 @@ function checkLevelUp(){
 /* 알림 토스트: undoable 이고 방금(2초 안) 한 작업이 있으면 '실행 취소' 버튼 */
 var msgTimer=null;
 function say(m,undoable){
+  var gm=S.goalMsg;if(gm&&Date.now()-gm.at<1500&&m&&m.indexOf(gm.m)<0)m+=" · "+gm.m;   /* ✨ v19.6 방금 채운 🎯 목표 소식은 바로 뒤 알림에도 */
   var box=$("msg");box.textContent="";
   if(m)box.appendChild(document.createTextNode(m));
   var canUndo=!!(undoable&&LAST_UNDO&&Date.now()-LAST_UNDO.at<2000);
@@ -2315,12 +2467,37 @@ function renderHero(){
 
   var t1=add(el("div","t1"),el("span",null,"Lv."+lv+" · "+ttl(lv)),el("span",null,"전체 "+all+"%"));
   var t2=add(el("div","t2"),el("span",null,"다음 레벨까지 "+(100-x%100)+" XP"),el("span",null,streak()+"일 연속 기록"));
-  add(h,t1,bar(x%100),t2);
+  add(h,t1,bar(x%100),t2,goalRow());   /* ✨ v19.6 🎯 */
 
   var md=seoulMood(),strip=el("div","strip");
   add(strip,el("span",null,"생태 단계 · "+stageOf(x)+" · "+md.ico+" "+md.short),el("span","go","테라리움 정원 →"));
   strip.onclick=function(){setTab("garden")};
   h.appendChild(strip);
+}
+/* ✨ v19.6 🎯 이번 주 목표 줄 (Lv 카드 안) — 없으면 추천으로 정하기 · 누르면 고치는 칸 */
+function goalRow(){
+  var g=goalN(),w=el("div","goal");
+  if(S.goalEd)return goalEditor(w,g);
+  if(!g){var sg=goalSuggest();
+    return add(w,add(el("div","gl"),el("span",null,"🎯 이번 주 목표를 정해 볼까요?"),
+      add(el("span","gbtns"),btn("chip gch","추천 "+sg+"개로",function(){setGoal(sg)}),btn("chip gch","직접 정하기",function(){S.goalEd=true;render()}))))}
+  var n=weekDone(),left=7-new Date().getDay(),fin=n>=g,hd=btn("gbtn",null,function(){S.goalEd=true;render()});
+  hd.dataset.k="goal-row";hd.setAttribute("aria-label","이번 주 목표 "+g+"개 중 "+n+"개 — 목표 바꾸기");
+  add(hd,el("span","gt","🎯 이번 주 "+(fin?"목표 달성 🎉":"목표")),
+    add(el("span","gv"),el("b",null,String(n)),document.createTextNode(" / "+g+"개"+(fin?"":" · "+(left<=1?"오늘까지":"토요일까지 "+left+"일"))),el("span","gpen","✎")));
+  return add(w,hd,bar(Math.min(100,Math.round(n/g*100))));
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&S.goalEd&&!e.defaultPrevented){S.goalEd=false;render()}});   /* Esc = 목표 칸 닫기 */
+function goalEditor(w,g){
+  var sg=goalSuggest(),inp=el("input","gin");inp.type="number";inp.inputMode="numeric";inp.min="1";inp.max="999";
+  inp.value=String(g||sg);inp.dataset.k="goal-in";inp.setAttribute("aria-label","한 주 목표 개수");
+  function go(){var v=Math.floor(+inp.value);if(!(v>=1&&v<=999)){say("1~999 사이 숫자로 적어 주세요");inp.focus();return}setGoal(v)}
+  inp.onkeydown=function(e){if(e.key==="Enter")go();if(e.key==="Escape"){S.goalEd=false;render()}};
+  var C=el("div","gchips");
+  [sg,10,20,30].filter(function(x,i,a){return a.indexOf(x)===i}).forEach(function(x){C.appendChild(btn("chip gch"+(x===g?" on":""),x+"개"+(x===sg?" · 추천":""),function(){setGoal(x)}))});
+  return add(w,el("div","gl","🎯 한 주에 몇 개 정리할까요?"),C,
+    add(el("div","grow"),inp,el("span","gu","개"),btn("add gsave","저장",go),btn("gsub","닫기",function(){S.goalEd=false;render()}),g?btn("gsub","목표 끄기",function(){setGoal(0)}):null),
+    el("div","tip","지난 4주 기록으로 추천했어요. 완료한 칸 · 체크 · 카운터로 줄인 수를 세고, 매주 일요일에 새로 세요."));
 }
 /* 상태 바: 오늘 정리 · 이번 주 · 방금 한 곳 이어서 */
 function pill(label,value,on){var p=el("span","status-pill"+(on?" on":""));p.appendChild(document.createTextNode(label));p.appendChild(el("strong",null,value));return p}
@@ -2399,7 +2576,7 @@ function nextHint(m){
 /* --- 어디까지 정리했지? (접히는 요약 카드) --- */
 function agoText(u){
   if(!u)return "";
-  var d=Math.round((new Date(today().replace(/-/g,"/"))-new Date(u.replace(/-/g,"/")))/864e5);
+  var d=dayGap(u,today());
   return d<=0?"오늘 기록":d+"일 전 기록";
 }
 /* 메모가 없을 때 데이터로 짐작한 힌트 */
@@ -2507,7 +2684,8 @@ function reportCard(r,last){
   C.appendChild(ln);
   reportRows(r).forEach(function(a){C.appendChild(add(el("div","hev wrrow"),el("b",null,a[0]),el("span",null,a[1])))});
   /* 활동한 날 · 가장 많이 한 날 · 앞 주와 비교 */
-  var past=r.days.filter(function(k){return k<=td}).length,m=["활동한 날 <b>"+r.active+"</b>/"+past+"일"];
+  var past=r.days.filter(function(k){return k<=td}).length,m=["활동한 날 <b>"+r.active+"</b>/"+past+"일"],gw=doneIn(S.d,r.days);
+  if(goalN()&&(cur||gw))m.push("🎯 목표 <b>"+gw+"</b>/"+goalN()+"개"+(gw>=goalN()?" 달성":""));   /* ✨ v19.6 */
   if(r.best)m.push("가장 많이 한 날 <b>"+"일월화수목금토".charAt(pdate(r.best.k).getDay())+"요일</b>");
   var meta=el("div","hsum");meta.innerHTML=m.join(" · ");C.appendChild(meta);
   var cmp=reportCompare(r,cur);if(cmp)C.appendChild(el("div","wrcmp",cmp));
@@ -2604,7 +2782,10 @@ function renderSrc(){
   if(S.d.sources.length<2)S.ord=false;
   if(S.d.sources.length>1)R.appendChild(srcToolbar());
   if(S.ord){R.appendChild(orderBox());return}
-  S.d.sources.forEach(function(s){R.appendChild(srcCard(s))});
+  var L=S.d.sources,fin=L.filter(sunk);   /* ✨ v19.5 다 끝난 건 맨 아래 (순서는 그대로) */
+  L.filter(function(s){return !sunk(s)}).forEach(function(s){R.appendChild(srcCard(s))});
+  if(fin.length&&fin.length<L.length)R.appendChild(el("div","fin-label","✓ 다 끝난 것 · "+fin.length));
+  fin.forEach(function(s){R.appendChild(srcCard(s))});
   addForm(R);
 }
 function srcToolbar(){
@@ -2613,7 +2794,7 @@ function srcToolbar(){
   if(S.ord)ob.textContent="완료";else add(ob,ordIcon("sort"),document.createTextNode("순서 바꾸기"));
   var tg=add(el("div","chips"),   /* 순서 화면에선 '완료' 하나만 */
     !S.ord&&btn("chip","모두 접기",function(){S.d.sources.forEach(function(x){S.collapsed[x.id]=true});save();render()}),
-    !S.ord&&btn("chip","모두 펼치기",function(){S.collapsed={};save();render()}),ob);
+    !S.ord&&btn("chip","모두 펼치기",function(){S.collapsed={};S.d.sources.forEach(unfold);save();render()}),ob);
   return add(el("div","clean-toolbar"),el("span","mission-kicker","SOURCES · "+S.d.sources.length),tg);
 }
 /* ✨ v19.0 순서 바꾸기: 자주 하는 대상을 위로 (어디까지 했지 · 필터 칩도 이 순서) */
@@ -2635,10 +2816,10 @@ function orderBox(){
       ordBtn(s,"top",i===0,"맨 위로"),ordBtn(s,-1,i===0,"한 칸 위로"),ordBtn(s,1,i===n-1,"한 칸 아래로"));
     ol.appendChild(r);
   });
-  return add(el("div","ord"),el("div","ord-hint","자주 하는 걸 위로 올려 두세요. '어디까지 했지'와 필터 칩도 이 순서로 보여요."),ol);
+  return add(el("div","ord"),el("div","ord-hint","자주 하는 걸 위로 올려 두세요. '어디까지 했지'와 필터 칩도 이 순서로 보여요. 다 끝난 건 목록에서 저절로 맨 아래로 내려가요."),ol);
 }
 function srcCard(s){
-  var folded=!!S.collapsed[s.id],pc=pct(s);
+  var folded=isFolded(s),pc=pct(s);
   var card=el("div","src"+(folded?" folded":""));card.id="src-"+s.id;
   if(folded){var strip=el("div","src-top-strip"),si=el("i");si.style.width=pc+"%";strip.appendChild(si);card.appendChild(strip)} /* 접혔을 때만 위쪽 얇은 진행 줄 */
   card.appendChild(srcHeader(s,folded,pc));
@@ -2649,6 +2830,7 @@ function srcCard(s){
     card.appendChild(palette(function(e){ei.value=e}));
   }
   card.appendChild(bar(pc));
+  var pa=paceOf(s);if(pa)card.appendChild(el("div","pace",paceText(s,pa)));   /* ✨ v19.5 🏁 */
   card.appendChild(upRow(s));
   if(pc===100&&hasWork(s))card.appendChild(doneNotice(s));
   if(s.type==="count")countBody(card,s);
@@ -2664,7 +2846,7 @@ function srcHeader(s,folded,pc){
   if(hasWork(s)){var fin=rem===0&&pc===100;tgl.appendChild(el("span","rem-badge"+(fin?" done":""),fin?"완료":"남은 "+rem))}
   add(tgl,el("span","sh-pct",pc+"%"),el("span","sh-chev",folded?"▸":"▾"));
   tgl.onclick=function(){toggleFold(s.id)};
-  var dots=btn("dots","⋯",function(){delete S.collapsed[s.id];S.ed[s.id]=!S.ed[s.id];S.del=null;render()});
+  var dots=btn("dots","⋯",function(){unfold(s);S.ed[s.id]=!S.ed[s.id];S.del=null;render()});
   dots.setAttribute("aria-label",s.name+" 편집");
   return add(sh,tgl,dots);
 }
@@ -2972,8 +3154,7 @@ function monthView(L){
 }
 
 function weekView(L){
-  var td=today(),days=[],i;
-  for(i=0;i<7;i++){var d=new Date(S.ws);d.setDate(d.getDate()+i);days.push(ds(d))}
+  var td=today(),days=weekDates(ds(S.ws));
   var past=days.filter(function(x){return x<=td}),tot=past.filter(function(x){return selState(x)===1}).length;
   /* 📊 이 주의 리포트 (전체 보기일 때 · 지나지 않은 주는 빼고) */
   if(S.cat==="all"&&days[0]<=td){var rc=el("div","homeq weekrep");rc.appendChild(reportCard(weekReport(days[0]),false));L.appendChild(rc)}
@@ -3370,7 +3551,7 @@ function restoreBackup(){
   S.armed=null;syncArmed();
   S.mission=null;S.focusSrc="all";S.collapsed={};
   var data=c.d;
-  op(function(){return clone(data)},{msg:"JSON에서 복원했어요"});
+  op(function(){return clone(data)},{msg:"JSON에서 복원했어요",noCount:true});
 }
 
 /* --- GitHub 연결 --- */
@@ -3420,7 +3601,7 @@ function bindUI(){
    다섯 앱이 같은 주소(yunsaera.github.io/link-vault)라서 서로의 '이 기기 저장소'를 바로 읽을 수 있음
    ===================================================================== */
 /* 테마 · 글꼴 · 화면 크기: 한 앱에서 바꾸면 다섯 앱 모두 (vault:ui) */
-function uiLoad(){try{var u=JSON.parse(localStorage.getItem("vault:ui")||"null");if(u){if(typeof u.theme==="string")S.theme=u.theme;if(u.font)S.font=u.font;if(u.zoom)S.zoom=+u.zoom}}catch(e){}}
+function uiLoad(){try{var u=JSON.parse(localStorage.getItem("vault:ui")||"null");if(u){if(typeof u.theme==="string")S.theme=u.theme;if(u.font)S.font=u.font;if(+u.zoom>=0.8&&+u.zoom<=1.2)S.zoom=+u.zoom}}catch(e){}}   /* 화면 크기는 0.8~1.2 만 (깨진 값이면 그대로 — 일곱 앱이 같이 써서 한 번 깨지면 모두 커짐) */
 function uiSave(){try{localStorage.setItem("vault:ui",JSON.stringify({theme:S.theme,font:S.font,zoom:S.zoom}))}catch(e){}}
 function uiApply(){var r=document.documentElement;if(S.theme)r.setAttribute("data-theme",S.theme);else r.removeAttribute("data-theme");applyFont();applyZoom()}
 /* 앱 바 숫자: 🏠 식품 3일 안 · 지남 / 🧴 화장품 30일 안 · 지남 / 🌿 간격 기기 할 차례 + 영양제 7일 안에 떨어짐 (각 앱과 같은 기준, 지금 앱은 빼고) */
@@ -3466,6 +3647,7 @@ window.addEventListener("resize",navFit);
 /* 다른 탭 · 같은 노션 페이지의 다른 블록에서 바꾸면 바로 따라감 */
 window.addEventListener("storage",function(e){if(e.key==="vault:ui"){uiLoad();uiApply()}navBadges()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)navBadges()});
+window.addEventListener("pageshow",function(e){if(e.persisted)location.reload()});   /* 뒤로 가기로 돌아온 화면(브라우저가 얼려 둔 것)은 새로 읽기 — 다른 앱에서 바꾼 게 바로 보이게 */
 /* =====================================================================
    🔑 토큰 지킴이 · 저장 못 한 변경 지키기 (다섯 앱 공통)
    - GitHub 저장이 실패하면 (토큰 만료 401 · 인터넷 끊김 …) 바꾸기 전 모습(base)을 이 기기에 기억 → "vault:pend:앱"

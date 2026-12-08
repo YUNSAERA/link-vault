@@ -17,7 +17,7 @@
 <style>
 /* ===== 디자인 토큰 (라이트/다크) ===== */
 :root{
-  --font:var(--body);--page:#f5f6f8;--card:#ffffff;--ink:#18181b;--sub:#5c5c66;--muted:#767680;--field:#f4f4f5;
+  --font:var(--body);--page:#f5f6f8;--card:#ffffff;--ink:#18181b;--sub:#5c5c66;--muted:#696973;--field:#f4f4f5;
   --line:rgba(24,24,27,.06);--accent:#0f766e;--accent2:#115e59;--soft:rgba(15,118,110,.09);--ring:rgba(15,118,110,.22);
   --item:#fafafa;--hover:#ececee;--warn:#b45309;--warn-soft:rgba(217,119,6,.12);--danger:#dc2626;
   --danger-soft:rgba(220,38,38,.1);--shadow:0 12px 32px -12px rgba(24,24,27,.08),0 2px 6px -1px rgba(24,24,27,.04);
@@ -232,7 +232,7 @@ body{padding:28px 16px 48px}
 .appnav a.on{background:var(--accent);color:var(--onacc)}
 .appnav .s{display:none}
 .appnav a{position:relative}
-.appnav .nb{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#f59e0b;color:#fff;font-size:11px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--page)}
+.appnav .nb{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#b45309;color:#fff;font-size:11px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--page)}
 /* ===== 토큰 · 저장 알림 띠 (다섯 앱 공통) ===== */
 .vsbar{display:flex;align-items:flex-start;gap:10px;margin:0 auto 14px;padding:14px 12px 14px 18px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 34px -18px rgba(0,0,0,.28);font-size:14px;line-height:1.55}
 .vsbar[hidden]{display:none}
@@ -264,20 +264,20 @@ html.xs-on,html.xs-on body{overflow:hidden}
 .xs[hidden]{display:none}
 .xsbox{width:100%;max-width:560px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#18181b);border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 .xshd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line,rgba(24,24,27,.08))}
-.xshd>span{color:var(--muted,#767680);font-size:18px}
+.xshd>span{color:var(--muted,#696973);font-size:18px}
 .xshd input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:16px;padding:8px 0;box-shadow:none}
 .xshd input:focus{box-shadow:none;background:transparent}
 .xsx{flex:none;width:36px;height:36px;border:0;border-radius:999px;background:var(--field,#f4f4f5);color:var(--sub,#5c5c66);font-size:14px;cursor:pointer}
 .xsres{overflow:auto;padding:6px 8px 12px}
-.xsg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 8px 4px;font-size:12.5px;color:var(--muted,#767680);text-decoration:none}
+.xsg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 8px 4px;font-size:12.5px;color:var(--muted,#696973);text-decoration:none}
 .xsg b{font-weight:700;color:var(--sub,#5c5c66)}
 .xsg span{color:var(--accent,#0f766e);font-weight:600;white-space:nowrap}
 .xsr{display:flex;flex-direction:column;gap:1px;padding:9px 10px;border-radius:12px;color:var(--ink,#18181b);text-decoration:none}
 .xsr:hover,.xsr:focus-visible{background:var(--soft,rgba(15,118,110,.09))}
 .xsr span{font-size:14.5px;font-weight:600;line-height:1.4}
-.xsr small{font-size:12px;color:var(--muted,#767680);line-height:1.4}
+.xsr small{font-size:12px;color:var(--muted,#696973);line-height:1.4}
 .xsmore{display:block;padding:4px 10px 6px;font-size:12.5px;font-weight:600;color:var(--accent,#0f766e);text-decoration:none}
-.xsnote{padding:14px 10px;font-size:13px;color:var(--muted,#767680);line-height:1.6}
+.xsnote{padding:14px 10px;font-size:13px;color:var(--muted,#696973);line-height:1.6}
 .xsnote.small{padding-top:6px;font-size:12px}
 /* ===== 🔌 연결 점검 (다섯 앱 공통) ===== */
 .vcbtn{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;min-height:44px;padding:10px 14px;background:var(--soft,rgba(15,118,110,.09));color:var(--accent,#0f766e);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:center}
@@ -289,15 +289,15 @@ html.xs-on,html.xs-on body{overflow:hidden}
 .vcsum.ok{background:var(--soft,rgba(15,118,110,.09));color:var(--accent,#0f766e)}
 .vcsum.warn{background:var(--warn-soft,rgba(180,83,9,.1));color:var(--warn,#b45309)}
 .vchd{margin:16px 8px 2px;font-size:12.5px;font-weight:700;color:var(--sub,#5c5c66)}
-.vcnote{margin:0 8px 4px;font-size:12px;color:var(--muted,#767680);line-height:1.5}
+.vcnote{margin:0 8px 4px;font-size:12px;color:var(--muted,#696973);line-height:1.5}
 .vcbody+.vcnote{margin-top:12px;text-align:center}
 .vcrow{display:flex;align-items:center;gap:10px;padding:9px 8px;border-bottom:1px solid var(--line,rgba(24,24,27,.08))}
 .vcsec>.vcrow:last-child{border-bottom:0}
 .vci{flex:none;width:22px;text-align:center}
 .vcn{flex:1;min-width:0;display:flex;flex-direction:column}
 .vcn b{font-size:14px;font-weight:600}
-.vcn small{font-size:12px;color:var(--muted,#767680);line-height:1.45}
-.vcs{flex:none;max-width:48%;text-align:right;font-size:13px;font-weight:700;color:var(--muted,#767680)}
+.vcn small{font-size:12px;color:var(--muted,#696973);line-height:1.45}
+.vcs{flex:none;max-width:48%;text-align:right;font-size:13px;font-weight:700;color:var(--muted,#696973)}
 .vcrow.ok .vcs{color:var(--accent,#0f766e)}
 .vcrow.warn .vcs{color:var(--warn,#b45309)}
 .vcrow.bad .vcs{color:var(--danger,#dc2626)}
@@ -305,6 +305,7 @@ html.xs-on,html.xs-on body{overflow:hidden}
 @media (max-width:420px){.appnav a{padding:7px 11px}.appnav .l{display:none}.appnav .s{display:inline}}
 @media (min-width:860px){.appnav{max-width:1160px;justify-content:flex-start}}
 @media (min-width:1280px){.appnav{max-width:1280px}}
+#metaToggle{white-space:normal;height:auto;min-height:38px;padding-top:4px;padding-bottom:4px}   /* ✨ v6.17 긴 글자는 두 줄로 (좁은 폰) */
 </style>
 </head>
 <body>
@@ -380,7 +381,7 @@ html.xs-on,html.xs-on body{overflow:hidden}
     <label>제목·설명 자동 불러오기</label>
     <button class="chip" id="metaToggle"></button>
     <label>화면 크기</label>
-    <div class="chips"><button class="chip" data-z="1">기본</button><button class="chip" data-z="1.1">크게</button><button class="chip" data-z="1.2">아주 크게</button></div>
+    <div class="chips"><button class="chip" data-z="0.8">아주 작게</button><button class="chip" data-z="0.9">작게</button><button class="chip" data-z="1">기본</button><button class="chip" data-z="1.1">크게</button><button class="chip" data-z="1.2">아주 크게</button></div>
     <label>글꼴</label>
     <div class="chips"><button class="chip" data-f="noto">Inter · Noto Sans KR</button><button class="chip" data-f="jua">주아체 제목 + Noto Sans KR</button><button class="chip" data-f="gowun">고운돋움</button></div>
     <div class="row"><button class="add" id="gsave">저장 · 동기화</button><button class="soft" id="gout">연결 해제</button><button class="soft" id="gtheme">테마 전환</button></div>
@@ -389,7 +390,7 @@ html.xs-on,html.xs-on body{overflow:hidden}
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Link Vault v6.13</span>
+    <span class="lab"><i id="dot" class="off"></i>Link Vault v6.18</span>
     <button class="fb" id="bCompact" title="컴팩트 보기" aria-label="컴팩트 보기">▤</button>
     <button class="fb" id="bDice" title="랜덤 링크 뽑기" aria-label="랜덤 링크 뽑기">🎲</button>
     <button class="fb" id="bMd" title="노션용 마크다운 복사" aria-label="노션용 마크다운 복사">M↓</button>
@@ -401,7 +402,7 @@ html.xs-on,html.xs-on body{overflow:hidden}
 
 <script>
 /* ==========================================================================
-   Link Vault v6.13 — 코드 지도
+   Link Vault v6.18 — 코드 지도
    --------------------------------------------------------------------------
     0. 설정값 · 상태 ........ 기본 카테고리, 저장 키, 자동 분류 규칙, S(앱 상태)
     1. 기본 도구 ............ $, el, btn, 주소 해석·중복 판정, 복사
@@ -449,6 +450,8 @@ var FONTS={
 };
 
 function cloneCats(a){return a.map(function(c){return c.slice()})}
+/* ✨ v6.18 링크 목록은 줄(객체)이고 id 나 주소가 있는 것만 — null · 숫자 · 글자 · 빈 줄이 섞여 있으면 건너뜀 (예전엔 앱이 멈춤) · 목록이 아니면 오류 (덮어쓰지 않게) */
+function lvItems(a){if(!Array.isArray(a))throw new Error("읽기");return a.filter(function(x){return !!x&&typeof x==="object"&&!Array.isArray(x)&&!!(x.id||x.url)})}
 function validCats(a){return Array.isArray(a)&&a.length&&a.every(function(c){return Array.isArray(c)&&c.length>=3})}
 var CFG={user:"",repo:"",token:""};
 var S={
@@ -515,7 +518,7 @@ function copyAndSay(text,okMsg,failMsg){copyText(text).then(function(ok){say(ok?
    ========================================================================== */
 function loadState(){
   try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);
-    if(p&&Array.isArray(p.items))S.items=p.items;
+    if(p&&Array.isArray(p.items))S.items=lvItems(p.items);
     if(p&&validCats(p.cats))S.cats=p.cats;
     if(p&&p.sel)S.sel=p.sel;
     if(p&&p.theme)S.theme=p.theme;
@@ -562,7 +565,7 @@ async function remoteGet(){
   if(r.status===404)return{items:[],cats:null,sha:null};
   if(!r.ok)throw new Error(String(r.status));
   var j=await r.json(),d=JSON.parse(dec(j.content));
-  return{items:Array.isArray(d)?d:(d.items||[]),cats:(!Array.isArray(d)&&validCats(d.cats))?d.cats:null,sha:j.sha};
+  return{items:lvItems(Array.isArray(d)?d:(d.items||[])),cats:(!Array.isArray(d)&&validCats(d.cats))?d.cats:null,sha:j.sha};
 }
 async function remoteApply(fn,tries){
   var g=await remoteGet(),ver=S.catsVer;
@@ -1155,7 +1158,7 @@ function bindUI(){
    다섯 앱이 같은 주소(yunsaera.github.io/link-vault)라서 서로의 '이 기기 저장소'를 바로 읽을 수 있음
    ===================================================================== */
 /* 테마 · 글꼴 · 화면 크기: 한 앱에서 바꾸면 다섯 앱 모두 (vault:ui) */
-function uiLoad(){try{var u=JSON.parse(localStorage.getItem("vault:ui")||"null");if(u){if(typeof u.theme==="string")S.theme=u.theme;if(u.font)S.font=u.font;if(u.zoom)S.zoom=+u.zoom}}catch(e){}}
+function uiLoad(){try{var u=JSON.parse(localStorage.getItem("vault:ui")||"null");if(u){if(typeof u.theme==="string")S.theme=u.theme;if(u.font)S.font=u.font;if(+u.zoom>=0.8&&+u.zoom<=1.2)S.zoom=+u.zoom}}catch(e){}}   /* 화면 크기는 0.8~1.2 만 (깨진 값이면 그대로 — 일곱 앱이 같이 써서 한 번 깨지면 모두 커짐) */
 function uiSave(){try{localStorage.setItem("vault:ui",JSON.stringify({theme:S.theme,font:S.font,zoom:S.zoom}))}catch(e){}}
 function uiApply(){var r=document.documentElement;if(S.theme)r.setAttribute("data-theme",S.theme);else r.removeAttribute("data-theme");applyFont();applyZoom()}
 /* 앱 바 숫자: 🏠 식품 3일 안 · 지남 / 🧴 화장품 30일 안 · 지남 / 🌿 간격 기기 할 차례 + 영양제 7일 안에 떨어짐 (각 앱과 같은 기준, 지금 앱은 빼고) */
@@ -1201,6 +1204,7 @@ window.addEventListener("resize",navFit);
 /* 다른 탭 · 같은 노션 페이지의 다른 블록에서 바꾸면 바로 따라감 */
 window.addEventListener("storage",function(e){if(e.key==="vault:ui"){uiLoad();uiApply()}navBadges()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)navBadges()});
+window.addEventListener("pageshow",function(e){if(e.persisted)location.reload()});   /* 뒤로 가기로 돌아온 화면(브라우저가 얼려 둔 것)은 새로 읽기 — 다른 앱에서 바꾼 게 바로 보이게 */
 /* =====================================================================
    🔑 토큰 지킴이 · 저장 못 한 변경 지키기 (다섯 앱 공통)
    - GitHub 저장이 실패하면 (토큰 만료 401 · 인터넷 끊김 …) 바꾸기 전 모습(base)을 이 기기에 기억 → "vault:pend:앱"

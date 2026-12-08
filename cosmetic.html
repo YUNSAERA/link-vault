@@ -20,7 +20,7 @@
    ===================================================================== */
 :root{
   --body:'Inter','Noto Sans KR','Gowun Dodum',sans-serif;--title:'Inter','Noto Sans KR','Gowun Dodum',sans-serif;
-  --page:#f5f6f8;--card:#ffffff;--ink:#18181b;--sub:#5c5c66;--muted:#767680;--field:#f4f4f5;--line:rgba(24,24,27,.06);
+  --page:#f5f6f8;--card:#ffffff;--ink:#18181b;--sub:#5c5c66;--muted:#696973;--field:#f4f4f5;--line:rgba(24,24,27,.06);
   --accent:#0f766e;--accent2:#115e59;--soft:rgba(15,118,110,.09);--ring:rgba(15,118,110,.22);--item:#fafafa;--chip:#f4f4f5;--hover:#ececee;
   --warn:#b45309;--warn-soft:rgba(217,119,6,.12);--danger:#dc2626;--danger-soft:rgba(220,38,38,.1);
   --sm:0 1px 2px rgba(24,24,27,.03),0 4px 16px -4px rgba(24,24,27,.05);
@@ -165,7 +165,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ===== 앱 바 숫자 (다섯 앱 공통) ===== */
 .appnav a{position:relative}
-.appnav .nb{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#f59e0b;color:#fff;font-size:11px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--page)}
+.appnav .nb{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#b45309;color:#fff;font-size:11px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--page)}
 
 /* ===== 토큰 · 저장 알림 띠 (다섯 앱 공통) ===== */
 .vsbar{display:flex;align-items:flex-start;gap:10px;margin:0 auto 14px;padding:14px 12px 14px 18px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 34px -18px rgba(0,0,0,.28);font-size:14px;line-height:1.55}
@@ -198,20 +198,20 @@ html.xs-on,html.xs-on body{overflow:hidden}
 .xs[hidden]{display:none}
 .xsbox{width:100%;max-width:560px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#18181b);border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 .xshd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line,rgba(24,24,27,.08))}
-.xshd>span{color:var(--muted,#767680);font-size:18px}
+.xshd>span{color:var(--muted,#696973);font-size:18px}
 .xshd input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:16px;padding:8px 0;box-shadow:none}
 .xshd input:focus{box-shadow:none;background:transparent}
 .xsx{flex:none;width:36px;height:36px;border:0;border-radius:999px;background:var(--field,#f4f4f5);color:var(--sub,#5c5c66);font-size:14px;cursor:pointer}
 .xsres{overflow:auto;padding:6px 8px 12px}
-.xsg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 8px 4px;font-size:12.5px;color:var(--muted,#767680);text-decoration:none}
+.xsg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 8px 4px;font-size:12.5px;color:var(--muted,#696973);text-decoration:none}
 .xsg b{font-weight:700;color:var(--sub,#5c5c66)}
 .xsg span{color:var(--accent,#0f766e);font-weight:600;white-space:nowrap}
 .xsr{display:flex;flex-direction:column;gap:1px;padding:9px 10px;border-radius:12px;color:var(--ink,#18181b);text-decoration:none}
 .xsr:hover,.xsr:focus-visible{background:var(--soft,rgba(15,118,110,.09))}
 .xsr span{font-size:14.5px;font-weight:600;line-height:1.4}
-.xsr small{font-size:12px;color:var(--muted,#767680);line-height:1.4}
+.xsr small{font-size:12px;color:var(--muted,#696973);line-height:1.4}
 .xsmore{display:block;padding:4px 10px 6px;font-size:12.5px;font-weight:600;color:var(--accent,#0f766e);text-decoration:none}
-.xsnote{padding:14px 10px;font-size:13px;color:var(--muted,#767680);line-height:1.6}
+.xsnote{padding:14px 10px;font-size:13px;color:var(--muted,#696973);line-height:1.6}
 .xsnote.small{padding-top:6px;font-size:12px}
 /* ===== 🔌 연결 점검 (다섯 앱 공통) ===== */
 .vcbtn{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;min-height:44px;padding:10px 14px;background:var(--soft,rgba(15,118,110,.09));color:var(--accent,#0f766e);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:center}
@@ -223,15 +223,15 @@ html.xs-on,html.xs-on body{overflow:hidden}
 .vcsum.ok{background:var(--soft,rgba(15,118,110,.09));color:var(--accent,#0f766e)}
 .vcsum.warn{background:var(--warn-soft,rgba(180,83,9,.1));color:var(--warn,#b45309)}
 .vchd{margin:16px 8px 2px;font-size:12.5px;font-weight:700;color:var(--sub,#5c5c66)}
-.vcnote{margin:0 8px 4px;font-size:12px;color:var(--muted,#767680);line-height:1.5}
+.vcnote{margin:0 8px 4px;font-size:12px;color:var(--muted,#696973);line-height:1.5}
 .vcbody+.vcnote{margin-top:12px;text-align:center}
 .vcrow{display:flex;align-items:center;gap:10px;padding:9px 8px;border-bottom:1px solid var(--line,rgba(24,24,27,.08))}
 .vcsec>.vcrow:last-child{border-bottom:0}
 .vci{flex:none;width:22px;text-align:center}
 .vcn{flex:1;min-width:0;display:flex;flex-direction:column}
 .vcn b{font-size:14px;font-weight:600}
-.vcn small{font-size:12px;color:var(--muted,#767680);line-height:1.45}
-.vcs{flex:none;max-width:48%;text-align:right;font-size:13px;font-weight:700;color:var(--muted,#767680)}
+.vcn small{font-size:12px;color:var(--muted,#696973);line-height:1.45}
+.vcs{flex:none;max-width:48%;text-align:right;font-size:13px;font-weight:700;color:var(--muted,#696973)}
 .vcrow.ok .vcs{color:var(--accent,#0f766e)}
 .vcrow.warn .vcs{color:var(--warn,#b45309)}
 .vcrow.bad .vcs{color:var(--danger,#dc2626)}
@@ -252,6 +252,7 @@ html.xs-on,html.xs-on body{overflow:hidden}
 .item.used .t{color:var(--sub)}
 .mchip.warn{background:var(--warn-soft);color:var(--warn)}
 .mchip.on{background:var(--accent);color:var(--onacc)}
+.mchip.on2:disabled{opacity:1;background:var(--soft);color:var(--accent)}   /* ✨ v1.21 '장보기에 있음' (눌러도 그대로) */
 .stp{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:999px;padding:2px;flex:none}
 .stp button{width:26px;height:26px;border:0;border-radius:999px;background:var(--card);color:var(--accent);font-size:15px;font-weight:700;line-height:1;display:grid;place-items:center;padding:0}
 .stp button:active{transform:scale(.9)}
@@ -275,13 +276,28 @@ html.xs-on,html.xs-on body{overflow:hidden}
 }
 @media (min-width:1280px){.card{max-width:1280px}.appnav{max-width:1280px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 폰(540px 이하) — ✨ v1.21 제품 카드 촘촘하게: 첫 줄 그림 · 브랜드 이름 · 자세히 / 둘째 줄 기한 · 위치 / 버튼 줄 끝에 ✎ ✕
+   (PC 는 그대로 · 누르는 칸 32px 이상) */
 @media (max-width:540px){
-  body{padding:16px 12px 36px}
-  .card{padding:20px 16px;border-radius:24px}
-  .sect,.panel{padding:18px 16px;border-radius:20px}
-  .item{padding:12px;gap:10px}
+  body{padding:12px 8px 28px}
+  .card{padding:16px 12px;border-radius:24px}
+  .sect,.panel{padding:14px 12px;border-radius:20px}
   .tab{font-size:13.5px;padding:8px 2px}
-  .item>.iacts{padding-left:0}
+  .list{gap:8px;margin-top:12px}
+  .item{padding:10px 10px 10px 12px;gap:6px 8px}
+  .item>.ico{width:30px;height:30px;border-radius:9px;font-size:15px}
+  .item>.txt{flex:1 1 calc(100% - 38px);display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px}
+  .item .brand{order:1;margin:0;font-size:12px}
+  .item .t{order:2;font-size:14.5px}
+  .item>.txt>.more{order:3;margin-left:auto;padding:0 0 0 6px}   /* 자세히 ▾ 는 이름 줄 오른쪽 끝 */
+  .item .d{order:4;flex:1 1 100%;font-size:12px;gap:5px;margin-top:2px}
+  .item .memo{order:5;flex:1 1 100%;font-size:12.5px;margin-top:2px}
+  .item .dd{font-size:11.5px;padding:1px 7px}
+  .item>.iacts{flex:1 1 0;order:5;gap:4px;padding-left:0}
+  .item>.rb{order:6}
+  .mchip{height:32px;padding:0 9px;font-size:12px}
+  .stp{padding:1px}
+  .stp button{width:30px;height:30px}
 }
 
 /* 자세히 · 알림 버튼 · 더 보기 */
@@ -377,13 +393,13 @@ html.xs-on,html.xs-on body{overflow:hidden}
     <textarea id="bkBox" placeholder="복사해 둔 백업을 여기에 붙여넣고 '붙여넣기로 복원'"></textarea>
     <div class="row" style="margin-top:8px"><button class="soft" id="bkRestore" style="flex:1">붙여넣기로 복원</button></div>
     <label>화면 크기</label>
-    <div class="chips"><button class="chip" data-z="1">기본</button><button class="chip" data-z="1.1">크게</button><button class="chip" data-z="1.2">아주 크게</button></div>
+    <div class="chips"><button class="chip" data-z="0.8">아주 작게</button><button class="chip" data-z="0.9">작게</button><button class="chip" data-z="1">기본</button><button class="chip" data-z="1.1">크게</button><button class="chip" data-z="1.2">아주 크게</button></div>
     <label>글꼴</label>
     <div class="chips"><button class="chip" data-f="noto">Inter · Noto Sans KR</button><button class="chip" data-f="jua">주아체 제목 + Noto Sans KR</button><button class="chip" data-f="gowun">고운돋움</button></div>
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Cosmetic Vault v1.19</span>
+    <span class="lab"><i id="dot" class="off"></i>Cosmetic Vault v1.24</span>
     <button class="fb" id="bCopy" title="보관 현황 복사" aria-label="보관 현황 복사">🔗</button>
     <button class="fb" id="bCfg" title="설정" aria-label="설정">⚙</button>
   </footer>
@@ -734,17 +750,63 @@ function afterDone(it){
   var A=Object.keys(FEELS).map(function(f){return[FEELS[f].split(" ")[0]+" "+{again:"또 살래요",ok:"무난",bad:"안 맞음"}[f],function(){setFeel(it,f)}]});
   var nx=nextToOpen(it);
   if(nx&&!isSingle(nx))A.push(["📦 다음: "+nx.name+" 열기",function(){openToday(nx,true)}]);
+  if(!inHomeShop(it))A.push(["🛒 장보기에 넣기",function(){toShop(it,true)}]);   /* ✨ v1.21 Home Vault 장보기 */
   say("✓ '"+it.name+"' 다 썼어요. 어땠어요?",true,A);
 }
 function cycleRemain(it){
   var next=REMAIN[(REMAIN.indexOf(it.remain)+1)%REMAIN.length];
   op(function(d){var x=findIt(d,it.id);if(x)x.remain=next;return d});
 }
-/* 🛒 재구매 O: 살 것에 넣기 / 빼기 (같은 제품 모두) */
+/* 🛒 살 것 표시 (같은 제품 모두 · on 이면 오늘 날짜) — 재구매 O · 장보기에 넣기 */
+function buyFn(k,on){var td=today();return function(d){d.items.forEach(function(x){if(pkey(x)===k)x.buy=on?td:""});return d}}
+/* 🛒 재구매 O: 살 것에 넣기 / 빼기 */
 function setBuy(it,on){
-  var k=pkey(it),td=today();
-  op(function(d){d.items.forEach(function(x){if(pkey(x)===k)x.buy=on?td:""});return d},
+  op(buyFn(pkey(it),on),
      {msg:on?"🛒 '"+it.name+"' 살 것에 넣었어요":"'"+it.name+"' 살 것에서 뺐어요",canUndo:true});
+}
+/* ✨ v1.21 🛒 Home Vault 장보기에 넣기 — 다 썼어요 알림 · 다시 살 것 카드에서 (물어보고 넣음, 저절로 넣지 않음)
+   Home 의 '담기'와 같은 모양 {id, name, qty, cat:"생활용품", done:false} · 아직 안 산 같은 이름이 있으면 그대로 둠
+   ① 이 기기 Home 저장소(homevault:v1)에 바로 → 옆 탭 Home 도 곧 ② GitHub kitchen.json 최신본에 같은 fn (충돌이면 두 번까지 다시)
+   GitHub 저장이 안 되면 토큰 지킴이와 같은 기억(vault:pend:homevault) → Home Vault 를 열면 합쳐서 올림 */
+var HKEY="homevault:v1",KITCHEN="kitchen.json",SHOP_CAT="생활용품";
+function shopName(it){return (it.brand?it.brand+" ":"")+it.name}
+function shopHas(L,name){var n=normName(name);return Array.isArray(L)&&L.some(function(x){return !!x&&!x.done&&normName(x.name)===n})}
+function inHomeShop(it){var h=nbRead(HKEY);return !!h&&shopHas(h.shop,shopName(it))}
+function shopFn(name,id){return function(d){if(!Array.isArray(d.shop))d.shop=[];if(!shopHas(d.shop,name))d.shop.unshift({id:id,name:name,qty:"",cat:SHOP_CAT,done:false});return d}}
+/* kitchen.json 최신본에 fn → 올림 · 파일이 없으면 이 기기 Home 것(장보기 · 레시피)으로 새로 (없으면 빈 것) */
+async function kitchenApply(fn,local,tries){
+  var r=await fetch(url(KITCHEN)+"?t="+Date.now(),{headers:hdr(),cache:"no-store"}),cur,sha=null;
+  if(r.status===404)cur={shop:local&&Array.isArray(local.shop)?local.shop:[],recipes:local&&Array.isArray(local.recipes)?local.recipes:[]};
+  else{if(!r.ok)throw new Error(String(r.status));var j=await r.json();try{cur=JSON.parse(dec(j.content))}catch(e){throw new Error("읽기")}if(!cur||typeof cur!=="object"||Array.isArray(cur))throw new Error("읽기");sha=j.sha}
+  var out=fn(clone(cur));if(sha&&same(out,cur))return;
+  var body={message:"Update shopping & recipes",content:enc(JSON.stringify(out,null,1))};if(sha)body.sha=sha;
+  var p=await fetch(url(KITCHEN),{method:"PUT",headers:hdr(),body:JSON.stringify(body)});
+  if((p.status===409||p.status===422)&&(tries||0)<2)return kitchenApply(fn,local,(tries||0)+1);
+  if(!p.ok)throw new Error(String(p.status));
+}
+/* buy = 다시 살 것에도 넣기 (다 썼어요 알림에서) */
+function toShop(it,buy){
+  if(S.shopBusy)return;   /* 두 번 눌러도 한 번만 */
+  var name=shopName(it),fn=shopFn(name,uid()),raw=nbLS(HKEY),loc=null;
+  if(buy&&!inBuy(pkey(it)))op(buyFn(pkey(it),true));
+  var also=buy?" · 다시 살 것에도":"";
+  if(raw&&raw.data&&typeof raw.data==="object"&&!Array.isArray(raw.data)){
+    loc={before:clone(raw.data)};raw.data=fn(clone(raw.data));loc.after=raw.data;
+    try{localStorage.setItem(HKEY,JSON.stringify(raw))}catch(e){}
+  }
+  if(!synced()){
+    say(loc?"🛒 '"+name+"' Home Vault 장보기에 넣었어요"+also:"이 기기엔 Home Vault 기록이 없어요 — ⚙ 에서 GitHub 를 연결하거나 Home Vault 를 한 번 열어 주세요");
+    render();return;
+  }
+  S.shopBusy=true;render();
+  kitchenApply(fn,loc&&loc.after,0).then(function(){S.shopBusy=false;say("🛒 '"+name+"' Home Vault 장보기에 넣었어요"+also);render()},
+    function(e){S.shopBusy=false;var m=errText(e);
+      if(loc&&!same(loc.before,loc.after)){
+        var pk="vault:pend:homevault",p=nbLS(pk);
+        try{localStorage.setItem(pk,JSON.stringify(p?Object.assign(p,{n:(p.n||0)+1,code:String(e&&e.message||"network")}):{base:loc.before,n:1,code:String(e&&e.message||"network"),at:Date.now()}))}catch(x){}
+        say(m+" — 장보기는 이 기기에 넣어 뒀어요. Home Vault 를 열면 합쳐서 올려요");
+      }else say(m+" — 장보기에 못 넣었어요. 다시 해 주세요");
+      render()});
 }
 /* 다 쓴 것 감상: 또 살래요 · 무난했어요 · 안 맞았어요 (살 것과는 따로). 같은 걸 다시 누르면 지움 */
 function setFeel(it,v){
@@ -1014,6 +1076,7 @@ function buyCard(b){
   var ia=el("div","iacts");
   if(b.liked)mbtn(ia,"🛒 재구매 O","acc",function(){setBuy(it,true)});
   else{mbtn(ia,"📦 샀어요 → 쟁여둠","acc",function(){bought(it)});mbtn(ia,"안 살래요","",function(){setBuy(it,false)})}
+  if(!b.liked){var hs=inHomeShop(it),sb=mbtn(ia,hs?"🏠 장보기에 있음 ✓":"🏠 장보기에",hs?"on2":"",function(){if(!hs)toShop(it,false)});if(hs||S.shopBusy)sb.disabled=true}   /* ✨ v1.21 */
   row.appendChild(ia);return row;
 }
 
@@ -1094,7 +1157,7 @@ window.addEventListener("storage",function(e){
    다섯 앱이 같은 주소(yunsaera.github.io/link-vault)라서 서로의 '이 기기 저장소'를 바로 읽을 수 있음
    ===================================================================== */
 /* 테마 · 글꼴 · 화면 크기: 한 앱에서 바꾸면 다섯 앱 모두 (vault:ui) */
-function uiLoad(){try{var u=JSON.parse(localStorage.getItem("vault:ui")||"null");if(u){if(typeof u.theme==="string")S.theme=u.theme;if(u.font)S.font=u.font;if(u.zoom)S.zoom=+u.zoom}}catch(e){}}
+function uiLoad(){try{var u=JSON.parse(localStorage.getItem("vault:ui")||"null");if(u){if(typeof u.theme==="string")S.theme=u.theme;if(u.font)S.font=u.font;if(+u.zoom>=0.8&&+u.zoom<=1.2)S.zoom=+u.zoom}}catch(e){}}   /* 화면 크기는 0.8~1.2 만 (깨진 값이면 그대로 — 일곱 앱이 같이 써서 한 번 깨지면 모두 커짐) */
 function uiSave(){try{localStorage.setItem("vault:ui",JSON.stringify({theme:S.theme,font:S.font,zoom:S.zoom}))}catch(e){}}
 function uiApply(){var r=document.documentElement;if(S.theme)r.setAttribute("data-theme",S.theme);else r.removeAttribute("data-theme");applyFont();applyZoom()}
 /* 앱 바 숫자: 🏠 식품 3일 안 · 지남 / 🧴 화장품 30일 안 · 지남 / 🌿 간격 기기 할 차례 + 영양제 7일 안에 떨어짐 (각 앱과 같은 기준, 지금 앱은 빼고) */
@@ -1140,6 +1203,7 @@ window.addEventListener("resize",navFit);
 /* 다른 탭 · 같은 노션 페이지의 다른 블록에서 바꾸면 바로 따라감 */
 window.addEventListener("storage",function(e){if(e.key==="vault:ui"){uiLoad();uiApply()}navBadges()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)navBadges()});
+window.addEventListener("pageshow",function(e){if(e.persisted)location.reload()});   /* 뒤로 가기로 돌아온 화면(브라우저가 얼려 둔 것)은 새로 읽기 — 다른 앱에서 바꾼 게 바로 보이게 */
 /* =====================================================================
    🔑 토큰 지킴이 · 저장 못 한 변경 지키기 (다섯 앱 공통)
    - GitHub 저장이 실패하면 (토큰 만료 401 · 인터넷 끊김 …) 바꾸기 전 모습(base)을 이 기기에 기억 → "vault:pend:앱"

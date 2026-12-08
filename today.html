@@ -20,7 +20,7 @@
    ===================================================================== */
 :root{
   --body:'Inter','Noto Sans KR','Gowun Dodum',sans-serif;--title:'Inter','Noto Sans KR','Gowun Dodum',sans-serif;
-  --page:#f5f6f8;--card:#ffffff;--ink:#18181b;--sub:#5c5c66;--muted:#767680;--field:#f4f4f5;--line:rgba(24,24,27,.06);
+  --page:#f5f6f8;--card:#ffffff;--ink:#18181b;--sub:#5c5c66;--muted:#696973;--field:#f4f4f5;--line:rgba(24,24,27,.06);
   --accent:#0f766e;--accent2:#115e59;--soft:rgba(15,118,110,.09);--ring:rgba(15,118,110,.22);--item:#fafafa;--chip:#f4f4f5;--hover:#ececee;
   --warn:#b45309;--warn-soft:rgba(217,119,6,.12);--danger:#dc2626;--danger-soft:rgba(220,38,38,.1);
   --sm:0 1px 2px rgba(24,24,27,.03),0 4px 16px -4px rgba(24,24,27,.05);
@@ -165,7 +165,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ===== 앱 바 숫자 · 토큰 알림 띠 · 앱 바 (다섯 앱 공통) ===== */
 .appnav a{position:relative}
-.appnav .nb{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#f59e0b;color:#fff;font-size:11px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--page)}
+.appnav .nb{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#b45309;color:#fff;font-size:11px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--page)}
 /* ===== 토큰 · 저장 알림 띠 (다섯 앱 공통) ===== */
 .vsbar{display:flex;align-items:flex-start;gap:10px;margin:0 auto 14px;padding:14px 12px 14px 18px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 34px -18px rgba(0,0,0,.28);font-size:14px;line-height:1.55}
 .vsbar[hidden]{display:none}
@@ -197,20 +197,20 @@ html.xs-on,html.xs-on body{overflow:hidden}
 .xs[hidden]{display:none}
 .xsbox{width:100%;max-width:560px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#18181b);border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 .xshd{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line,rgba(24,24,27,.08))}
-.xshd>span{color:var(--muted,#767680);font-size:18px}
+.xshd>span{color:var(--muted,#696973);font-size:18px}
 .xshd input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:16px;padding:8px 0;box-shadow:none}
 .xshd input:focus{box-shadow:none;background:transparent}
 .xsx{flex:none;width:36px;height:36px;border:0;border-radius:999px;background:var(--field,#f4f4f5);color:var(--sub,#5c5c66);font-size:14px;cursor:pointer}
 .xsres{overflow:auto;padding:6px 8px 12px}
-.xsg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 8px 4px;font-size:12.5px;color:var(--muted,#767680);text-decoration:none}
+.xsg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 8px 4px;font-size:12.5px;color:var(--muted,#696973);text-decoration:none}
 .xsg b{font-weight:700;color:var(--sub,#5c5c66)}
 .xsg span{color:var(--accent,#0f766e);font-weight:600;white-space:nowrap}
 .xsr{display:flex;flex-direction:column;gap:1px;padding:9px 10px;border-radius:12px;color:var(--ink,#18181b);text-decoration:none}
 .xsr:hover,.xsr:focus-visible{background:var(--soft,rgba(15,118,110,.09))}
 .xsr span{font-size:14.5px;font-weight:600;line-height:1.4}
-.xsr small{font-size:12px;color:var(--muted,#767680);line-height:1.4}
+.xsr small{font-size:12px;color:var(--muted,#696973);line-height:1.4}
 .xsmore{display:block;padding:4px 10px 6px;font-size:12.5px;font-weight:600;color:var(--accent,#0f766e);text-decoration:none}
-.xsnote{padding:14px 10px;font-size:13px;color:var(--muted,#767680);line-height:1.6}
+.xsnote{padding:14px 10px;font-size:13px;color:var(--muted,#696973);line-height:1.6}
 .xsnote.small{padding-top:6px;font-size:12px}
 /* ===== 🔌 연결 점검 (다섯 앱 공통) ===== */
 .vcbtn{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;min-height:44px;padding:10px 14px;background:var(--soft,rgba(15,118,110,.09));color:var(--accent,#0f766e);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:center}
@@ -222,15 +222,15 @@ html.xs-on,html.xs-on body{overflow:hidden}
 .vcsum.ok{background:var(--soft,rgba(15,118,110,.09));color:var(--accent,#0f766e)}
 .vcsum.warn{background:var(--warn-soft,rgba(180,83,9,.1));color:var(--warn,#b45309)}
 .vchd{margin:16px 8px 2px;font-size:12.5px;font-weight:700;color:var(--sub,#5c5c66)}
-.vcnote{margin:0 8px 4px;font-size:12px;color:var(--muted,#767680);line-height:1.5}
+.vcnote{margin:0 8px 4px;font-size:12px;color:var(--muted,#696973);line-height:1.5}
 .vcbody+.vcnote{margin-top:12px;text-align:center}
 .vcrow{display:flex;align-items:center;gap:10px;padding:9px 8px;border-bottom:1px solid var(--line,rgba(24,24,27,.08))}
 .vcsec>.vcrow:last-child{border-bottom:0}
 .vci{flex:none;width:22px;text-align:center}
 .vcn{flex:1;min-width:0;display:flex;flex-direction:column}
 .vcn b{font-size:14px;font-weight:600}
-.vcn small{font-size:12px;color:var(--muted,#767680);line-height:1.45}
-.vcs{flex:none;max-width:48%;text-align:right;font-size:13px;font-weight:700;color:var(--muted,#767680)}
+.vcn small{font-size:12px;color:var(--muted,#696973);line-height:1.45}
+.vcs{flex:none;max-width:48%;text-align:right;font-size:13px;font-weight:700;color:var(--muted,#696973)}
 .vcrow.ok .vcs{color:var(--accent,#0f766e)}
 .vcrow.warn .vcs{color:var(--warn,#b45309)}
 .vcrow.bad .vcs{color:var(--danger,#dc2626)}
@@ -243,6 +243,13 @@ html.xs-on,html.xs-on body{overflow:hidden}
 .tlink{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:600;text-decoration:none}
 .tlead{font-size:14px;color:var(--sub);margin:2px 0 4px}
 .tlead.done{color:var(--accent);font-weight:600}
+/* ✨ v1.4 🎯 정리 이번 주 목표 */
+.tgoal{margin:2px 0 8px}
+.tgl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--sub)}
+.tgl b{font-size:14px;color:var(--accent)}
+.tgoal.fin .tgl span{color:var(--accent);font-weight:600}
+.tgbar{height:6px;border-radius:999px;background:var(--field);overflow:hidden;margin-top:5px}
+.tgbar>i{display:block;height:100%;border-radius:999px;background:var(--accent)}
 .trow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
 .trow:last-child{border-bottom:0}
 a.trow{margin:0 -8px;padding:10px 8px;border-radius:12px}
@@ -298,7 +305,7 @@ a.trow:focus-visible{outline:2px solid var(--accent);outline-offset:0}
   <div id="secs"></div>
   <div class="tok" id="tOk" hidden></div>
   <div class="foot">
-    <span class="lab"><i id="dot" class="off"></i>오늘 v1.3</span>
+    <span class="lab"><i id="dot" class="off"></i>오늘 v1.7</span>
     <button class="fb" id="bRe" type="button" title="GitHub 에서 다시 받기" aria-label="GitHub 에서 다시 받기">↻</button>
   </div>
   <div class="tfrom" id="tFrom" role="status"></div>
@@ -307,9 +314,11 @@ a.trow:focus-visible{outline:2px solid var(--accent);outline-offset:0}
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
 <script>
 /* =====================================================================
-   📅 오늘 v1.3 — 다섯 앱에서 '오늘 챙길 것'만 한 장에 + 그 자리에서 바로 체크
+   📅 오늘 v1.7 — 다섯 앱에서 '오늘 챙길 것'만 한 장에 + 그 자리에서 바로 체크
    보기: 이 기기 저장소 → 연결돼 있으면 GitHub 최신으로
    바로 체크(v1.1): 🥬 다 먹음 · 버림 / 🧴 다 썼어요 · 버렸어요 / 🌿 했어요 — 각 앱 버튼과 같은 변경을 그 앱 저장소 · GitHub 에
+   v1.7: 화면 크기(vault:ui)가 깨진 값이면 쓰지 않음 (일곱 앱 공통)
+   v1.4: 🫙 정리 칸에 Clean Quest '🎯 이번 주 목표' 막대 (정해 뒀을 때만) / v1.5: 흐린 글자 · 앱 바 숫자 배지 대비 (4.5 넘게) / v1.6: 뒤로 가기로 돌아오면 새로 읽기
    --------------------------------------------------------------------------
     1. 설정값 · 상태
     2. 기본 도구
@@ -520,11 +529,24 @@ function card(box,icon,title,href,rows,lead,key){
   if(rows.length>MAXROWS){var m=el("a","tmore","외 "+(rows.length-MAXROWS)+"개 더 보기 →");m.href=href;c.appendChild(m)}
   box.appendChild(c);
 }
-/* 정리 칸: 오늘 한 것 · 연속 + 할 곳 3개 */
+/* ✨ v1.4 🎯 Clean Quest 이번 주 목표 (d.goal = {n}) — 정리한 개수(d.dn = {날짜: 개수})를 일요일부터 합 · 목표가 없으면 null */
+function cqGoal(d){
+  var g=d&&d.goal,n=g&&+g.n>0?Math.min(999,Math.floor(+g.n)):0;if(!n)return null;
+  var dn=d.dn&&typeof d.dn==="object"?d.dn:{},sun=dayShift(today(),-new Date().getDay()),s=0;
+  for(var i=0;i<7;i++){var v=dn[dayShift(sun,i)];if(typeof v==="number"&&v>0)s+=v}
+  return{n:n,done:s};
+}
+function goalEl(G){
+  var fin=G.done>=G.n,b=el("div","tgbar"),i=el("i");i.style.width=Math.min(100,Math.round(G.done/G.n*100))+"%";b.appendChild(i);
+  b.setAttribute("role","progressbar");b.setAttribute("aria-label","이번 주 목표");b.setAttribute("aria-valuemin","0");b.setAttribute("aria-valuemax",String(G.n));b.setAttribute("aria-valuenow",String(Math.min(G.done,G.n)));
+  return add(el("div","tgoal"+(fin?" fin":"")),add(el("div","tgl"),el("span",null,"🎯 이번 주 목표"+(fin?" 달성 🎉":"")),el("b",null,G.done+" / "+G.n+"개")),b);
+}
+/* 정리 칸: 오늘 한 것 · 연속 (+ 🎯 이번 주 목표) + 할 곳 3개 */
 function cqCard(box,D){
   if(!D.cq)return false;
-  var out=outByDay(D),n=cqDayCount(D.cq,out,today()),k=cqStreak(D.cq,out),rows=cqRows(D);
+  var out=outByDay(D),n=cqDayCount(D.cq,out,today()),k=cqStreak(D.cq,out),rows=cqRows(D),G=cqGoal(D.cq);
   var lead=el("div","tlead"+(n?" done":""),n?"오늘 활동 "+n+"건"+(k>1?" · 🔥 "+k+"일째":""):k?"오늘은 아직이에요 · 🔥 "+k+"일 이어가기":"오늘 한 칸부터 시작해요");
+  if(G)lead=add(el("div"),lead,goalEl(G));
   if(!rows.length)rows=[{t:"🎉 정리할 곳을 모두 끝냈어요"}];
   card(box,"🫙","정리","cleanup.html",rows,lead,"cq");
   return true;
@@ -673,7 +695,7 @@ function say(m,undo){
    다섯 앱이 같은 주소(yunsaera.github.io/link-vault)라서 서로의 '이 기기 저장소'를 바로 읽을 수 있음
    ===================================================================== */
 /* 테마 · 글꼴 · 화면 크기: 한 앱에서 바꾸면 다섯 앱 모두 (vault:ui) */
-function uiLoad(){try{var u=JSON.parse(localStorage.getItem("vault:ui")||"null");if(u){if(typeof u.theme==="string")S.theme=u.theme;if(u.font)S.font=u.font;if(u.zoom)S.zoom=+u.zoom}}catch(e){}}
+function uiLoad(){try{var u=JSON.parse(localStorage.getItem("vault:ui")||"null");if(u){if(typeof u.theme==="string")S.theme=u.theme;if(u.font)S.font=u.font;if(+u.zoom>=0.8&&+u.zoom<=1.2)S.zoom=+u.zoom}}catch(e){}}   /* 화면 크기는 0.8~1.2 만 (깨진 값이면 그대로 — 일곱 앱이 같이 써서 한 번 깨지면 모두 커짐) */
 function uiSave(){try{localStorage.setItem("vault:ui",JSON.stringify({theme:S.theme,font:S.font,zoom:S.zoom}))}catch(e){}}
 function uiApply(){var r=document.documentElement;if(S.theme)r.setAttribute("data-theme",S.theme);else r.removeAttribute("data-theme");applyFont();applyZoom()}
 /* 앱 바 숫자: 🏠 식품 3일 안 · 지남 / 🧴 화장품 30일 안 · 지남 / 🌿 간격 기기 할 차례 + 영양제 7일 안에 떨어짐 (각 앱과 같은 기준, 지금 앱은 빼고) */
@@ -719,6 +741,7 @@ window.addEventListener("resize",navFit);
 /* 다른 탭 · 같은 노션 페이지의 다른 블록에서 바꾸면 바로 따라감 */
 window.addEventListener("storage",function(e){if(e.key==="vault:ui"){uiLoad();uiApply()}navBadges()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)navBadges()});
+window.addEventListener("pageshow",function(e){if(e.persisted)location.reload()});   /* 뒤로 가기로 돌아온 화면(브라우저가 얼려 둔 것)은 새로 읽기 — 다른 앱에서 바꾼 게 바로 보이게 */
 /* =====================================================================
    🔑 토큰 지킴이 · 저장 못 한 변경 지키기 (다섯 앱 공통)
    - GitHub 저장이 실패하면 (토큰 만료 401 · 인터넷 끊김 …) 바꾸기 전 모습(base)을 이 기기에 기억 → "vault:pend:앱"
