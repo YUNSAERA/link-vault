@@ -891,6 +891,50 @@ div.tl{display:flex;flex-direction:column}   /* 🗺 일정 (v1.17: 탭 이름 s
   .qrow .mwrap{flex:1 1 100%}
   .qrow .add,.qrow .soft{flex:1}
 }
+/* ✨ v1.39 변동비 칸 컴팩트 — 한 줄 예산 · 얇은 막대 · 슬림 금액 칸 · 글자 길이 칩 · 아래 '기록' */
+.qtopb{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;background:transparent;box-shadow:none;margin:0;padding:2px 0;font:inherit;color:inherit;text-align:left;cursor:pointer;
+  width:100%;min-height:32px;display:flex;align-items:center;flex-wrap:wrap;gap:2px var(--s2)}
+.qtopb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qtt{font-family:var(--title);font-size:16px;font-weight:800;color:var(--ink)}
+.qtop .sig{font-size:11.5px;padding:2px 8px 2px 7px;display:inline-flex;align-items:center;gap:5px}
+.sdot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.qtop .qkv{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.qtop.fast .qkv{color:var(--warn)}.qtop.over .qkv{color:var(--danger)}
+.qsr{margin-left:auto;display:inline-flex;align-items:center;gap:var(--s1);white-space:nowrap}
+.qtop .qsum{font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.qsr .ic{flex:none;width:16px;height:16px;color:var(--muted);transition:transform .2s ease}
+.qtop.open .qsr .ic{transform:rotate(180deg)}
+.qtop .pbar{height:4px;margin-top:var(--in)}
+.qdet{margin-top:var(--in);font-size:12.5px;color:var(--sub);line-height:1.5}
+.qdet .pmeta,.qdet .fcast{margin-top:var(--s1);font-size:12.5px}
+.qdet>:first-child{margin-top:0}
+.qkd{font-weight:600;font-variant-numeric:tabular-nums}
+#mQuick .qsmsr .qsmsb{min-height:40px;padding:0 var(--s3);border-radius:12px;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--fill)}
+#mQuick .qsmsb .ic{width:16px;height:16px;color:var(--accent)}
+#mQuick .qsmsb small{color:var(--muted);font-size:11.5px}
+.qlab{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-top:var(--grp)}
+.flab0{font-size:12.5px;font-weight:600;color:var(--sub);margin-left:2px}
+#mQuick .qrow .soft.qstar,#mQuick .qlab .qstar{flex:none;width:32px;height:32px;min-height:32px;padding:0;border-radius:12px;background:transparent;color:var(--muted)}
+#mQuick .qlab .qstar .ic{width:18px;height:18px}
+#mQuick .qin{margin-top:var(--in)}
+#mQuick .qin .mwrap{flex:1}
+#mQuick input.qamt{height:44px;font-size:16px;border-radius:12px}
+#mQuick .qadd{gap:6px}
+#mQuick .qadd .chip{height:28px;padding:0 10px;font-size:12.5px}
+#mQuick .qadd .qclr{margin-left:auto}
+#mQuick .flab{margin:var(--grp) 2px var(--in)}
+#mQuick .qcats,#mQuick .qwhenr{margin-top:0;margin-bottom:0}   /* 옆 여백은 그대로 (폰 한 줄 칩은 카드 끝까지) */
+#mQuick .qcats,#mQuick .qpm,#mQuick .qwhen{gap:6px}
+#mQuick .qcats .chip,#mQuick .qpm .chip,#mQuick .qwhen .chip{height:32px;padding:0 12px;font-size:13px}
+#mQuick .qpm{margin-top:var(--in)}
+#mQuick input.qdate{height:32px}
+#mQuick input.qmemo{margin-top:var(--grp);height:40px;font-size:14px}
+.qmemob{appearance:none;-webkit-appearance:none;border:0;background:transparent;box-shadow:none;padding:0 2px;margin-top:var(--grp);min-height:24px;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;display:flex;width:max-content}   /* 블록이라 줄 높이가 안 붙음 */
+.qmemob:hover{color:var(--sub)}
+.qmemob .ic{width:14px;height:14px}
+.qgo{position:sticky;bottom:0;z-index:3;margin:var(--in) calc(0px - var(--pad)) 0;padding:var(--in) var(--pad) calc(var(--in) + env(safe-area-inset-bottom,0px));background:var(--card)}   /* 화면 아래에 붙을 때 뒤 칩이 안 비치게 카드색 띠 */
+#mQuick .qgo+.slist{margin-top:var(--in)}
+.qgo .add{width:100%;min-height:48px;border-radius:14px;font-size:16px;font-weight:700}
 /* ✨ v1.38 폰: 분류 · 결제 수단 칩은 한 줄로 밀어 보기 — 카드 끝까지 밀려 나감 · 끝이 더 있으면 흐리게 (slides) */
 @media (max-width:540px){
   .qslide{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:calc(0px - var(--pad));margin-right:calc(0px - var(--pad));padding-left:var(--pad);padding-right:var(--pad)}
@@ -901,7 +945,7 @@ div.tl{display:flex;flex-direction:column}   /* 🗺 일정 (v1.17: 탭 이름 s
   .qslide.lft{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
   .qslide.lft.more{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 56px),transparent)}
 }
-@media (max-width:360px){.qsmsb small{display:none}}   /* 아주 좁은 폰: 단추 글자만 */
+@media (max-width:360px){.qsmsb small{display:none}#mQuick .qadd .chip{padding:0 8px}}   /* 아주 좁은 폰: 단추 글자만 */
 @media (max-width:300px){.head .mark,.dbadge .bl{display:none}}   /* v1.25 아주 좁은 폰(280): 머리 아이콘 · '남은 빚' 이름표는 숨기고 앱 이름 · 숫자만 */
 @media (max-width:340px){.tab .ti{display:none}.tab .tm{white-space:normal;text-align:center;line-height:1.2}}   /* v1.17 아주 좁은 폰: 탭 이름이 넘치지 않게 아이콘만 숨김 · v1.22 탭 숫자('12월 4,500원')가 길면 두 줄로 */
 /* ➕ 폰: 맨 아래(⚙ 단추)가 '기록' 단추에 가리지 않게 (위 540 · 380 규칙보다 뒤에) */
@@ -1040,7 +1084,7 @@ div.tl{display:flex;flex-direction:column}   /* 🗺 일정 (v1.17: 탭 이름 s
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.38</span>
+    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.39</span>
     <button class="fb" id="bCfg" title="설정" aria-label="설정" data-ic="sliders"></button>
   </footer>
 </div>
@@ -1051,7 +1095,7 @@ div.tl{display:flex;flex-direction:column}   /* 🗺 일정 (v1.17: 탭 이름 s
 <button class="fab" id="fab" type="button" hidden aria-label="지출 기록 — 이번 달 변동비 금액 칸으로" data-ic="plus"></button><!-- ✨ v1.19 둥근 원 + 플러스 (v1.22 아이콘은 fillIcons) -->
 <script>
 /* =====================================================================
-   Money Vault v1.38 — 코드 지도
+   Money Vault v1.39 — 코드 지도
    대출 · 할부가 많을 때 '매달 얼마가 나가고, 언제 끝나고, 얼마가 남는지'를 한눈에 보는 손 덜 가는 가계부
    고정 지출 · 빚 납입은 매달 저절로 채워지고, 직접 적는 건 변동비(합계만 적어도 됨) · 들어온 보너스뿐
       1. 설정값 .............. 탭 · 지출 분류 · 추가 수입 · 빚 종류 · 갚는 방식 · 예산 칩 · 자주 쓰는 버튼 · 신호등 여유
@@ -1105,6 +1149,7 @@ div.tl{display:flex;flex-direction:column}   /* 🗺 일정 (v1.17: 탭 이름 s
          / v1.17 이름: 탭 '💳 빚' → '💳 부채관리' · '📒 기록' → '📒 전체기록' · 단추 '적기' → '기록' (＋ 기록 · 한 번에 기록 · 문자로 기록 · 이 날짜로 기록)
                 · 그래프 색을 보내 준 그림의 색으로 (부채 #E11D48 · 고정 #6366F1 · 변동 #F59E0B · 여력 #10B981 · 진행 막대 #0D9488) · 글꼴 Inter + Noto Sans KR
          / v1.18 평면 옷 — 연회색 바탕 #F2F4F6 + 흰 카드 (유리 그라데이션 · 그림자 · 세 겹 카드 · 무지개 테두리 · 금색 ＋ 기록 걷어 냄) · 배치 · 간격 · 기능은 그대로
+         / v1.39 🛒 변동비 칸 컴팩트 — 위 예산 한 줄 + 얇은 막대 (⌄ 누르면 자세히) · 설명 · 예시 넣기 · 안내 문장 뺌 · '+ 메모' · 금액 칸 슬림 · ☆ 는 금액 이름 옆 · '기록'은 맨 아래 큰 단추 (화면 아래에 붙음) · 칩은 글자 길이대로 작게
          / v1.38 🛒 빠른 기록 정리 — '카드 문자 붙여넣기'를 맨 위로 (한 번 누르면 바로 읽음) · 폰은 분류 · 결제 수단 칩을 한 줄로 밀어 보기 · 칩은 많이 쓴 순 (어제까지 90일) · 안내 문장 짧게
          / v1.37 💳 부채관리 새 화면 — 위 요약 한 장 (펼치면 빚 탈출) · 할부/대출 묶음 · 거르기 · 정렬 · 빚 한 건 = 2줄 (이름 + 뱃지 1개 · 끝 · 매달 · 카드 / 남은 금액 · 얇은 막대 · %) · 누르면 상세 · 고치기 · 추가 상환 · 지우기 · 갚는 순서는 접어 둠
          / v1.36 📤 엑셀로 내보내기 (전체기록 탭) — 한 달 · 기간 고르기 · 전체 / 출금 기준 한 줄씩 (일자 · 제목 · 결제수단 · 금액 · 기타 + 분류 · 달) / 파일 저장(.csv) · 표 복사
@@ -1209,6 +1254,7 @@ var S={data:null,
   bform:null,             /* 관리 칸: "bill:new" · "bill:id" · "inc:new" · "inc:id" · "card:new" · "card:id" */
   stmt:null,              /* 청구액 칸을 연 카드 id */
   dform:null,df:null,     /* 빚 넣기 칸: null 닫힘 · "new" · 고치는 id / 칩 값 {type, mode} */
+  qmo:false,             /* ✨ v1.39 변동비 메모 칸 열림 (기록하면 다시 접힘 · 기기에 안 남김) */
   dopen:null,dflt:"all",dsort:"end",   /* ✨ v1.37 부채관리: 펼친 빚 id (하나만) · 거르기 all/inst/loan · 정렬 end 끝나는 순 / left 남은 금액 순 */
   pay:null,               /* 추가 상환 칸을 연 빚 id */
   bed:false,              /* 계획 탭 명절 상여 고치는 중 */
@@ -2150,14 +2196,16 @@ function viewTable(head,rows){
 }
 /* ➕ 아래 고정 '적기' (폰 · 좁은 화면 — 넓은 화면은 CSS 로 숨김): 변동비 금액 줄이 화면에 안 보일 때만 · 누르면 이번 달 → 금액 칸 */
 var fabIO=null;
-function fabWatch(target){
-  var F=$("fab");if(!F)return;
+function fabWatch(target){   /* v1.39 target: 하나 또는 여럿 (금액 칸 · '기록') — 하나라도 보이면 숨김 */
+  var F=$("fab");if(!F)return;var T=(Array.isArray(target)?target:[target]).filter(Boolean),vis=T.map(function(){return false});
   if(!("IntersectionObserver" in window)){F.hidden=false;return}
-  if(!fabIO)fabIO=new IntersectionObserver(function(E){F.hidden=E.some(function(e){return e.isIntersecting})});
-  fabIO.disconnect();if(target)fabIO.observe(target);else F.hidden=false;
+  if(fabIO)fabIO.disconnect();
+  fabIO=new IntersectionObserver(function(E){E.forEach(function(e){var i=T.indexOf(e.target);if(i>=0)vis[i]=e.isIntersecting});F.hidden=vis.some(Boolean)});
+  if(!T.length){F.hidden=false;return}
+  T.forEach(function(t){fabIO.observe(t)});
 }
 /* 변동비 칸으로 가기 (➕ 적기 · 달력 '이 날짜로 적기' · 홈 화면 바로가기): 접혀 있으면 펴고 → 이번 달 탭 → 칸으로 스크롤 → sel(기본 금액 칸)에 커서 */
-function goQuick(sel){if(isFolded("quick")){S.fold.quick=false;save()}openTab("month");
+function goQuick(sel){openTab("month");   /* v1.39 변동비 칸은 접지 않음 (⌄ 는 예산 자세히) */
   setTimeout(function(){var i=document.querySelector(sel||"#mQuick .qamt");if(i){$("mQuick").scrollIntoView({block:"start"});i.focus()}},60)}
 
 /* =====================================================================
@@ -2168,7 +2216,7 @@ function renderMonth(){
   var ym=thisYm(),f=flowOf(ym,false);
   $("mKick").textContent="THIS MONTH · "+ymLabel(ym);
   renderReport();renderFlow(f);renderQuick(f);renderDue(f);renderExtra(f);renderFund();
-  [["mFlow","flow"],["mQuick","quick"],["mDue","due"],["mExtra","extra"],["mFund","fund"]].forEach(function(x){foldable($(x[0]),x[1])});
+  [["mFlow","flow"],["mDue","due"],["mExtra","extra"],["mFund","fund"]].forEach(function(x){foldable($(x[0]),x[1])});   /* v1.39 변동비(mQuick)는 늘 펼침 — ⌄ 는 예산 자세히 */
 }
 /* 🧮 지난달 결산 카드 — 새 달 1~REPORT_DAYS일 · ✕ 로 닫으면 이 기기에선 그 달 카드 끝 (기록 탭의 지난 달엔 늘 있음) */
 function renderReport(){
@@ -2243,16 +2291,17 @@ function goDue(key){
   setTimeout(function(){var r=document.querySelector('#mDue .drow[data-key="'+key+'"]');if(!r)return;
     r.scrollIntoView({behavior:"smooth",block:"center"});r.classList.add("flash");setTimeout(function(){r.classList.remove("flash")},1600)},30);
 }
-/* 빠른 적기 (변동비) — 위에서부터: 신호등 · 남은 예산(큰 숫자) · 예산 막대 → 📩 카드 문자 붙여넣기 (v1.38 맨 위) → ⭐ 버튼 → 금액 · 적기 · ⭐ → 분류 → 언제? → 결제 수단 → 메모 → 이번 주 적은 것
+/* 빠른 적기 (변동비) — v1.39 위에서부터: 한 줄 예산 요약 + 얇은 막대 (⌄ 자세히) → 📩 카드 문자 붙여넣기 → ⭐ 한 번에 기록 (버튼이 있을 때만)
+   → '얼마를 썼나요?' · ☆ → 금액 → 빠른 금액 → 분류 → 날짜 · 결제 수단 → '+ 메모' → 기록 (아래 큰 단추 · 화면 아래에 붙음) → 이번 주 적은 것
    칩(분류 · 언제? · 결제 수단)은 고르면 그 자리에서만 칠해서 적던 금액이 안 지워짐 */
 function renderQuick(f){
   var B=$("mQuick");B.textContent="";
   quickStatus(B,f);
-  var mi=moneyInput("qamt","얼마? (예: 12000 · 1.2만)"),memo=input("qmemo","메모 (선택 · 예: 점심)"),cats=el("div","chips qcats qslide"),goB=btn("add","기록",go),preLab=el("div","flab qprel");
+  var mi=moneyInput("qamt","예: 12000 · 1.2만"),memo=input("qmemo","메모 (예: 점심)"),cats=el("div","chips qcats qslide"),goB=btn("add","기록",go),preLab=el("div","flab qprel");
   pickChips(cats,iconOpts(useOrder(CATS,"cat")),function(it){return it.id===S.cat},function(it){S.cat=it.id});   /* ✨ v1.38 많이 쓴 순 */
   cats.setAttribute("aria-label","분류");
   function go(){var v=parseWon(mi.inp.value);if(!amountOk(v,"금액을 숫자로 적어 주세요 (예: 12000 · 1.2만)",BIG,mi.inp))return;
-    addSpend(v,S.cat,str(memo.value),S.pm,spendDay());setTimeout(function(){var i=document.querySelector("#mQuick .qamt");if(i)i.focus()},30)}
+    S.qmo=false;addSpend(v,S.cat,str(memo.value),S.pm,spendDay());setTimeout(function(){var i=document.querySelector("#mQuick .qamt");if(i)i.focus({preventScroll:true})},30)}
   function star(){var v=parseWon(mi.inp.value);if(!amountOk(v,"금액 · 분류 · 메모를 채우고 ☆ 단추를 누르면 버튼이 돼요",BIG,mi.inp))return;
     addPreset({id:uid(),label:(str(memo.value)||catOf(S.cat).label).slice(0,20),amount:v,cat:S.cat,card:cardOf(S.pm)?S.pm:""})}
   mi.inp.onkeydown=memo.onkeydown=function(e){if(e.key==="Enter")go()};
@@ -2261,13 +2310,19 @@ function renderQuick(f){
   pickChips(pms,PM,function(it){return it.id===S.pm},function(it){S.pm=it.id;save()});
   pms.setAttribute("aria-label","결제 수단");
   function preText(){var d=spendDay();preLab.textContent="";preLab.appendChild(svgIcon("star"));preLab.appendChild(document.createTextNode("한 번에 기록"+(S.pedit?" — 누르면 지워요":d!==today()?" ("+mdw(d)+"로)":"")))}
-  B.appendChild(S.sms?smsBox():smsTop());   /* ✨ v1.38 📩 카드 문자 붙여넣기는 맨 위 (v1.15 엔 주 입력 아래) */
-  preText();B.appendChild(presetBox(preLab));
-  var wh=whenRow(function(d){goB.textContent=d===today()?"기록":md(d)+" 기록";preText()}),qrow=add(el("div","qrow"),[mi,goB,iconBtn("soft qstar","star",star,"자주 쓰는 버튼으로 만들기")]);
-  B.appendChild(qrow);fabWatch(qrow);   /* ➕ 이 줄이 보이면 아래 고정 '적기'는 숨김 */
+  B.appendChild(S.sms?smsBox():smsTop());   /* ✨ v1.38 📩 카드 문자 붙여넣기는 맨 위 */
+  preText();var pb=presetBox(preLab);if(pb)B.appendChild(pb);   /* ✨ v1.39 버튼이 없으면 안내 · 예시 넣기 없이 비움 */
+  var wh=whenRow(function(d){goB.textContent=d===today()?"기록":md(d)+" 기록";preText()},true),qrow=add(el("div","qrow qin"),[mi]);
+  B.appendChild(add(el("div","qlab"),[el("label","flab0","얼마를 썼나요?"),iconBtn("soft qstar","star",star,"자주 쓰는 버튼으로 만들기")]));
+  B.lastChild.firstChild.htmlFor=mi.inp.id||(mi.inp.id="qAmt");
+  B.appendChild(qrow);
   B.appendChild(amountChips(mi.inp));
-  B.appendChild(cats);B.appendChild(wh);if(cards.length){B.appendChild(el("div","flab qpml","어떻게 냈어요?"));B.appendChild(pms)}B.appendChild(memo);
-  B.appendChild(el("div","hint qtip",cards.length?"카드로 쓴 건 카드를 골라요 — 나중에 청구액을 적어도 두 번 안 세요.":"매번 안 적어도 돼요 — 일주일에 한 번 합계만 적어도 충분해요."));   /* ✨ v1.38 한 줄로 */
+  B.appendChild(el("div","flab qcl","분류"));B.appendChild(cats);
+  B.appendChild(el("div","flab qpml",cards.length?"날짜 · 결제 수단":"날짜"));B.appendChild(wh);if(cards.length)B.appendChild(pms);
+  if(S.qmo)B.appendChild(memo);
+  else{var mb=btn("qmemob","메모 추가",function(){S.qmo=true;mb.replaceWith(memo);memo.focus()},"메모 칸 열기","plus");B.appendChild(mb)}   /* ✨ v1.39 '+ 메모' — 누를 때만 칸 */
+  var gw=add(el("div","qgo"),[goB]);B.appendChild(gw);   /* ✨ v1.39 '기록'은 맨 아래 큰 단추 — 카드가 보이는 동안 화면 아래에 붙음 (CSS sticky) */
+  fabWatch([qrow,gw]);   /* ➕ 금액 칸이나 '기록'이 보이면 아래 고정 '적기'는 숨김 */
   /* 이번 주 적은 것 (최근 5개) */
   var ws=weekStart(today()),W=S.data.spends.filter(function(s){return s.day>=ws}).sort(byDayDesc).slice(0,5);
   if(W.length){var L=el("div","slist");W.forEach(function(s){L.appendChild(spendRow(s,"q"))});B.appendChild(L)}
@@ -2283,7 +2338,7 @@ function useOrder(L,key){
 /* ✨ v1.38 📩 맨 위 '카드 문자 붙여넣기' — 한 번 누르면 칸을 열고 복사한 글을 바로 읽어 줄로 보여 줌
    읽기 권한이 없거나 빈 클립보드면 지금처럼 칸에 커서 (길게 눌러 붙여넣기) · 붙여넣은 글은 이 기기에서만 읽음 */
 function smsTop(){
-  var b=btn("mchip acc qsmsb","카드 문자 붙여넣기",smsOpen,"카드 승인 문자를 붙여넣어 기록","msg");
+  var b=btn("mchip qsmsb","카드 문자 붙여넣기",smsOpen,"카드 승인 문자를 붙여넣어 기록","msg");   /* v1.39 얇은 회색 줄 */
   b.appendChild(el("small",null,"한 번 누르면 바로 읽어요"));
   return add(el("div","qsmsr"),[b]);
 }
@@ -2309,21 +2364,25 @@ function slides(B){
     edge();
   });
 }
-/* 변동비 머리: 🚦 신호등 · 쓴 돈 / 예산 (2순위) · 남은 예산 큰 숫자 · 하루 얼마 (1순위 · v1.15) · 막대(색 = 신호등) · 안내 문장 (빠름 · 초과일 때 까닭 · 이번 주) */
+/* 변동비 머리 (v1.39 한 줄): 변동비 · 🚦 신호등 · 남은 예산 · 쓴 돈 / 예산 · ⌄ (누르면 자세히) + 얇은 막대(색 = 신호등)
+   자세히 (#qDet · 처음엔 접힘 · 이 기기에 기억): 하루 얼마 · 남은 날 / 까닭 · 이번 주 / 이 속도면 (접혀 있어도 글은 만들어 둠) */
 function quickStatus(B,f){
   var td=today(),ws=weekStart(td),wk=sum(S.data.spends.filter(function(s){return s.day>=ws&&s.day<=td}),function(s){return s.amount}),
       wb=Math.round(f.budget*7/lastDay(thisYm())/1000)*1000,left=f.budget-f.spent,dl=lastDay(thisYm())-(+td.slice(8))+1;
-  var pc=paceOf(f),sig=el("span","sig "+pc.st,pc.label);sig.title="오늘까지 쓸 만큼 "+man(pc.pace)+" (한 달 예산 "+man(f.budget)+")";
-  B.appendChild(secHead("SPEND","변동비",add(el("div","row qhd"),[sig,el("div","hint2 qsum",man(f.spent)+" / "+man(f.budget))]),"cart"));
-  B.appendChild(add(el("div","qkey"+(left<0?" over":pc.st==="fast"?" fast":"")),[el("span","qkl","남은 예산"),el("b","qkv",man(left)),
-    left>0?el("span","qkd","하루 "+man(dailyLeft(f))+"씩 · 남은 "+dl+"일"):null]));
-  B.appendChild(bar("pbar"+(pc.st==="over"?" over":pc.st==="fast"?" fast":""),f.budget?f.spent/f.budget:0,"변동비 예산 쓴 비율"));
+  var pc=paceOf(f),open=!!S.fold.qdetOpen,sig=add(el("span","sig "+pc.st),[el("i","sdot"),document.createTextNode(pc.label.replace(/^\S+ /,""))]);   /* v1.39 단추 안이라 🟢 이모지 대신 색 점 */sig.title="오늘까지 쓸 만큼 "+man(pc.pace)+" (한 달 예산 "+man(f.budget)+")";
+  var hb=el("button","qtopb");hb.type="button";hb.setAttribute("aria-expanded",open?"true":"false");hb.setAttribute("aria-controls","qDet");
+  add(hb,[el("span","qtt","변동비"),sig,el("b","qkv",man(left)),add(el("span","qsr"),[el("span","qsum",man(f.spent)+" / "+man(f.budget)),svgIcon("chev")])]);   /* 쓴 돈 / 예산 · ⌄ 는 함께 (좁으면 같이 다음 줄 오른쪽) */
+  hb.onclick=function(){S.fold.qdetOpen=!open;save();render()};
+  B.appendChild(add(el("div","qtop"+(left<0?" over":pc.st==="fast"?" fast":"")+(open?" open":"")),[hb,bar("pbar"+(pc.st==="over"?" over":pc.st==="fast"?" fast":""),f.budget?f.spent/f.budget:0,"변동비 예산 쓴 비율")]));
+  var D=el("div","qdet");D.id="qDet";D.hidden=!open;
+  if(left>0)D.appendChild(el("div","qkd","남은 "+man(left)+" · 하루 "+man(dailyLeft(f))+"씩 · 남은 "+dl+"일"));
   var meta=left<0?"예산보다 "+man(-left)+" 더 썼어요 — 다음 주에서 빼기 · "
     :pc.st==="fast"?"오늘까지 쓸 만큼은 "+man(pc.pace)+"인데 "+man(f.spent)+" 썼어요 · ":"";
-  B.appendChild(el("div","pmeta",meta+"이번 주 "+man(wk)+" / "+man(wb)));
+  D.appendChild(el("div","pmeta",meta+"이번 주 "+man(wk)+" / "+man(wb)));
   /* ⚠️ 이 속도면 — 넘을 것 같으면 그날 · 아니면 월말 예상만 (이미 넘었거나 너무 이르면 안 보임) */
   var fc=forecastOf(f);
-  if(fc&&fc.show)B.appendChild(el("div","fcast"+(fc.over?" warn":""),fc.over?"⚠️ 이 속도면 "+mdw(fc.day)+"쯤 예산을 넘어요 · 월말 예상 "+man(fc.proj):"📈 이 속도면 월말에 "+man(fc.proj)+" — 예산 안이에요"));
+  if(fc&&fc.show)D.appendChild(el("div","fcast"+(fc.over?" warn":""),fc.over?"⚠️ 이 속도면 "+mdw(fc.day)+"쯤 예산을 넘어요 · 월말 예상 "+man(fc.proj):"📈 이 속도면 월말에 "+man(fc.proj)+" — 예산 안이에요"));
+  B.appendChild(D);
 }
 /* ⚠️ 예산 초과 미리 알림 — 이 속도면 넘을 것 같으면 그날 처음 열 때 한 번 (이 기기 · 받아 온 뒤에도 한 번 더 봄) */
 function fcNotice(){var td=today();if(S.fcDay===td)return;var fc=forecastOf(flowOf(thisYm(),false));if(!fc||!fc.show||!fc.over)return;
@@ -2400,7 +2459,7 @@ function smsSkipRow(r){
 }
 /* ⭐ 자주 쓰는 버튼 줄 — 누르면 바로 적기 (고른 날짜 · 버튼에 저장된 결제 수단으로) · ✎ 편집 중엔 누르면 지움 · 없으면 안내 + 예시 넣기 */
 function presetBox(preLab){
-  if(!S.data.presets.length)return add(el("div","qpre pempty"),[el("span",null,"금액 · 분류를 채우고 ☆ 단추를 누르면 자주 쓰는 버튼이 돼요"),btn("mchip acc","예시 넣기",addPresetExamples,"예시 버튼 4개 넣기 (커피 · 점심 · 편의점 · 교통)")]);
+  if(!S.data.presets.length)return null;   /* ✨ v1.39 버튼이 없으면 아무것도 안 보임 (☆ 로 만들기 · 예시 넣기 addPresetExamples 는 화면에서 뺌) */
   var pc=el("div","chips pchips");
   S.data.presets.forEach(function(p){var c=catOf(p.cat),k=cardOf(p.card);
     var b=btn("chip pchip"+(S.pedit?" pdel":""),null,function(){if(S.pedit)delPreset(p);else usePreset(p)},S.pedit?p.label+" 버튼 지우기":p.label+" "+won(p.amount)+" 기록");
@@ -2409,8 +2468,8 @@ function presetBox(preLab){
   return add(el("div","qpre"),[preLab,pc]);
 }
 /* 언제? 오늘 · 어제 · 날짜 고르기 (지난 날짜로 적기 · 미래는 안 됨) — 바뀌면 onDay(날짜)로 '적기' 단추 글자 등을 맞춤 */
-function whenRow(onDay){
-  var td=today(),yd=addDays(td,-1),wh=add(el("div","qwhenr"),[el("span","flab2","언제?")]),wc=el("div","chips qwhen"),dIn=el("input","qdate");
+function whenRow(onDay,noLab){   /* v1.39 noLab: '언제?' 이름 없이 (위에 '날짜 · 결제 수단') */
+  var td=today(),yd=addDays(td,-1),wh=add(el("div","qwhenr"),[noLab?null:el("span","flab2","언제?")]),wc=el("div","chips qwhen"),dIn=el("input","qdate");
   dIn.type="date";dIn.max=td;dIn.setAttribute("aria-label","다른 날짜 고르기");
   function paint(){var d=spendDay();wc.querySelectorAll(".chip").forEach(function(b){b.classList.toggle("on",b.dataset.d===d);b.setAttribute("aria-pressed",b.dataset.d===d?"true":"false")});dIn.classList.toggle("on",d!==td&&d!==yd);dIn.value=d;onDay(d)}
   function setQd(d){S.qd=d===td?"":d;S.qdAt=td;paint()}
