@@ -54,5 +54,14 @@
     }
    ]
   }
- ]
+ ],
+ "share_target": {
+  "action": "./money.html",
+  "method": "GET",
+  "params": {
+   "title": "title",
+   "text": "text",
+   "url": "url"
+  }
+ }
 }
