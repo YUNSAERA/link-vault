@@ -1177,6 +1177,13 @@ input,select,textarea{font-size:14px;padding:9px 12px;border-radius:12px}
 /* ✨ v1.52 들어온 돈 · 비상금 입력 줄 — 입력 칸과 오른쪽 단추('기록' · '+ 넣기' · '− 꺼냄') 같은 34px */
 #mExtra input,#mFund input{height:34px;padding:8px 12px;font-size:13px;border-radius:12px;background:rgba(248,250,252,.8);box-shadow:inset 0 0 0 1px #E2E8F0}
 #mExtra .qrow .add,#mFund .qrow .add,#mFund .qrow .soft{min-height:0;height:34px;padding:0 12px;font-size:12px;font-weight:600;border-radius:12px}
+/* ✨ v1.54 들어온 돈 '직접 입력' 이름 칸 · 전에 적은 이름 칩 · 줄 이름 고치기 */
+.xnbox{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.xnbox[hidden]{display:none}
+.xrec .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+.xform .xfrow{flex:1;min-width:0;margin:0;align-items:center;gap:6px}
+.xform .xfrow input{flex:1;min-width:0}
+#mExtra .qrow .soft{min-height:0;height:34px;padding:0 12px;font-size:12px;font-weight:600;border-radius:12px}
 </style>
 </head>
 <body>
@@ -1285,7 +1292,7 @@ input,select,textarea{font-size:14px;padding:9px 12px;border-radius:12px}
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.53</span>
+    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.54</span>
     <button class="fb" id="bCfg" title="설정" aria-label="설정" data-ic="sliders"></button>
   </footer>
 </div>
@@ -1297,7 +1304,7 @@ input,select,textarea{font-size:14px;padding:9px 12px;border-radius:12px}
 <script>
 // === [코드 지도] ===
 /* =====================================================================
-   Money Vault v1.53 — 코드 지도
+   Money Vault v1.54 — 코드 지도
    대출 · 할부가 많을 때 '매달 얼마가 나가고, 언제 끝나고, 얼마가 남는지'를 한눈에 보는 손 덜 가는 가계부
    고정 지출 · 빚 납입은 매달 저절로 채워지고, 직접 적는 건 변동비(합계만 적어도 됨) · 들어온 보너스뿐
    ── 파일 구조 (v1.48) ── 기능마다 src/NN_이름.js 한 파일 · build.py 가 번호 순서대로 이어 붙여 money.html 하나로 만듦
@@ -1361,6 +1368,7 @@ input,select,textarea{font-size:14px;padding:9px 12px;border-radius:12px}
          / v1.17 이름: 탭 '💳 빚' → '💳 부채관리' · '📒 기록' → '📒 전체기록' · 단추 '적기' → '기록' (＋ 기록 · 한 번에 기록 · 문자로 기록 · 이 날짜로 기록)
                 · 그래프 색을 보내 준 그림의 색으로 (부채 #E11D48 · 고정 #6366F1 · 변동 #F59E0B · 여력 #10B981 · 진행 막대 #0D9488) · 글꼴 Inter + Noto Sans KR
          / v1.18 평면 옷 — 연회색 바탕 #F2F4F6 + 흰 카드 (유리 그라데이션 · 그림자 · 세 겹 카드 · 무지개 테두리 · 금색 ＋ 기록 걷어 냄) · 배치 · 간격 · 기능은 그대로
+         / v1.54 ✎ 들어온 돈 '직접 입력' (이름 칸 · 전에 적은 이름) · 줄을 누르면 이름 고치기
          / v1.53 🧹 리팩토링 · 점검 (보이는 것 · 동작은 같음) — CSS 같은 선택자 73곳 한 곳으로 · 안 쓰는 규칙 지움 · 목록 구분선 한 규칙 · 공통 블록 이모지 지움
          / v1.52 🧷 들어온 돈 · 비상금 입력 줄 34px · 칩은 계획 조건과 같은 11px 알약 (컴팩트 칩 규칙 한 곳)
          / v1.51 📊 분류별 변동비 한 줄 (이름 · 막대 · 지난달 대비 · 퍼센트 + 금액) — 퍼센트가 다음 줄로 내려가던 것
@@ -1481,6 +1489,7 @@ var S={data:null,
   dpre:null,              /* 📩 할부 문자 → 빚 넣기 칸 미리 채움 {name, monthly, total, day, end, card} */
   bpre:null,              /* 🔁 매달 나가는 지출 → 고정 지출 칸 미리 채움 {name, amount, day, card} */
   pbar:-1,                /* 🗺 말풍선을 띄운 막대 (24개월 중 몇 번째) */
+  xedit:null,             /* ✎ v1.54 이름 고치는 들어온 돈 id */
   sedit:null,             /* ✎ 고치는 지출 '목록:id' (q 빠른 적기 · cal 달력 · list 기록) */
   mng:false,              /* 이번 달 '나갈 돈' 관리 모드 (고치기 · 넣기) */
   bform:null,             /* 관리 칸: "bill:new" · "bill:id" · "inc:new" · "inc:id" · "card:new" · "card:id" */
@@ -2441,7 +2450,7 @@ function delLinked(list,it,pre,msg){var k=pre+it.id,n=giftLinked(k);
 function delSpend(s){delLinked("spends",s,"s:","지출 "+won(s.amount)+"을 지웠어요")}
 function addExtra(amount,kind,memo,gift){   /* ✨ v1.42 gift {who, ev} → 💐 장부에도 (받은 돈) */
   var v={id:uid(),day:today(),amount:amount,kind:kind,memo:memo},g=gift?giftOf(v,gift,"get","x:"):null;
-  op(function(x){x.extras.push(v);if(g)x.gifts.push(g);return x},{msg:xkOf(kind).label+" "+won(amount)+(g?" · 💐 장부에도":"")+" — 아래 '나누기'를 봐 주세요",canUndo:true});
+  op(function(x){x.extras.push(v);if(g)x.gifts.push(g);return x},{msg:(kind==="etc"&&memo?memo:xkOf(kind).label)+" "+won(amount)+(g?" · 💐 장부에도":"")+" — 아래 '나누기'를 봐 주세요",canUndo:true});
 }
 function delExtra(e){delLinked("extras",e,"x:","들어온 돈 기록을 지웠어요")}
 /* 이번 달 냈어요 ✓ (다시 누르면 취소) */
@@ -2529,8 +2538,8 @@ function clampNotes(){document.querySelectorAll(CLAMP_SEL).forEach(function(e){i
   function t(){var o=e.classList.toggle("open");e.setAttribute("aria-expanded",o?"true":"false")}
   e.addEventListener("click",t);e.addEventListener("keydown",function(k){if(k.key==="Enter"||k.key===" "){k.preventDefault();t()}})})}
 /* ✨ v1.27 열린 입력 칸 (빚 · 관리 · 지출 고치기 · 청구액 · 이 달만 금액 · 추가 상환 · 문자 칸 · 버튼 편집) · 한꺼번에 닫기 (Esc) */
-function anyForm(){return !!(S.dform||S.bform||S.sedit||S.stmt||S.act||S.pay||S.sms||S.pedit||S.incEd||S.gf||S.gimp)}
-function closeForms(){closeSheet();S.gf=null;S.gimp=null;S.incEd=false;S.dform=null;S.df=null;S.dpre=null;S.bform=null;S.bpre=null;S.sedit=null;S.stmt=null;S.act=null;S.pay=null;S.pedit=false;S.delArm=null;if(S.sms)smsReset()}
+function anyForm(){return !!(S.dform||S.bform||S.sedit||S.xedit||S.stmt||S.act||S.pay||S.sms||S.pedit||S.incEd||S.gf||S.gimp)}
+function closeForms(){closeSheet();S.gf=null;S.gimp=null;S.incEd=false;S.dform=null;S.df=null;S.dpre=null;S.bform=null;S.bpre=null;S.sedit=null;S.xedit=null;S.stmt=null;S.act=null;S.pay=null;S.pedit=false;S.delArm=null;if(S.sms)smsReset()}
 /* ✨ v1.27 포커스 단추 찾기: 둘레 칸 id · 이름(aria-label 또는 글자) · 그 칸에서 몇 번째 단추인지 */
 var FOCUS_OPEN=null,FORM_SHOWN=false;   /* 칸을 연 단추 · 지난번 그릴 때 칸이 열려 있었는지 */
 function btnKey(e){var b=e&&e.closest?e.closest("button"):null;if(!b)return null;if(b.id)return{id:b.id};var box=b.parentElement&&b.parentElement.closest("[id]");if(!box)return null;
@@ -2553,7 +2562,7 @@ function renderKeep(){
   n.focus();try{if(k.s!=null)n.setSelectionRange(k.s,k.e)}catch(e){}
 }
 /* 탭을 바꾸면 열려 있던 칸은 닫음 (적는 날짜 S.qd · 문자 칸은 그대로 — 달력 → '이 날짜로 적기') */
-function openTab(t){if(t!=="log")S.qFrom="";if(S.tab!==t){S.tab=t;S.dform=null;S.dpre=null;S.bform=null;S.bpre=null;S.pay=null;S.mng=false;S.sedit=null;S.pedit=false;S.act=null;S.incEd=false;S.pbar=-1}render();window.scrollTo(0,0)}
+function openTab(t){if(t!=="log")S.qFrom="";if(S.tab!==t){S.tab=t;S.dform=null;S.dpre=null;S.bform=null;S.bpre=null;S.pay=null;S.mng=false;S.sedit=null;S.xedit=null;S.pedit=false;S.act=null;S.incEd=false;S.pbar=-1}render();window.scrollTo(0,0)}
 function renderTabs(){
   var due=dueList().length,left=sum(onDebts().filter(function(d){return d.type!=="jeonse"}),debtLeft),sp=spentIn(thisYm());
   $("count").textContent=man(left);
@@ -3160,16 +3169,34 @@ function billForm(x){
 // === [이번 달 탭 — 들어온 돈 · 비상금] ===
 /* 들어온 돈 (알바 · 시상금 · 명절 상여) + 나누기 제안 */
 /* ✨ v1.24 들어온 돈 한 줄 (날짜 · 종류 또는 메모 · 뒤에 붙일 것) — 이번 달 '들어온 돈' · 전체기록 같이 씀 */
-function extraRow(x,tail){var k=xkOf(x.kind);return add(el("div","srow2"),[el("span","sday",md(x.day)),add(el("span","scat sbx"),[itemBadge(k,"md"),el("span","stx",x.memo||k.label)])].concat(tail))}   /* ✨ v1.47 배지 + 이름 */
+function extraRow(x,tail,onEdit){var k=xkOf(x.kind),inner=[itemBadge(k,"md"),el("span","stx",x.memo||k.label)];   /* ✨ v1.47 배지 + 이름 · v1.54 onEdit 이 있으면 이름 부분이 '고치기' 단추 */
+  var mid=onEdit?add(btn("scat sbx sbtn",null,onEdit,(x.memo||k.label)+" "+won(x.amount)+" 이름 고치기"),inner):add(el("span","scat sbx"),inner);
+  return add(el("div","srow2"),[el("span","sday",md(x.day)),mid].concat(tail))}
+/* ✨ v1.54 '직접 입력'으로 전에 적은 이름 (최근 것부터 · 겹치면 한 번 · 6개) */
+function xNames(){var out=[];S.data.extras.slice().sort(function(a,b){return a.day<b.day?1:a.day>b.day?-1:0}).forEach(function(x){var m=str(x.memo);if(x.kind==="etc"&&m&&out.indexOf(m)<0)out.push(m)});return out.slice(0,6)}
+/* ✨ v1.54 들어온 돈 이름 고치기 — 그 자리에서 (Enter 저장 · Esc 닫기 · 비우면 종류 이름으로) · 금액 · 날짜 · 장부 연결은 그대로 */
+function extraForm(x){
+  var k=xkOf(x.kind),nm=input("xename","이름 (비우면 '"+k.label+"')",x.memo||"");nm.maxLength=30;nm.setAttribute("aria-label","들어온 돈 이름");
+  function save(){var v=str(nm.value).slice(0,30);S.xedit=null;if(v===str(x.memo)){render();return}
+    op(function(d){var e=byId(d.extras,x.id);if(e)e.memo=v;return d},{msg:v?"이름을 고쳤어요 — "+v:"이름을 지웠어요 ("+k.label+"로 보여요)",canUndo:true})}
+  function cancel(){S.xedit=null;render()}
+  keysTo([nm],save,cancel);focusSoon(nm);
+  return add(el("div","srow2 xform"),[el("span","sday",md(x.day)),add(el("div","qrow xfrow"),[nm,btn("add","저장",save),btn("soft","취소",cancel)])]);
+}
 function renderExtra(f){
   var B=$("mExtra");B.textContent="";var ym=thisYm(),X=inMonth(S.data.extras,ym);
   B.appendChild(secHead(null,"들어온 돈",el("div","hint2 qsum",X.length?man(sum(X,function(x){return x.amount})):"")));
   var mi=moneyInput("xamt","알바 · 시상금 · 상여 금액"),ks=el("div","chips"),gx=giftBox("x",S.xk==="gift");   /* ✨ v1.42 💐 '경조사'면 누구에게서 · 무슨 일 */
-  pickChips(ks,iconOpts(XKINDS),function(it){return it.id===S.xk},function(it){S.xk=it.id;gx.hidden=it.id!=="gift"});
-  function go(){var v=parseWon(mi.inp.value);if(!amountOk(v))return;var gp=S.xk==="gift"?giftPick("x",gx,""):null;addExtra(v,S.xk,gp?giftMemo(gp.who,gp.ev,""):"",gp)}
-  keysTo([mi.inp,gx.who],go);
-  B.appendChild(add(el("div","qrow"),[mi,btn("add","기록",go)]));B.appendChild(ks);B.appendChild(gx);
-  X.slice().reverse().forEach(function(x){B.appendChild(extraRow(x,[el("b",null,won(x.amount)),iconBtn("rb del","x",function(){delExtra(x)},won(x.amount)+" 기록 지우기")]))});
+  /* ✨ v1.54 '기타' 칩은 여기서만 '직접 입력' (✎) — 누르면 이름 칸 · 비우면 '기타'로 저장 · 앱 안 종류는 그대로 etc (전체기록 · 엑셀 · 나누기 같음) */
+  var XOPT=XKINDS.map(function(k){return k.id==="etc"?{id:"etc",label:"직접 입력",ic:"pencil",tone:k.tone}:k});
+  var nm=input("xname","무엇으로 들어왔나요? (예: 중고거래 · 환급금)");nm.maxLength=30;nm.setAttribute("aria-label","들어온 돈 이름 (직접 입력)");
+  var NM=xNames(),rc=el("div","chips xrec");NM.forEach(function(n){rc.appendChild(btn("chip sm",n,function(){nm.value=n;nm.focus()},"이름 '"+n+"' 쓰기"))});
+  var nb=add(el("div","xnbox"),[nm,NM.length?rc:null]);nb.hidden=S.xk!=="etc";
+  pickChips(ks,iconOpts(XOPT),function(it){return it.id===S.xk},function(it){S.xk=it.id;gx.hidden=it.id!=="gift";nb.hidden=it.id!=="etc";if(it.id==="etc")focusSoon(nm)});
+  function go(){var v=parseWon(mi.inp.value);if(!amountOk(v))return;var gp=S.xk==="gift"?giftPick("x",gx,""):null,mt=S.xk==="etc"?str(nm.value).slice(0,30):"";addExtra(v,S.xk,gp?giftMemo(gp.who,gp.ev,""):mt,gp)}
+  keysTo([mi.inp,gx.who,nm],go);
+  B.appendChild(add(el("div","qrow"),[mi,btn("add","기록",go)]));B.appendChild(ks);B.appendChild(nb);B.appendChild(gx);
+  X.slice().reverse().forEach(function(x){B.appendChild(S.xedit===x.id?extraForm(x):extraRow(x,[el("b",null,won(x.amount)),iconBtn("rb del","x",function(){delExtra(x)},won(x.amount)+" 기록 지우기")],function(){S.xedit=x.id;S.delArm=null;render()}))});
   /* 나누기 제안: 모자란 돈 → 비상금 → 이자 붙는 빚 (10%는 나를 위해) */
   var tot=sum(X,function(x){return x.amount});if(!tot){B.appendChild(el("div","hint qtip","들어오면 바로 적어요 → ① 이번 달 모자란 돈 ② 비상금 ③ 이자 붙는 빚 순서로 나누는 걸 계산해 줘요."));return}
   var before=f.left-((f.varIn-f.varMin)+f.other),me=Math.round(tot*0.1/1000)*1000,rest=tot-me,P=[];   /* before: 보너스 없이 남는 돈 */
