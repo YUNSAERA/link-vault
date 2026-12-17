@@ -524,6 +524,31 @@ html.xs-on,html.xs-on body{overflow:hidden}
   /* 자세히 ▾ : 글자 자리 · 카드 높이는 그대로, 누르는 곳만 54×35 (늘린 여백을 음수 여백으로 상쇄) */
   .item>.txt>.more{padding:8px 4px 8px 6px;margin:-8px -4px -8px auto}
 }
+
+/* ===== ✨ v1.26 맨 위로 버튼 — 오른쪽 아래 고정 · 400px 넘게 내려가면 보임 (다른 칸 모양은 그대로) ===== */
+.totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:max(calc(16px + env(safe-area-inset-bottom,0px)),var(--totop-lift,0px));z-index:55;
+  width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#0F766E;color:#fff;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 6px 16px rgba(16,24,40,.18);opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .18s,transform .18s,visibility 0s .18s;-webkit-tap-highlight-color:transparent}
+.totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+@media (hover:hover){.totop:hover{background:#115E59}}
+.totop:active{transform:scale(.94)}
+/* 맨 아래까지 내려도 꼬리말 단추(🔗 · ⚙)가 버튼 밑에 깔리지 않게 페이지 아래 여백만 32px 더 */
+body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+
+/* ===== ✨ v1.27 보기 줄 (결과 수 · 필터 풀기 · 전체 보기 · 정렬) — 거르기 칩 아래 한 줄 · 고정 아님 ===== */
+.vbar{display:flex;align-items:center;gap:6px;margin:10px 0 0;min-height:32px;flex-wrap:wrap;row-gap:6px}
+.vbar .vcnt{flex:none;font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 2px}
+.vbar .vright{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none}
+.vbar .chip{flex:none;padding:0 10px}
+.vbar .chip:not(.on){background:var(--card);box-shadow:var(--card-sh)}
+.vbar .vreset{color:var(--accent2);font-weight:600}
+.vsort{position:relative;cursor:pointer;gap:3px}
+.vsort .vcaret{font-size:11px;color:var(--muted)}
+.vsort select{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;border:0;font-size:16px;cursor:pointer}
+.vsort:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.empty .ereset{display:block;margin:12px auto 0;min-height:40px;padding:0 16px}
+.vh{position:absolute;-webkit-clip-path:inset(50%);clip-path:inset(50%);white-space:nowrap;pointer-events:none}   /* 화면 읽기용 글자 ('결과') — 눈에는 안 보임 · 글자를 자르지 않는 방식 */
 </style>
 </head>
 <body>
@@ -616,6 +641,11 @@ html.xs-on,html.xs-on body{overflow:hidden}
   </section>
 
   <div class="filters" id="filters"></div>
+  <div class="vbar" id="vbar" hidden><!-- ✨ v1.27 보기 줄: 결과 수 · 필터 풀기 · 전체 보기 · 정렬 (한 줄 · 화면 상태만) -->
+    <span class="vcnt" id="vCnt" aria-live="polite"></span>
+    <button type="button" class="chip sm vreset" id="vReset" hidden>✕ 필터</button>
+    <span class="vright"><button type="button" class="chip sm vall" id="vAll" aria-pressed="false">전체 보기</button><span class="chip sm vsort" title="정렬"><span id="vSortT" aria-hidden="true">임박순</span><span class="vcaret" aria-hidden="true">▾</span><select id="vSort" aria-label="정렬"></select></span></span>
+  </div>
   <div class="list" id="list"></div>
 
   <div class="panel cfg" id="cfg">
@@ -637,7 +667,7 @@ html.xs-on,html.xs-on body{overflow:hidden}
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Cosmetic Vault v1.26</span>
+    <span class="lab"><i id="dot" class="off"></i>Cosmetic Vault v1.27</span>
     <button class="fb" id="bCopy" title="보관 현황 복사" aria-label="보관 현황 복사">🔗</button>
     <button class="fb" id="bCfg" title="설정" aria-label="설정">⚙</button>
   </footer>
@@ -680,8 +710,12 @@ var CFG={user:"",repo:"",token:""};
 /* data · theme · font · zoom 만 저장하고, 나머지는 화면 상태 */
 var S={data:{items:[]},theme:"",font:"noto",zoom:1,
   tab:"active",q:"",
-  cat:"all",     /* 종류 칩 */
-  cond:"all",    /* 기한 칩 (soon · past · nodate · sample) 또는 감상 칩 (f_again · f_ok · f_bad · f_none) */
+  cat:"all",     /* 종류 칩 — ✨ v1.27 여러 개: "all" 또는 "serum,cream" (쉼표로 이음) */
+  cond:"all",    /* 기한 칩 (soon · past · nodate · sample) 또는 감상 칩 (f_again · f_ok · f_bad · f_none) — 여러 개 (쉼표) */
+  st:"all",      /* ✨ v1.27 검색 · 전체 보기의 상태 칩 (active · stock · used, 여러 개) */
+  all:false,     /* ✨ v1.27 전체 보기 (사용 중 + 쟁여둠 + 다 쓴 것 한 목록) */
+  sort:"",       /* ✨ v1.27 정렬: "" = 기본 (기한 임박순 · 다 쓴 것 탭은 최근 다 쓴 순) · "name" · "brand" — 화면 상태만 (저장 안 함 · 앱을 다시 열면 처음으로) */
+  vk:"",keep:null,   /* ✨ v1.27 지금 보는 목록 (탭 이름 또는 "all") · 탭에서 검색/전체 보기로 잠깐 갈 때 그 탭의 필터 보관 */
   form:null,     /* null = 닫힘 · "new" = 새로 넣기 · 그 외 = 고치는 제품 id */
   f:null,        /* 넣기 칸의 칩 선택값 {cat, status, kind, pao} */
   openArm:null,  /* 같은 종류를 이미 쓰는 중일 때 '그래도 열기' 확인 중인 제품 id */
@@ -788,6 +822,7 @@ function effExp(it){
 }
 function daysOf(it){var x=effExp(it);return x.date?dleft(x.date):null}
 function isSoon(it){var d=daysOf(it);return d!==null&&d<=SOON}   /* 지난 것 포함 */
+function isNear(it){var d=daysOf(it);return d!==null&&d>=0&&d<=SOON}   /* ✨ v1.27 '⚠ 30일 안' 칩 = D-0 ~ D-30 (지난 것은 '기한 지남' 칩 · 탭 ⚠ 숫자는 지난 것 포함 그대로) */
 function isPast(it){var d=daysOf(it);return d!==null&&d<0}
 function noDate(it){return daysOf(it)===null}
 function byExp(a,b){var x=daysOf(a),y=daysOf(b);if(x===null&&y===null)return 0;if(x===null)return 1;if(y===null)return -1;return x-y}
@@ -1073,7 +1108,7 @@ function openForm(id){
   var it=id&&id!=="new"?findIt(S.data,id):null;
   S.form=it?it.id:"new";
   S.f=it?{cat:it.category,status:it.status,kind:it.kind,pao:it.pao}
-        :{cat:S.cat!=="all"?S.cat:"toner",status:S.tab==="stock"?"stock":"active",kind:"main",pao:0};
+        :{cat:oneCat()||"toner",status:S.tab==="stock"?"stock":"active",kind:"main",pao:0};
   $("fN").value=it?it.name:"";$("fB").value=it?it.brand:"";$("fQ").value=it?it.qty:1;$("fL").value=it?it.location:"";
   $("fE").value=it?it.expiry:"";$("fO").value=it?it.opened:"";$("fM").value=it?it.memo:"";
   render();
@@ -1095,7 +1130,7 @@ function locPicker(box,sel,inp,done,toggle){
 }
 function renderForm(){
   var F=$("formSect");F.hidden=!S.form;
-  var busy=!!S.form||!!S.bu||!!S.q;$("openAdd").hidden=busy||S.tab==="buy"||S.tab==="used";$("openBulk").hidden=busy||S.tab==="used";   /* '+ 여러 개'는 🛒 살 것 탭에도 (산 것 한꺼번에) */
+  var busy=!!S.form||!!S.bu||inAll();$("openAdd").hidden=busy||S.tab==="buy"||S.tab==="used";$("openBulk").hidden=busy||S.tab==="used";   /* '+ 여러 개'는 🛒 살 것 탭에도 (산 것 한꺼번에) */
   if(!S.form)return;
   var f=S.f,editing=S.form!=="new";
   F.classList.toggle("fedit",editing);
@@ -1124,7 +1159,7 @@ function saveForm(){
   if(v.status==="active"&&!v.opened&&!editing)v.opened=td;   /* 새로 '사용 중'으로 넣으면 오늘 연 걸로 */
   S.form=null;S.f=null;
   if(editing)op(function(d){var x=findIt(d,id);if(x){Object.assign(x,v);if(v.status==="used"&&!x.done)x.done=td;if(v.status==="stock"&&v.qty>x.pack)x.pack=v.qty;if(v.status!=="used")delete x.tossed}return d},{msg:"'"+name+"' 고쳤어요",canUndo:true});
-  else{S.tab=v.status;S.cat="all";S.cond="all";
+  else{S.tab=v.status;S.cat="all";S.cond="all";S.all=false;S.keep=null;
     op(function(d){if(!findIt(d,id))d.items.unshift(Object.assign({id:id,remain:"여유",done:"",pack:v.qty},v));return d},{msg:"'"+name+"' 넣었어요 → "+STATUS[v.status]})}
 }
 
@@ -1374,7 +1409,7 @@ function buSave(){
   var keys={},ids=news.map(function(x){keys[pkey(x)]=1;return x.id});
   var nb=buyList().filter(function(b){return keys[b.k]}).length;
   try{localStorage.setItem(BU_KEY,JSON.stringify({t:left,all:$("buT").value,ov:S.bu.ov,st:st,loc:$("buL").value,memo:S.bu.memo,mdate:S.bu.mdate,ids:ids,at:Date.now()}))}catch(e){}
-  S.bu=null;$("buT").value="";S.tab=st;S.cat="all";S.cond="all";if(S.q)clearSearch();
+  S.bu=null;$("buT").value="";S.tab=st;S.cat="all";S.cond="all";S.all=false;S.keep=null;if(S.q)clearSearch();
   op(function(d){d.items.forEach(function(x){if(keys[pkey(x)]&&x.buy)x.buy=""});
       d.items=news.filter(function(x){return !findIt(d,x.id)}).map(clone).concat(d.items);return d},
      {msg:"📦 "+news.length+"개 넣었어요 → "+STATUS[st]+(nb?" · 🛒 살 것 "+nb+"개 정리":"")+(nLeft?" · 남은 "+nLeft+"줄은 '+ 여러 개'에 그대로":""),canUndo:true});
@@ -1383,73 +1418,133 @@ function buSave(){
 /* =====================================================================
    12. 화면
    ===================================================================== */
-function render(){renderTabs();renderToday();renderForm();renderBulk();renderFilters();renderList()}
+function render(){syncView();renderTabs();renderToday();renderForm();renderBulk();renderFilters();renderList()}
 function clearSearch(){S.q="";$("q").value=""}
-function openTab(t){if(S.q)clearSearch();if(S.tab!==t){S.tab=t;S.cat="all";S.cond="all";S.usedN=20}render()}
+function openTab(t){if(S.q)clearSearch();S.all=false;if(S.tab!==t){S.tab=t;S.cat="all";S.cond="all";S.usedN=20}render()}
+/* ✨ v1.27 검색 · 전체 보기 = 세 상태(사용 중 · 쟁여둠 · 다 쓴 것)를 한 목록으로 (탭은 모두 꺼짐) */
+function inAll(){return !!(S.q||S.all)}
+/* ✨ v1.27 보는 목록(탭 ↔ 검색 · 전체 보기)이 바뀌면 필터 칩은 처음으로.
+   탭에서 잠깐 검색했다가 같은 탭으로 돌아오면 그 탭의 필터는 그대로 (v1.26 과 같게) · 정렬은 그대로 (앱을 다시 열면 처음으로) */
+function syncView(){
+  var k=inAll()?"all":S.tab;
+  if(S.vk&&S.vk!==k){
+    if(k==="all")S.keep={vk:S.vk,cat:S.cat,cond:S.cond};
+    var b=S.keep&&S.keep.vk===k?S.keep:null;
+    S.cat=b?b.cat:"all";S.cond=b?b.cond:"all";S.st="all";if(k!=="all")S.keep=null;
+  }
+  S.vk=k;
+}
 /* ✨ v1.26 탭 숫자: 큰 숫자 + 단위 + '⚠ 임박 수'(색 + ⚠ 글자 같이) */
 function tabNum(id,n,unit,soon){
   var e=$(id);e.className="tm";e.textContent="";e.appendChild(el("b","tn",String(n)));if(unit)e.appendChild(el("span","tu",unit));
   if(soon){var w=el("span","tw","⚠"+soon);w.title="기한 임박 "+soon+"개";e.appendChild(w)}
 }
 function renderTabs(){
-  var act=withStatus("active"),st=withStatus("stock"),buy=buyList().length,cur=S.q?"":S.tab;
+  var act=withStatus("active"),st=withStatus("stock"),buy=buyList().length,cur=inAll()?"":S.tab;
   $("count").textContent=qtySum(act)+qtySum(st);
   Object.keys(TABS).forEach(function(k){$(TABS[k]).className="tab"+(cur===k?" on":"")});
   var sa=act.filter(isSoon).length,ss=st.filter(isSoon).length;
   tabNum("mA",act.length,"",sa);tabNum("mS",qtySum(st),"개",ss);
   if(buy)tabNum("mB",buy,"개",0);else{$("mB").className="tm";$("mB").textContent="";$("mB").appendChild(el("span","tx","없음"))}
   tabNum("mU",byKey(withStatus("used")).length,"",0);   /* 다 쓴 것 = 제품 수 */
-  var h=S.q?["SEARCH","'"+S.q+"' 찾은 제품"]:TAB_HEAD[S.tab];$("kick").textContent=h[0];$("title").textContent=h[1];
+  var h=S.q?["SEARCH","'"+S.q+"' 찾은 제품"]:S.all?["ALL","전체 제품"]:TAB_HEAD[S.tab];$("kick").textContent=h[0];$("title").textContent=h[1];
   $("qClear").hidden=!S.q;
 }
-/* 오늘 챙길 것: 기한 임박(사용 중 · 쟁여둠 따로) · 다시 살 것 */
+/* 오늘 챙길 것: 기한 임박(사용 중 · 쟁여둠 따로) · 다시 살 것
+   ✨ v1.27 임박 바로가기는 '⚠ 30일 안' + '기한 지남' 칩을 함께 켬 (숫자가 탭의 ⚠ 숫자와 같은 제품) */
 function renderToday(){
   var T=$("today");T.textContent="";if(S.q){T.hidden=true;return}
   var sa=withStatus("active").filter(isSoon).length,ss=withStatus("stock").filter(isSoon).length,b=buyList().length,L=[];
-  if(sa)L.push(["⚠ 쓰는 중 기한 임박 "+sa,"warnc",function(){openTab("active");S.cond="soon";render()}]);
-  if(ss)L.push(["⚠ 쟁여둔 것 기한 임박 "+ss,"warnc",function(){openTab("stock");S.cond="soon";render()}]);
+  if(sa)L.push(["⚠ 쓰는 중 기한 임박 "+sa,"warnc",function(){openTab("active");S.cat="all";S.cond=soonSel("active");render()}]);
+  if(ss)L.push(["⚠ 쟁여둔 것 기한 임박 "+ss,"warnc",function(){openTab("stock");S.cat="all";S.cond=soonSel("stock");render()}]);
   if(b)L.push(["🛒 다시 살 것 "+b,"",function(){openTab("buy")}]);
   T.hidden=!L.length;if(!L.length)return;
   T.appendChild(el("span","lbl","오늘 챙길 것"));
   L.forEach(function(x){var c=el("button","chip "+x[1],x[0]);c.onclick=x[2];T.appendChild(c)});
 }
 function tabItems(){return withStatus(S.tab)}
-/* 칩 두 줄: ① 종류 (전체 + 있는 종류만)  ② 조건 (있는 것만, 다시 누르면 해제)
-   list = 셀 대상 (제품 또는 제품 묶음의 대표) · conds = [[key, 글자, 맞는지, 칩 모양]] */
-function filterRows(W,list,conds,minConds){
-  W.hidden=!list.length;if(!list.length)return;
-  if(S.cat!=="all"&&!list.some(function(x){return x.category===S.cat}))S.cat="all";
-  var cats=[{label:"전체 "+list.length,k:"all"}];
-  CATS.forEach(function(c){var n=list.filter(function(x){return x.category===c.id}).length;if(n)cats.push({label:c.icon+" "+c.label+" "+n,k:c.id})});
-  var r1=el("div","chips");chipRow(r1,cats,function(c){return S.cat===c.k},function(c){S.cat=c.k;render()},"sm");W.appendChild(r1);
-  var inCat=list.filter(function(x){return S.cat==="all"||x.category===S.cat}),cl=[];
-  conds.forEach(function(c){var n=inCat.filter(c[2]).length;if(n)cl.push({label:c[1]+" "+n,k:c[0],cls:c[3]||""})});
-  if(S.cond!=="all"&&!cl.some(function(c){return c.k===S.cond}))S.cond="all";
-  if(cl.length>=(minConds||1)||S.cond!=="all"){
-    var r2=el("div","chips");
-    cl.forEach(function(c){var b=el("button","chip sm"+(c.cls?" "+c.cls:"")+(S.cond===c.k?" on":""),c.label);b.onclick=function(){S.cond=S.cond===c.k?"all":c.k;render()};r2.appendChild(b)});
-    W.appendChild(r2);
-  }
-}
-/* 사용 중 · 쟁여둠: 종류 + 기한 칩 · 다 쓴 것: 종류 + 감상 칩 (제품 수 기준) */
-var COND_EXP=[["soon","⚠ "+SOON+"일 안",isSoon,"warnc"],["past","기한 지남",isPast,"dangc"],["nodate","기한 없음",noDate],["sample","🧪 샘플",function(x){return x.kind==="sample"}]];
+/* ✨ v1.27 칩 여러 개 고르기 — 같은 줄 안에서는 '또는', 줄끼리는 '그리고'
+   줄 순서: (검색 · 전체 보기면 상태) → 종류 → 기한 (다 쓴 것 탭은 감상). 칩 숫자는 위 줄에서 고른 것 안에서 셈 (v1.26 과 같은 셈법)
+   고른 값은 S.st · S.cat · S.cond 에 "all" 또는 "serum,cream" 처럼 이어 둠 — 화면 상태만 (저장 · 동기화 안 함) */
+function selOf(v){return !v||v==="all"?[]:String(v).split(",")}
+function selStr(a){return a.length?a.join(","):"all"}
+function toggleSel(v,k){var a=selOf(v),i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.push(k);return selStr(a)}
+function oneCat(){var a=selOf(S.cat);return a.length===1&&CAT_IDS.indexOf(a[0])>=0?a[0]:""}   /* 종류를 하나만 골랐으면 '+ 제품 넣기' 기본 종류로 */
+function selCount(){return selOf(S.st).length+selOf(S.cat).length+selOf(S.cond).length}
+function soonSel(st){var L=withStatus(st);return selStr([["soon",isNear],["past",isPast]].filter(function(c){return L.some(c[1])}).map(function(c){return c[0]}))}   /* '기한 임박' 바로가기: 있는 칩만 켬 */
+/* 칩 줄: [key, 글자, 맞는지, 칩 모양] */
+var ST_ROW=["active","stock","used"].map(function(s){return[s,STATUS[s],function(x){return x.status===s}]});
+var COND_EXP=[["soon","⚠ "+SOON+"일 안",isNear,"warnc"],["past","기한 지남",isPast,"dangc"],["nodate","기한 없음",noDate],["sample","🧪 샘플",function(x){return x.kind==="sample"}]];
 var COND_FEEL=[["again","🔁 또 살래요"],["ok","🙂 무난"],["bad","🙅 안 맞음"],["none","감상 없음"]].map(function(f){return["f_"+f[0],f[1],function(x){return (feelOf(pkey(x))||"none")===f[0]}]});
+/* 검색 · 전체 보기: 다 쓴 제품은 기한을 따지지 않음 (카드에도 기한이 없음) · 샘플 칩은 그대로 */
+var COND_ALL=COND_EXP.map(function(c){return c[0]==="sample"?c:[c[0],c[1],function(x){return x.status!=="used"&&c[2](x)},c[3]]});
+function viewGroups(){
+  var cats=CATS.map(function(c){return[c.id,c.icon+" "+c.label,function(x){return x.category===c.id}]});
+  if(inAll())return[{key:"st",name:"상태",rows:ST_ROW,min:2},{key:"cat",name:"종류",rows:cats,all:1},{key:"cond",name:"기한",rows:COND_ALL,min:1}];
+  return[{key:"cat",name:"종류",rows:cats,all:1},S.tab==="used"?{key:"cond",name:"감상",rows:COND_FEEL,min:2}:{key:"cond",name:"기한",rows:COND_EXP,min:1}];
+}
+/* 고른 칩대로 거르기 — 늘 새 배열 (원래 목록 · 데이터 순서는 그대로) */
+function pickOf(g){var sel=selOf(S[g.key]),fs=g.rows.filter(function(c){return sel.indexOf(c[0])>=0}).map(function(c){return c[2]});
+  return fs.length?function(x){return fs.some(function(f){return f(x)})}:null}
+function applySel(list){viewGroups().forEach(function(g){var f=pickOf(g);if(f)list=list.filter(f)});return list}
+/* 검색 · 전체 보기의 대상: 세 상태 모두 (검색어가 있으면 맞는 것만 — v1.26 검색과 같은 칸 · 초성) */
+function allBase(){if(!S.q)return S.data.items.slice();var m=matcher(S.q);
+  return S.data.items.filter(function(x){return m(x.name)||m(x.brand)||m(x.location)||m(x.memo)||m(catOf(x.category).label)})}
+/* 거르기 칩 (켜짐 = aria-pressed) · 키보드로 누르면 다시 그린 뒤에도 같은 칩에 포커스 */
+function fchip(label,cls,on,g,k,fn){
+  var b=el("button","chip sm"+(cls?" "+cls:"")+(on?" on":""),label);b.type="button";b.setAttribute("aria-pressed",on?"true":"false");b.dataset.g=g;b.dataset.k=k;
+  b.onclick=function(){var kb=document.activeElement===b;fn();render();
+    if(kb){var n=document.querySelector('#filters .chip[data-g="'+g+'"][data-k="'+k+'"]')||document.querySelector("#filters .chip");if(n)n.focus()}};
+  return b;
+}
+/* 칩 줄 그리기: 숫자가 0 인 칩은 숨김 — 단 고른 칩은 0 이 돼도 켜진 채 보여 줌 (다른 줄을 고르는 사이에 사라지지 않게 · 직접 끄거나 '✕ 필터'로 풀 때까지)
+   사용 중 · 쟁여둠: 종류 + 기한 · 다 쓴 것: 종류 + 감상 (제품 수 기준) · 검색 · 전체 보기: 상태 + 종류 + 기한 */
 function renderFilters(){
   var W=$("filters");W.textContent="";
-  if(S.q||S.tab==="buy"){W.hidden=true;return}
-  if(S.tab==="used")filterRows(W,byKey(tabItems()).map(function(G){return G.items[G.items.length-1]}),COND_FEEL,2);
-  else filterRows(W,tabItems(),COND_EXP,1);
+  if(!inAll()&&S.tab==="buy"){W.hidden=true;return}
+  var list=inAll()?allBase():S.tab==="used"?byKey(tabItems()).map(function(G){return G.items[G.items.length-1]}):tabItems();
+  W.hidden=!list.length;if(!list.length)return;
+  viewGroups().forEach(function(g){
+    var sel=selOf(S[g.key]).filter(function(k){return g.rows.some(function(c){return c[0]===k})}),cl=[];S[g.key]=selStr(sel);   /* 이 줄에 없는 값만 뺌 */
+    g.rows.forEach(function(c){var n=list.filter(c[2]).length;if(n||sel.indexOf(c[0])>=0)cl.push({k:c[0],label:c[1]+" "+n,f:c[2],cls:c[3]||""})});
+    if(g.all||cl.length>=g.min||sel.length){
+      var r=el("div","chips");r.setAttribute("role","group");r.setAttribute("aria-label",g.name+" (여러 개 고를 수 있어요)");
+      if(g.all)r.appendChild(fchip("전체 "+list.length,"",!sel.length,g.key,"all",function(){S[g.key]="all"}));
+      cl.forEach(function(c){r.appendChild(fchip(c.label,c.cls,sel.indexOf(c.k)>=0,g.key,c.k,function(){S[g.key]=toggleSel(S[g.key],c.k)}))});
+      W.appendChild(r);
+    }
+    var fs=cl.filter(function(c){return sel.indexOf(c.k)>=0});
+    if(fs.length)list=list.filter(function(x){return fs.some(function(c){return c.f(x)})});
+  });
 }
+/* ✨ v1.27 정렬 — 거른 목록의 복사본만 정렬 (S.data.items 순서 · 저장 데이터는 그대로) · 값이 같으면 원래 순서
+   제품명 · 브랜드는 가나다 (숫자는 2 < 10) · 빈 브랜드 · 기한 없음은 맨 뒤 */
+var COLL=null;try{COLL=new Intl.Collator("ko",{numeric:true,sensitivity:"base"})}catch(e){}
+function cmpTxt(a,b){a=String(a||"").trim();b=String(b||"").trim();if(!a||!b)return (a?0:1)-(b?0:1);return COLL?COLL.compare(a,b):(a<b?-1:a>b?1:0)}
+var SORTS={name:["제품명순",function(a,b){return cmpTxt(a.name,b.name)||cmpTxt(a.brand,b.brand)}],
+           brand:["브랜드순",function(a,b){return cmpTxt(a.brand,b.brand)||cmpTxt(a.name,b.name)}]};
+var RANK={active:0,stock:1,used:2};
+function byDone(a,b){return a.done<b.done?1:a.done>b.done?-1:0}   /* 다 쓴 날 최근 먼저 (v1.26 그대로) */
+function sortedBy(list,cmp){return list.map(function(x,i){return[x,i]}).sort(function(p,q){return cmp(p[0],q[0])||p[1]-q[1]}).map(function(p){return p[0]})}
+/* 정렬 고르기: [값, 고르는 칸 글자, 칩에 보이는 짧은 글자] */
+function sortOpts(){var u=!inAll()&&S.tab==="used";
+  return[["",u?"최근 다 쓴 순":"기한 임박순",u?"최근순":"임박순"],["name","제품명순 (가나다)","제품명순"],["brand","브랜드순 (가나다)","브랜드순"]]}
+/* ✨ v1.27 보기 줄: 결과 수 · 필터 풀기 · 전체 보기 · 정렬 (거르기 칩 아래 한 줄 · 고정 아님) */
+function renderBar(n,show){
+  var B=$("vbar");B.hidden=!show;if(!show)return;
+  var c=$("vCnt");if(c.dataset.n!==String(n)){c.dataset.n=String(n);c.textContent="";c.appendChild(el("span","vh","결과 "));c.appendChild(document.createTextNode(n+"개"))}
+  var k=selCount(),R=$("vReset");R.hidden=!k;if(k){R.textContent="✕ 필터 "+k;R.setAttribute("aria-label","고른 필터 "+k+"개 모두 풀기")}
+  var A=$("vAll");A.hidden=!!S.q;A.classList.toggle("on",!!S.all);A.setAttribute("aria-pressed",S.all?"true":"false");
+  var o=sortOpts(),sel=$("vSort"),key=o[0][1],cur=o.filter(function(x){return x[0]===S.sort})[0]||o[0];
+  if(sel.dataset.k!==key){sel.textContent="";o.forEach(function(x){var ob=el("option",null,x[1]);ob.value=x[0];sel.appendChild(ob)});sel.dataset.k=key}
+  if(sel.value!==cur[0])sel.value=cur[0];
+  $("vSortT").textContent=cur[2];
+}
+function resetFilters(){S.st="all";S.cat="all";S.cond="all"}
 
 function renderList(){
   var L=$("list");L.textContent="";L.className="list two";
-  if(S.q){
-    var m=matcher(S.q),hits=S.data.items.filter(function(x){return m(x.name)||m(x.brand)||m(x.location)||m(x.memo)||m(catOf(x.category).label)});
-    var rank={active:0,stock:1,used:2};hits.sort(function(a,b){return (rank[a.status]-rank[b.status])||byExp(a,b)});
-    if(!hits.length){L.appendChild(el("div","empty","찾는 제품이 없어요"));return}
-    hits.forEach(function(it){L.appendChild(card(it,true))});return;
-  }
-  if(S.tab==="buy"){
+  if(!inAll()&&S.tab==="buy"){renderBar(0,false);
     var B=buyList(),Lk=likedList();
     if(!B.length)L.appendChild(el("div","empty","살 게 없어요. 다 쓴 제품에서 '🛒 재구매 O'를 누르면 여기에 담겨요"));
     B.forEach(function(b){L.appendChild(buyCard(b))});
@@ -1457,17 +1552,22 @@ function renderList(){
     if(Lk.length){L.appendChild(el("div","sublabel","🔁 또 살래요로 표시한 제품 "+Lk.length));Lk.forEach(function(b){b.liked=true;L.appendChild(buyCard(b))})}
     return;
   }
-  var cond=COND_EXP.concat(COND_FEEL).filter(function(c){return c[0]===S.cond})[0];
-  var rows=tabItems().filter(function(x){return (S.cat==="all"||x.category===S.cat)&&(!cond||cond[2](x))});
-  if(S.tab==="used")rows.sort(function(a,b){return a.done<b.done?1:a.done>b.done?-1:0});else rows.sort(byExp);
-  if(!rows.length){L.appendChild(el("div","empty",{active:"사용 중인 제품이 없어요. 쟁여둔 걸 '🔓 오늘 개봉'하거나 '+ 제품 넣기'로 넣어 보세요",stock:"쟁여둔 제품이 없어요",used:"아직 다 쓴 제품이 없어요"}[S.tab]));return}
-  if(S.tab==="used"){   /* 같은 제품은 카드 하나로 (가장 최근 기록 + 몇 번 다 썼는지) */
-    var gs=byKey(rows);
+  var g=inAll(),base=g?allBase():tabItems(),s=SORTS[S.sort],gs=null,
+      rows=sortedBy(applySel(base),g?(s?function(a,b){return s[1](a,b)||RANK[a.status]-RANK[b.status]}:function(a,b){return (RANK[a.status]-RANK[b.status])||byExp(a,b)})
+                                     :S.tab==="used"?byDone:(s?s[1]:byExp));
+  if(!g&&S.tab==="used"){gs=byKey(rows);if(s)gs=sortedBy(gs,function(G1,G2){return s[1](G1.items[0],G2.items[0])})}   /* 같은 제품은 카드 하나 (가장 최근 기록) */
+  renderBar(gs?gs.length:rows.length,S.data.items.length>0);
+  if(!rows.length){
+    if(base.length&&selCount()){var e=el("div","empty","조건에 맞는 제품이 없어요"),rb=el("button","soft ereset","✕ 필터 풀기");rb.type="button";
+      rb.onclick=function(){resetFilters();render()};e.appendChild(rb);L.appendChild(e);return}
+    L.appendChild(el("div","empty",g?(S.q?"찾는 제품이 없어요":"아직 넣은 제품이 없어요"):{active:"사용 중인 제품이 없어요. 쟁여둔 걸 '🔓 오늘 개봉'하거나 '+ 제품 넣기'로 넣어 보세요",stock:"쟁여둔 제품이 없어요",used:"아직 다 쓴 제품이 없어요"}[S.tab]));return;
+  }
+  if(gs){
     gs.slice(0,S.usedN).forEach(function(G){L.appendChild(card(G.items[0],false,G.items.map(function(x){return x.id})))});
-    if(gs.length>S.usedN){var mb=el("button","soft morebtn","이전 기록 "+(gs.length-S.usedN)+"개 더 보기");mb.onclick=function(){S.usedN+=20;render()};L.appendChild(mb)}
+    if(gs.length>S.usedN){var mb=el("button","soft morebtn",(s?"나머지 ":"이전 기록 ")+(gs.length-S.usedN)+"개 더 보기");mb.onclick=function(){S.usedN+=20;render()};L.appendChild(mb)}
     return;
   }
-  rows.forEach(function(it){L.appendChild(card(it,false))});
+  rows.forEach(function(it){L.appendChild(card(it,g))});
 }
 /* 기한 자세히: 유통기한 · 개봉 후 사용기한을 둘 다 보여줌 (위 줄은 둘 중 빠른 날) */
 function dateDetail(it){
@@ -1621,6 +1721,10 @@ function doRestore(){var d=S.bkData;S.bkArm=false;S.bkData=null;$("bkRestore").t
 Object.keys(TABS).forEach(function(k){$(TABS[k]).onclick=function(){openTab(k)}});
 $("q").oninput=function(){S.q=this.value.trim();render()};
 $("qClear").onclick=function(){clearSearch();render();$("q").focus()};
+/* ✨ v1.27 보기 줄: 전체 보기 (다시 누르면 보던 탭) · 필터 모두 풀기 · 정렬 (화면 상태만 · 데이터 · 저장은 그대로) */
+$("vAll").onclick=function(){S.all=!S.all;render()};
+$("vReset").onclick=function(){var kb=document.activeElement===this;resetFilters();render();if(kb){var f=document.querySelector("#filters .chip")||$("vSort");if(f)f.focus()}};
+$("vSort").onchange=function(){S.sort=this.value;render()};
 $("openAdd").onclick=function(){openForm("new")};
 $("openBulk").onclick=openBulk;
 $("buSave").onclick=buSave;
@@ -1671,6 +1775,42 @@ window.addEventListener("storage",function(e){
   var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){a.addEventListener("blur",function(){render()},{once:true});return}
   render();
 });
+
+/* =====================================================================
+   14-1. ✨ 맨 위로 버튼 (v1.26)
+   이 앱은 문서(창) 전체가 스크롤돼요 — 목록 칸에 따로 스크롤 없음 · 네 탭 모두 같은 스크롤 · 탭을 바꿔도 위치는 그대로(짧은 탭이면 그 끝)
+   - 400px 넘게 내려가면 오른쪽 아래에 나타나고, 누르면 부드럽게 맨 위로 (움직임 줄이기 설정이면 바로)
+   - 넣기 칸 · 여러 개 넣기 칸이 열려 있으면 숨김 (그 칸의 넣기 · 닫기 단추와 안 겹치게)
+   - 아래 알림(실행 취소)이 뜨면 그 위로 올라감 · 데이터 · 저장 · 동기화는 건드리지 않음
+   ===================================================================== */
+(function(){
+  var b=el("button","totop");b.type="button";b.id="toTop";b.title="맨 위로";b.setAttribute("aria-label","맨 위로");
+  b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(b);
+  var root=document.scrollingElement||document.documentElement,on=false,raf=0,hold=false,until=0;
+  /* 목록을 실제로 스크롤하는 곳: 목록 위쪽에 스크롤 칸이 생기면 그 칸, 아니면 문서 */
+  function box(){for(var n=$("list").parentElement;n&&n!==document.body;n=n.parentElement){var o=getComputedStyle(n).overflowY;if((o==="auto"||o==="scroll")&&n.scrollHeight>n.clientHeight+1)return n}return root}
+  function upd(){
+    raf=0;var y=box().scrollTop;
+    if(hold&&y<=0){hold=false;until=Date.now()+600;setTimeout(later,650)}   /* 누른 뒤 맨 위에 닿고도 잠깐 남겨 둠 — 빠르게 여러 번 눌러도 밑의 카드 단추가 눌리지 않게 */
+    var show=(y>400||hold||Date.now()<until)&&$("formSect").hidden&&$("buSect").hidden;
+    if(show!==on){on=show;b.classList.toggle("on",show)}
+    var m=$("msg"),lift=0;
+    if(m.firstChild){var r=m.getBoundingClientRect(),q=b.getBoundingClientRect();if(r.height&&r.right>q.left-8&&r.left<q.right+8)lift=Math.ceil(innerHeight-r.top+10)}
+    b.style.setProperty("--totop-lift",lift+"px");
+  }
+  function later(){if(!raf)raf=requestAnimationFrame(upd)}
+  document.addEventListener("scroll",later,{capture:true,passive:true});window.addEventListener("resize",later);document.addEventListener("click",later,true);
+  if(window.MutationObserver)new MutationObserver(later).observe($("msg"),{childList:true});
+  b.onclick=function(){
+    var s=box(),t=s===root?window:s,quick=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    hold=true;setTimeout(function(){hold=false;later()},3000);
+    try{t.scrollTo({top:0,behavior:quick?"auto":"smooth"})}catch(e){s.scrollTop=0}
+    later();
+    var tab=document.querySelector(".tab.on");if(tab&&document.activeElement===b)try{tab.focus({preventScroll:true})}catch(e){}
+  };
+  upd();
+})();
 
 /* =====================================================================
    다섯 앱 공통 — 화면 설정 함께 쓰기 · 앱 바 숫자 · 앱 바 가운데 맞추기 · 🔎 다섯 앱 검색 · 🔌 연결 점검
