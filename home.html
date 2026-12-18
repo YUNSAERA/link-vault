@@ -129,6 +129,29 @@ html.xs-on,html.xs-on body{overflow:hidden}
 .vcrow.warn .vcs{color:var(--warn,#b45309)}
 .vcrow.bad .vcs{color:var(--danger,#dc2626)}
 .vcrow.bad .vcn small,.vcrow.warn .vcn small{color:var(--sub,#5c5c66)}
+/* ===== ✨ 2차: 연결할 때 묻는 창 · 보관본 칸 · 이 기기 저장 안 됨 띠 (여섯 앱 공통) ===== */
+.vk .xsbox{max-width:460px}
+.vk .xshd b{flex:1;font-size:16px}
+.vkres{padding:6px 14px 16px}
+.vknote{margin:8px 2px 10px;font-size:14px;line-height:1.6;color:var(--sub,#5c5c66)}
+.vksum{display:flex;flex-direction:column;gap:4px;margin:0 0 6px;padding:12px 14px;border-radius:14px;background:var(--field,#f4f4f5);font-size:13.5px;font-weight:600;line-height:1.5;color:var(--ink,#18181b)}
+.vkbtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;margin-top:8px;padding:12px 14px;border:0;border-radius:14px;background:var(--field,#f4f4f5);color:var(--ink,#18181b);font:inherit;text-align:left;cursor:pointer}
+.vkbtn b{font-size:15px;font-weight:700}
+.vkbtn small{font-size:12.5px;line-height:1.45;color:var(--sub,#5c5c66)}
+.vkbtn.pri{background:var(--accent,#0f766e);color:var(--onacc,#fff)}
+.vkbtn.pri small{color:inherit;opacity:.9}
+:root[data-theme="dark"] .vkbtn.pri{color:var(--onacc,#0b1110)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vkbtn.pri{color:var(--onacc,#0b1110)}}
+.vkkeep{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--soft,rgba(15,118,110,.09));color:var(--ink,#18181b);font-size:14px;line-height:1.5}
+.vkkeep>b{display:block;font-weight:700}
+.vkkx{margin-top:2px;font-size:12.5px;color:var(--sub,#5c5c66)}
+.vkka{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vkka>button{border:0;border-radius:999px;padding:8px 13px;min-height:36px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:var(--card,#fff);color:var(--ink,#18181b)}
+.vkka>button.pri{background:var(--accent,#0f766e);color:var(--onacc,#fff)}
+:root[data-theme="dark"] .vkka>button.pri{color:var(--onacc,#0b1110)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vkka>button.pri{color:var(--onacc,#0b1110)}}
+.lswarn{margin:0 auto 14px;padding:12px 16px;border-radius:18px;background:var(--danger-soft,rgba(220,38,38,.1));color:var(--danger,#dc2626);font-size:13.5px;font-weight:600;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.lswarn[hidden]{display:none}
 @media (max-width:420px){.appnav a{padding:7px 11px;font-size:13px}.appnav .l{display:none}.appnav .s{display:inline}}
 
 /* ===== 머리글 ===== */
@@ -287,8 +310,20 @@ html.xs-on,html.xs-on body{overflow:hidden}
 .ocard .osel{flex:1 1 100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--sub)}
 .coslist{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--soft)}
 .coslist .clbl{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em}
-.cosrow{display:flex;justify-content:space-between;gap:8px;border:0;background:none;text-align:left;padding:4px 0;font-size:14px;color:var(--ink);cursor:pointer}
-.cosrow::after{content:"›";color:var(--muted);font-size:16px;line-height:1}
+/* ✨ v11.17 목록 머리: 왼쪽 이름표 · 오른쪽 'N종 · 총 N개' */
+.coslist .clhd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.coslist .clsum{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* ✨ v11.17 한 줄: 왼쪽 제품명(길면 왼쪽 칸 안에서만 줄바꿈) + 작은 기한 · 오른쪽 상태 · 수량 한 덩어리(줄바꿈 없음) · › */
+.cosrow{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:6px 0;font-size:14px;color:var(--ink);cursor:pointer}
+.cosrow .cl{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cosrow .cn{line-height:1.35;overflow-wrap:anywhere}
+.cosrow .ce{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cosrow .cr{flex:0 0 auto;display:flex;align-items:baseline;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cosrow .cs{font-size:12.5px;color:var(--muted)}
+.cosrow .cq{font-size:14px;font-weight:600;min-width:2.7em;text-align:right}
+.cosrow::after{content:"›";flex:none;color:var(--muted);font-size:16px;line-height:1}
+.coslist .clmore{align-self:flex-start;border:0;background:none;padding:8px 2px 2px;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer}
+.coslist .clmore:hover{color:var(--accent2)}
 .cosrow:hover{color:var(--accent)}
 .ocard .osel select{flex:1 1 200px;min-width:0;background:var(--item);padding:9px 12px;font-size:14px}
 
@@ -566,7 +601,7 @@ select.msel{width:auto;height:30px;padding:0 10px;border-radius:999px;border:0;b
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Home Vault v11.16</span>
+    <span class="lab"><i id="dot" class="off"></i>Home Vault v11.19</span>
     <button class="fb" id="bCopy" title="목록 복사" aria-label="목록 복사">🔗</button>
     <button class="fb" id="bCfg" title="설정" aria-label="설정">⚙</button>
   </footer>
@@ -721,11 +756,11 @@ function cleanTok(t){t=String(t||"");var m=t.match(/(github_pat_|ghp_|gho_|ghu_|
 function cleanName(t){return String(t||"").replace(/[^A-Za-z0-9._-]/g,"")}
 S.data=normAll(seed());
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.data)S.data=normAll(p.data);if(p&&p.theme)S.theme=p.theme;if(p&&p.font)S.font=p.font;if(p&&p.zoom)S.zoom=p.zoom}}catch(e){}
-try{var c=localStorage.getItem(CKEY);if(c){var q0=JSON.parse(c);if(q0)CFG={user:q0.user||"",repo:q0.repo||"",token:q0.token||""}}}catch(e){}
+try{var c=localStorage.getItem(CKEY);if(c){var q0=JSON.parse(c);if(q0)CFG={user:q0.user||"",repo:q0.repo||"",token:q0.token||"",at:+q0.at||0}}}catch(e){}
 CFG.token=cleanTok(CFG.token);CFG.user=cleanName(CFG.user);CFG.repo=cleanName(CFG.repo);
 uiLoad();   /* 다섯 앱 공통 화면 설정이 있으면 그걸로 */
 if(S.theme)document.documentElement.setAttribute("data-theme",S.theme);
-function save(){try{localStorage.setItem(KEY,JSON.stringify({data:S.data,theme:S.theme,font:S.font,zoom:S.zoom}))}catch(e){}}
+function save(){var ok=true;try{localStorage.setItem(KEY,JSON.stringify({data:S.data,theme:S.theme,font:S.font,zoom:S.zoom}))}catch(e){ok=false}vsSaveOk(ok)}   /* ✨ v11.19 저장이 안 되면 위에 띠 */
 function saveCfg(){try{localStorage.setItem(CKEY,JSON.stringify(CFG))}catch(e){}}
 
 /* =====================================================================
@@ -800,6 +835,8 @@ function pull(){
   setDot("busy");
   chain=chain.then(function(){return Promise.all(FILE_IDS.map(getFile))}).then(function(g){   /* 파일 4개 */
     if(vsHold(null)){setDot("");return}   /* 저장 못 한 변경이 있으면 덮어쓰지 않고 합쳐서 올림 */
+    var any=false,R=clone(S.data);g.forEach(function(x){if(x.d){Object.assign(R,x.d);any=true}});   /* ✨ v11.19 받아온 걸 덮으면 이렇게 됨 */
+    if(vsGate(any?normAll(R):null)){setDot("");return}   /* ✨ v11.19 덮기 전에 비교 */
     var ch=false;
     g.forEach(function(x){if(x.d){Object.assign(S.data,x.d);ch=true}});
     if(ch){S.data=normAll(S.data);save();render()}
@@ -855,10 +892,11 @@ function op(fn,o){
   if(!o.undo){var P=diffPatch(before,S.data);LAST_UNDO=P.length?{fn:patchFn(P),at:Date.now()}:null}
   save();render();
   if(o.msg)say(o.msg,!!o.canUndo&&!o.undo);
-  if(!synced())return;
+  if(!synced()){vsOff(before);return}   /* ✨ v11.19 연결 없이 바뀜 → 다음 연결 때 비교 */
+  var t=vsQ(fn,before);if(!t){vsOff(before);return}   /* ✨ v11.19 올리기 시작 표시 · 비교 전 · 물어보는 중 · 취소면 이 기기에만 */
   setDot("busy");
-  chain=chain.then(function(){return remoteApply(fn)}).then(function(d){if(vsHold(fn)){setDot("");return}S.data=d;save();render();setDot("")})   /* 저장 못 한 변경 → 합쳐 올리기부터 */
-    .catch(function(e){vsFail(fn,e,before);setDot("err");say(errText(e))});   /* 실패하면 바꾸기 전 모습을 기억 */
+  chain=chain.then(function(){return remoteApply(fn)}).then(function(d){if(vsHold(fn,t)){setDot("");return}S.data=d;save();render();setDot("")})   /* 저장 못 한 변경 → 합쳐 올리기부터 */
+    .catch(function(e){vsFail(fn,e,before,t);setDot("err");say(errText(e))});   /* 실패하면 바꾸기 전 모습을 기억 */
 }
 
 /* =====================================================================
@@ -1034,10 +1072,30 @@ var COS_ICON={toner:"💧",serum:"✨",cream:"🧴",mask:"🎭",sun:"☀️",cle
 function cosItems(d){return (d&&Array.isArray(d.items)?d.items:[]).filter(function(x){return x&&x.name&&x.status!=="used"})}   /* 다 쓴 것은 빼고 */
 function loadCosLocal(){var d=nbRead("cosmeticvault:v1");if(d)COS=cosItems(d)}
 /* 서랍 펼친 곳에 보이는 화장품 목록 — 누르면 Cosmetic Vault 에서 그 제품 검색 */
-function cosText(x){return x.name+" · "+(x.status==="active"?"사용 중":"쟁여둠")+(x.qty>1?" "+x.qty+(x.category==="mask"?"장":"개"):"")}
-function cosListEl(L){
-  var cl=el("div","coslist");cl.appendChild(el("div","clbl","🧴 Cosmetic Vault"));
-  L.forEach(function(x){var r=el("button","cosrow",cosText(x));r.onclick=function(){location.href="cosmetic.html?q="+encodeURIComponent(x.name)};cl.appendChild(r)});
+/* ✨ v11.17 화장품 한 개: 수량(없으면 1) · 실제 기한(Cosmetic Vault 와 같은 기준 — 쟁여둔 건 유통기한, 쓰는 중은 개봉 후 기한과 빠른 날) */
+function cosQ(x){return Math.max(1,parseInt(x.qty,10)||1)}
+function cosQty(L){return L.reduce(function(a,x){return a+cosQ(x)},0)}
+function cosExp(x){var d=nbCosDays(x);if(d===null)return "";var t=new Date();return nbIso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+d))}
+function cosShort(iso){var p=iso.split("-");return p[0].slice(2)+"."+(+p[1])+"."+(+p[2])}
+/* 기한 빠른 순 (기한 없으면 뒤 · 같으면 원래 순서) — 늘 복사본만 정렬 */
+function cosSorted(L){return L.map(function(x,i){return[x,i,cosExp(x)]}).sort(function(a,b){return (a[2]?0:1)-(b[2]?0:1)||(a[2]<b[2]?-1:a[2]>b[2]?1:0)||a[1]-b[1]}).map(function(p){return p[0]})}
+function cosRowEl(x){
+  var r=el("button","cosrow"),l=el("span","cl"),rt=el("span","cr"),e=cosExp(x);r.type="button";
+  var sp=function(){return document.createTextNode(" ")};   /* 칸 사이 빈칸 글자: 화면 배치엔 영향 없고, 화면 읽기 · 복사할 때 띄어 읽힘 */
+  l.appendChild(el("span","cn",x.name));if(e){l.appendChild(sp());l.appendChild(el("span","ce","~"+cosShort(e)))}
+  rt.appendChild(el("span","cs",x.status==="active"?"사용 중":"쟁여둠"));rt.appendChild(sp());rt.appendChild(el("b","cq",cosQ(x)+(x.category==="mask"?"장":"개")));
+  r.appendChild(l);r.appendChild(sp());r.appendChild(rt);r.onclick=function(){location.href="cosmetic.html?q="+encodeURIComponent(x.name)};
+  return r;
+}
+/* ✨ v11.17 6개 넘으면 기한 빠른 5개만 먼저 + 'N개 전체 보기' (펼침은 화면 상태만 · 다시 열면 접힘) */
+var COS_FIRST=5;
+function cosListEl(L,bid){
+  if(!S.cx)S.cx={};
+  var cl=el("div","coslist"),hd=el("div","clhd"),all=cosSorted(L),many=all.length>COS_FIRST+1,open=!many||!!S.cx[bid];
+  hd.appendChild(el("span","clbl","🧴 Cosmetic Vault"));hd.appendChild(el("span","clsum",L.length+"종 · 총 "+cosQty(L)+"개"));cl.appendChild(hd);
+  (open?all:all.slice(0,COS_FIRST)).forEach(function(x){cl.appendChild(cosRowEl(x))});
+  if(many){var mb=el("button","clmore",open?"접기 ▴":all.length+"개 전체 보기 ▾");mb.type="button";mb.dataset.k="cx-"+bid;   /* data-k: 다시 그려도 포커스 그대로 */
+    mb.setAttribute("aria-expanded",open?"true":"false");mb.onclick=function(){S.cx[bid]=!open;render()};cl.appendChild(mb)}
   return cl;
 }
 async function fetchCos(){
@@ -1052,11 +1110,11 @@ async function fetchCos(){
 /* 현황 한 줄 + 보기 칩 (빈 서랍 · 📍 밖에 나와 있음 · 🔎 찾는 중 — 하나만 켜짐) */
 function renderRoomsTool(){
   var T=$("roomsTool");T.textContent="";
-  var boxes=0,empty=0,items=0;eachBox(S.data,function(b){boxes++;items+=b.items.length;if(!b.items.length)empty++});
+  var boxes=0,empty=0,items=0,cosN=0;eachBox(S.data,function(b,z){var c=cosAt(z,b).length;boxes++;items+=b.items.length;cosN+=c;if(!b.items.length&&!c)empty++});   /* ✨ v11.17 화장품이 든 서랍은 빈 칸 아님 */
   if(!empty&&S.emptyOnly)S.emptyOnly=false;
   var outN=outItems().length,lostN=S.data.lost.length;
   if(!outN&&S.outOnly)S.outOnly=false;if(!lostN&&S.lostOnly)S.lostOnly=false;
-  var sm=el("span","sum");sm.innerHTML="서랍 <b>"+boxes+"</b>칸 · 빈 칸 <b>"+empty+"</b> · 물건 <b>"+items+"</b>개";T.appendChild(sm);
+  var sm=el("span","sum");sm.innerHTML="서랍 <b>"+boxes+"</b>칸 · 빈 칸 <b>"+empty+"</b> · 물건 <b>"+items+"</b>개"+(cosN?" · 화장품 <b>"+cosN+"</b>":"");T.appendChild(sm);
   /* 보기 칩: 하나만 켜짐 (다시 누르면 꺼짐) */
   var cw=el("div","rchips");
   function mk(label,key){var on=S[key],c=el("button","chip sm"+(on?" on":""),(on?"✓ ":"")+label);c.onclick=function(){setRoomView(on?null:key);S.lfound=null;render()};cw.appendChild(c)}
@@ -1077,7 +1135,7 @@ function renderRooms(){
   if(S.emptyOnly){
     /* 빈 서랍이 있는 구역만, 빈 서랍만 펼쳐서 보여줌 */
     S.data.zones.forEach(function(z){
-      var em=z.boxes.filter(function(b){return !b.items.length});if(!em.length)return;
+      var em=z.boxes.filter(function(b){return !b.items.length&&!cosAt(z,b).length});if(!em.length)return;
       var zn=el("div","zone open efilter"),h=el("button","zh");
       h.appendChild(el("span","zn",z.name));h.appendChild(el("small",null,"빈 칸 "+em.length+" / "+z.boxes.length));
       zn.appendChild(h);var body=el("div","zbody");em.forEach(function(b){body.appendChild(boxEl(z,b))});zn.appendChild(body);R.appendChild(zn);
@@ -1085,11 +1143,11 @@ function renderRooms(){
     return;
   }
   S.data.zones.forEach(function(z){
-    var open=!!S.oz[z.id],n=0;z.boxes.forEach(function(b){n+=b.items.length});
+    var open=!!S.oz[z.id],n=0,cn=0;z.boxes.forEach(function(b){var c=cosAt(z,b).length;n+=b.items.length+c;cn+=c});   /* ✨ v11.17 화장품 포함 · v11.19 화장품이 있으면 'N종' (서랍 뱃지와 같은 규칙) */
     var zn=el("div","zone"+(open?" open":"")),h=el("button","zh");
     h.setAttribute("aria-expanded",open?"true":"false");
     h.appendChild(el("span","zn",z.name));
-    h.appendChild(el("small",null,z.boxes.length+"칸 · "+n+"개"));
+    h.appendChild(el("small",null,z.boxes.length+"칸 · "+n+(cn?"종":"개")));
     h.appendChild(el("span","chev",open?"▾":"▸"));
     h.onclick=function(){S.oz[z.id]=!S.oz[z.id];render()};
     zn.appendChild(h);
@@ -1118,9 +1176,9 @@ function boxEl(z,b){
   m.appendChild(el("div","n",b.name));
   var tl0=lastTidy(b);  /* 머리 줄에 마지막 정리 */
   var pv=b.items.slice(0,4).map(function(i){return i.name}).join(", ")+(b.items.length>4?" 외 "+(b.items.length-4):"");
-  var cz=cosAt(z,b);   /* 이 서랍의 화장품 */
-  m.appendChild(el("div","p",(pv||"비어 있음")+(cz.length?" · 🧴 "+cz.length:"")+(tl0?" · 🧹 "+agoDay(tl0):"")));
-  bh.appendChild(m);bh.appendChild(el("span","c"+(b.items.length?"":" zero"),b.items.length+"개"));
+  var cz=cosAt(z,b),tot=b.items.length+cz.length;   /* 이 서랍의 화장품 — ✨ v11.17 화장품이 있으면 '직접 등록 N · 화장품 M' · 뱃지 — ✨ v11.18 화장품이 든 서랍은 'N+M종' (없으면 그대로 'N개') · 둘 다 0일 때만 비어 있음 */
+  m.appendChild(el("div","p",(cz.length?"직접 등록 "+b.items.length+" · 화장품 "+cz.length:(pv||"비어 있음"))+(tl0?" · 🧹 "+agoDay(tl0):"")));
+  bh.appendChild(m);bh.appendChild(el("span","c"+(tot?"":" zero"),(cz.length?tot+"종":tot+"개")));
   bh.onclick=function(){S.ob[b.id]=!S.ob[b.id];S.last=b.id;render()};
   box.appendChild(bh);
   if(open){
@@ -1148,7 +1206,7 @@ function boxEl(z,b){
       var mv=el("button","mv"+(S.imove===it.id?" on":""),"↪");mv.setAttribute("aria-label",it.name+" 다른 서랍으로");
       mv.onclick=function(){S.imove=S.imove===it.id?null:it.id;render()};
       var x=el("button","rb del","✕");x.setAttribute("aria-label",it.name+" 빼기");
-      x.onclick=function(){op(function(d){var bx=findBox(d,b.id);if(bx)bx.items=bx.items.filter(function(i){return i.id!==it.id});return d},{msg:"'"+it.name+"' 뺐어요",canUndo:true})};  /* 실행 취소 */
+      x.onclick=function(){holdTaps();op(function(d){var bx=findBox(d,b.id);if(bx)bx.items=bx.items.filter(function(i){return i.id!==it.id});return d},{msg:"'"+it.name+"' 뺐어요",canUndo:true})};   /* ✨ v11.18 연타 안전 */  /* 실행 취소 */
       r.appendChild(mv);r.appendChild(x);bb.appendChild(r);
       /* 서랍 밖에 나와 있으면 한 줄 더 */
       if(it.out&&it.out.where){var ol=el("div","oline");ol.appendChild(el("span",null,outText(it)));
@@ -1161,7 +1219,7 @@ function boxEl(z,b){
         bb.appendChild(mr);
       }
     });
-    if(cz.length)bb.appendChild(cosListEl(cz));   /* 🧴 이 서랍에 둔 화장품 */
+    if(cz.length)bb.appendChild(cosListEl(cz,b.id));   /* 🧴 이 서랍에 둔 화장품 */
     /* 쉼표로 여러 개 한 번에 (여권, 통장, 보조배터리) */
     bb.appendChild(inputRow("ai-"+b.id,"+ 물건 (쉼표로 여러 개)","추가",function(v){addItems(b.id,v)}));
     var ac=el("div","acts"),lb=el("label","pb","📷 사진"),fi=el("input");
@@ -1170,7 +1228,7 @@ function boxEl(z,b){
     var rn=el("input");rn.dataset.k="rn-"+b.id;rn.value=b.name;rn.setAttribute("aria-label","서랍 이름");
     var rb=el("button","sub","이름 저장");rb.onclick=function(){var v=rn.value.trim();if(v)op(function(d){var bx=findBox(d,b.id);if(bx)bx.name=v;return d})};
     var db=el("button","danger"+(S.del===b.id?" confirm":""),S.del===b.id?"정말 삭제?":"삭제");
-    db.onclick=function(){if(S.del!==b.id){S.del=b.id;render();return}S.del=null;op(function(d){d.zones.forEach(function(zz){zz.boxes=zz.boxes.filter(function(x){return x.id!==b.id})});return d})};
+    db.onclick=function(){if(S.del!==b.id){S.del=b.id;armNow("del");render();return}if(!armReady("del"))return;S.del=null;op(function(d){d.zones.forEach(function(zz){zz.boxes=zz.boxes.filter(function(x){return x.id!==b.id})});return d},{msg:"'"+b.name+"' 서랍을 지웠어요",canUndo:true})};   /* ✨ v11.18 0.6초 · 실행 취소 */
     /* 🧹 정리 완료 → Clean Quest 경험치 */
     var td=el("button","tidy","🧹 정리 완료");td.onclick=function(){tidyBox(b)};
     ac.appendChild(rn);ac.appendChild(td);ac.appendChild(rb);ac.appendChild(db);
@@ -1229,12 +1287,32 @@ function itemEditor(b,it){
    14. 수납 동작
    ===================================================================== */
 /* 물건 여러 개 넣기: 쉼표·줄바꿈으로 나눔, 같은 서랍에 이미 있는 이름은 건너뜀 */
+/* =====================================================================
+   ✨ v11.18 연타 안전 (화면 · 누름만 — 데이터 · 동기화는 그대로)
+   · 줄이 사라지거나 새로 생긴 직후 0.5초 동안 목록(#rooms,#fl,#shL) 안 누름은 무시
+     → 두 번 빠르게 눌러도 두 번째 누름이 올라온 다음 줄을 건드리지 않음
+     (아래 알림의 '실행 취소'는 목록 밖이라 바로 눌림)
+   · '한 번 더' 눌러 확인하는 단추는 첫 누름 뒤 0.6초가 지나야 확정
+   시간은 performance.now (기기 시계를 바꿔도 흔들리지 않는 경과 시간)
+   ===================================================================== */
+var ARM_WAIT_MS=600,armAt={};
+function msNow(){return window.performance&&performance.now?performance.now():Date.now()}
+function armNow(k){armAt[k]=msNow()}   /* 첫 누름 시각 */
+function armReady(k){return !(k in armAt)||msNow()-armAt[k]>=ARM_WAIT_MS}   /* 0.6초 지났나 */
+var TAP_HOLD_MS=500,HOLD_AREA="#rooms,#fl,#shL",tapHoldTill=0;
+function holdTaps(){tapHoldTill=msNow()+TAP_HOLD_MS}
+document.addEventListener("click",function(e){
+  if(msNow()>=tapHoldTill)return;
+  var t=e.target;if(!t||!t.closest||!t.closest(HOLD_AREA))return;
+  e.preventDefault();e.stopImmediatePropagation();   /* 이 누름은 없던 것으로 */
+},true);
 function addItems(boxId,raw){
   var names=String(raw||"").split(/[,\n]/).map(function(x){return x.trim()}).filter(Boolean);
   if(!names.length)return;
   var bx=findBox(S.data,boxId),have={};(bx?bx.items:[]).forEach(function(i){have[normName(i.name)]=1});
   var seen={},list=[];names.forEach(function(n){var k=normName(n);if(have[k]||seen[k])return;seen[k]=1;list.push({id:uid(),name:n})});
   if(!list.length){say("이미 이 서랍에 있는 물건이에요");return}
+  holdTaps();   /* ✨ v11.18 연타 안전: 두 번째 누름이 새로 생긴 줄의 ✕ 를 누르지 않게 */
   /* 찾는 중이던 물건이면 목록에서 빼 줌 */
   var found=S.data.lost.filter(function(x){return list.some(function(it){return normName(it.name)===normName(x.name)})}),fids=found.map(function(x){return x.id});
   op(function(d){var x=findBox(d,boxId);if(x)list.slice().reverse().forEach(function(it){if(!x.items.some(function(i){return i.id===it.id}))x.items.unshift(it)});
@@ -1437,7 +1515,7 @@ function cancelFridgeEdit(){S.fedit=null;S.fcat="";$("fn").value="";$("fq").valu
    - 같은 식품은 한 번만 (id = "e"+식품 id) → 몇 번 다시 적용해도 같음 */
 function logFood(d,f,kind,day){var id="e"+f.id;if(kind&&!d.foodlog.some(function(x){return x.id===id}))d.foodlog.push({id:id,n:f.name,k:kind,d:day})}
 /* kind: 다 먹음 → eat · 기한 지난 걸 ✕ → toss · 그 밖의 ✕ (잘못 넣은 것) → 기록 안 함 */
-function fridgeRemove(f,msg,kind){var td=dayStr(0);op(function(d){logFood(d,f,kind,td);d.fridge=d.fridge.filter(function(i){return i.id!==f.id});return d},{msg:msg,canUndo:true})}
+function fridgeRemove(f,msg,kind){var td=dayStr(0);holdTaps();op(function(d){logFood(d,f,kind,td);d.fridge=d.fridge.filter(function(i){return i.id!==f.id});return d},{msg:msg,canUndo:true})}
 function fridgeDrop(f){var ex=expPast(f);fridgeRemove(f,"'"+f.name+"' "+(ex?"버렸어요 (기한 지남)":"뺐어요"),ex?"toss":"")}   /* ✕ */
 /* 🗑 기한 지난 것 한 번에 비우기 (모두 버림으로 기록) */
 function tossPast(past){
@@ -1504,7 +1582,7 @@ function shopRow(it){
   /* ✨ v11.15 생활용품(휴지 · 화장품에서 넣은 것)은 냉장고 · 실온 식품으로 옮기지 않음 → '보관하기' 없음 */
   var mv=it.cat==="생활용품"?null:el("button","mchip acc","📥 보관하기");if(mv)mv.onclick=function(){S.smove=S.smove===it.id?null:it.id;S.mvArea=FA[0];render()};
   var x=el("button","rb del","✕");x.setAttribute("aria-label",it.name+" 지우기");
-  x.onclick=function(){op(function(d){d.shop=d.shop.filter(function(s){return s.id!==it.id});return d},{msg:"'"+it.name+"' 지웠어요",canUndo:true})};
+  x.onclick=function(){holdTaps();op(function(d){d.shop=d.shop.filter(function(s){return s.id!==it.id});return d},{msg:"'"+it.name+"' 지웠어요",canUndo:true})};   /* ✨ v11.18 연타 안전 */
   row.appendChild(ck);row.appendChild(tx);if(mv)row.appendChild(mv);row.appendChild(x);
   if(S.smove===it.id)row.appendChild(moveBox(it));
   return row;
@@ -1700,7 +1778,7 @@ function recipeCard(r){
   var ck=el("button","cook"+(S.cook===r.id?" confirm":""),S.cook===r.id?"냉장고에서 재료 빼기 확인":"🍳 요리 완료");ck.onclick=function(){cookRecipe(r)};ac.appendChild(ck);
   var eb=el("button","editbtn","✎ 고치기");eb.onclick=function(){editRecipe(r)};ac.appendChild(eb);
   var del=el("button","dangerbtn"+(S.rdel===r.id?" confirm":""),S.rdel===r.id?"정말 삭제?":"삭제");
-  del.onclick=function(){if(S.rdel!==r.id){S.rdel=r.id;render();return}S.rdel=null;op(function(d){d.recipes=d.recipes.filter(function(x){return x.id!==r.id});return d},{msg:"'"+r.name+"' 레시피를 지웠어요",canUndo:true})};
+  del.onclick=function(){if(S.rdel!==r.id){S.rdel=r.id;armNow("rdel");render();return}if(!armReady("rdel"))return;S.rdel=null;op(function(d){d.recipes=d.recipes.filter(function(x){return x.id!==r.id});return d},{msg:"'"+r.name+"' 레시피를 지웠어요",canUndo:true})};
   ac.appendChild(del);b.appendChild(ac);
   card.appendChild(b);return card;
 }
@@ -1742,7 +1820,7 @@ function backupText(){return JSON.stringify({app:"home-vault",version:8,savedAt:
 function readBackup(text){var o=JSON.parse(text),d=o&&o.data?o.data:o;if(!d||!Array.isArray(d.zones)||!d.zones.length)throw new Error("not");return normAll(d)}
 function armRestore(d,label){
   var nz=0,ni=0;eachBox(d,function(b){nz++;ni+=b.items.length});
-  S.bkData=d;S.bkArm=true;$("bkRestore").textContent="정말 복원할까요? (서랍 "+nz+" · 물건 "+ni+" · 식품 "+d.fridge.length+") 한 번 더 누르기";
+  S.bkData=d;S.bkArm=true;armNow("bk");$("bkRestore").textContent="정말 복원할까요? (서랍 "+nz+" · 물건 "+ni+" · 식품 "+d.fridge.length+") 한 번 더 누르기";
   say(label+" 확인했어요. 지금 데이터가 이 백업으로 바뀌어요");
 }
 function doRestore(){var d=S.bkData;S.bkArm=false;S.bkData=null;$("bkRestore").textContent="붙여넣기로 복원";
@@ -1781,9 +1859,9 @@ $("bCfg").onclick=function(){$("gu").value=CFG.user;$("gr").value=CFG.repo;$("gt
 (function(i){if(!(window.CSS&&CSS.supports("-webkit-text-security","disc")))i.type="password"})($("gt"));$("gshow").onclick=function(){var i=$("gt"),c=window.CSS&&CSS.supports("-webkit-text-security","disc"),v=i.dataset.show!=="1";i.dataset.show=v?"1":"";if(c)i.style.webkitTextSecurity=v?"none":"disc";else i.type=v?"text":"password"};   /* ✨ 토큰 칸은 비밀번호 칸이 아니라 글자를 가린 칸 — 크롬이 로그인 칸으로 알고 비밀번호 저장 · 로그인 창을 띄우지 않게 (가림을 못 하는 브라우저만 비밀번호 칸) */
 $("gtheme").onclick=toggleTheme;
 $("gsave").onclick=function(){
-  CFG={user:cleanName($("gu").value),repo:cleanName($("gr").value),token:cleanTok($("gt").value)};$("gu").value=CFG.user;$("gr").value=CFG.repo;$("gt").value=CFG.token;saveCfg();
+  CFG=vsStamp({user:cleanName($("gu").value),repo:cleanName($("gr").value),token:cleanTok($("gt").value)},CFG);$("gu").value=CFG.user;$("gr").value=CFG.repo;$("gt").value=CFG.token;saveCfg();
   if(!synced()){setDot("off");say("세 칸을 모두 채워 주세요");return}
-  op(function(d){return d});$("cfg").classList.remove("show");
+  vsConnect(function(){op(function(d){return d})});$("cfg").classList.remove("show");   /* ✨ v11.19 먼저 비교 */
 };
 $("gout").onclick=function(){CFG={user:"",repo:"",token:""};saveCfg();$("gu").value=$("gr").value=$("gt").value="";setDot("off");say("이 기기에서 연결을 해제했어요")};
 $("nzb").onclick=function(){var v=$("nz").value.trim();if(!v)return;$("nz").value="";op(function(d){d.zones.push({id:uid(),name:v,boxes:[]});return d})};
@@ -1797,7 +1875,7 @@ $("bkDown").onclick=function(){
 };
 $("bkCopy").onclick=function(){var t=backupText();$("bkBox").value=t;copyText(t,"백업 내용을 복사했어요","아래 칸의 글자를 직접 복사해 주세요","아래 칸의 글자를 직접 복사해 주세요")};
 $("bkRestore").onclick=function(){
-  if(S.bkArm&&S.bkData){doRestore();return}
+  if(S.bkArm&&S.bkData){if(!armReady("bk"))return;doRestore();return}   /* ✨ v11.18 0.6초 */
   var v=$("bkBox").value.trim();if(!v){say("백업 글자를 칸에 붙여넣어 주세요");return}
   try{armRestore(readBackup(v),"붙여넣은 백업")}catch(e){say("Home Vault 백업 형식이 아니에요")}
 };
@@ -1875,6 +1953,20 @@ window.addEventListener("pageshow",function(e){if(e.persisted)location.reload()}
    ===================================================================== */
 var VS={app:"",cfg:null,rec:null,recovering:false,auth:0,code:"",tokens:null};   /* auth: 0 모름 · 1 정상 · -1 거부(401) */
 var VS_TOKEN_PAGE="https://github.com/settings/personal-access-tokens";
+/* ✨ 2차 (데이터 · 동기화 안전 · 여섯 앱 공통)
+   1) 올리는 도중 닫아도 안 사라지게: GitHub 에 올리기를 '시작할 때' vault:pend:앱 에 표시(fly)를 남기고, 줄 선 올리기가 다 끝나면 지움
+      → 다시 열면 이미 있는 '이 기기 변경만 합쳐 올리기'로 감 (GitHub 옛 내용으로 덮지 않음)
+      · 줄 선 올리기가 남아 있으면 앞 결과로 이 기기 화면을 덮지 않음 (마지막 결과만 반영)
+      · 같은 앱 다른 화면이 올리는 중이면 15초까지 기다렸다가 다시 확인 (같은 변경을 두 번 올리지 않게) · 탭을 닫으면(pagehide) 바로
+   2) 연결할 때 덮기 전에 묻기: 연결 없이 바꾼 게 있거나(vault:dirty:앱) 새로 연결했는데(연결 정보의 at · vault:link:앱)
+      GitHub 에도 내용이 있고 서로 다르면 → 합치기 · GitHub 것 쓰기(이 기기 것은 vault:keep:앱 에 보관) · 취소
+      · 같은 저장소에 토큰만 다시 넣으면 at 은 예전 그대로 (vsStamp) → 이미 맞춰 쓰던 기기에서 토큰을 바꿔도 안 물어봄
+      · 비교 전 · 물어보는 중 · 취소 · 비교 실패 동안엔 올리지 않음 (이 기기에만 저장 → 다음에 다시 비교)
+      · 합치기: 맞춰 쓰던 저장소에 다시 연결하면 끊기기 전 모습(vault:dirty:앱 의 base)으로 3-way → 그사이 지운 건 지운 대로
+   3) 이 기기 저장이 안 되면 위에 안내 띠 (머니 v1.25 와 같은 글 · 다시 되면 사라짐)
+   각 앱이 부르는 것: op → vsQ · vsHold(fn,t) · vsFail(fn,e,before,t) / 연결 없이 바뀜 vsOff / 받아온 뒤 vsGate(R) / ⚙ 연결 vsConnect(go) / save → vsSaveOk(ok) */
+VS.sid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);VS.q=0;VS.hold=false;VS.why="";VS.waitT=0;   /* why: check 비교 전 · ask 물어보는 중 · cancel 취소 · fail 비교 실패 */
+var VS_WAIT=15000,VK={el:null,m:null,r:null};
 
 /* --- 3-way 병합: base(바꾸기 전) · m(이 기기) · t(GitHub 최신) --- */
 function vJ(x){return x===undefined?"\u0000":JSON.stringify(x)}
@@ -1932,28 +2024,42 @@ function vsInit(o){
     fetch("config.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null})
       .then(function(c){VS.tokens=c&&Array.isArray(c.tokens)?c.tokens:[];vsRender()},function(){VS.tokens=[]});
   window.addEventListener("resize",vsFit);
+  var c=o.cfg?o.cfg():null;
+  if(c&&c.user&&c.repo&&c.token&&vsNeed()){VS.hold=true;VS.why="check"}   /* ✨ 2차: 연결 없이 바꾼 것 · 새 연결 → 받아와 비교할 때까지 올리지 않음 */
+  vsKeepRender();
   vsRender();
 }
 /* 동기화 오류 코드 (각 앱 errText 가 부름) */
-function vsSeen(code){VS.code=String(code||"");if(VS.code==="401")VS.auth=-1;vsRender()}
+function vsSeen(code){VS.code=String(code||"");if(VS.code==="401")VS.auth=-1;if(VS.hold&&VS.why==="check")VS.why="fail";vsRender()}
 /* 저장 실패: 바꾸기 전 모습을 기억 (이미 있으면 건수만) */
-function vsFail(fn,e,before){
-  var c=String(e&&e.message||"");
+function vsFail(fn,e,before,t){
+  var c=String(e&&e.message||""),mf=!!(t&&t.fly);   /* ✨ 2차: mf = 올리는 중 표시에 이미 센 변경 */
+  vsDone(t);
+  if(fn&&fn._vsSettle){VS.hold=true;VS.why="fail"}   /* ✨ 2차: 합치기 · 이 기기 것 올리기가 실패 → 다시 비교할 때까지 올리지 않음 */
   if(fn&&fn._vsRecover)VS.recovering=false;
   else if(before!==undefined){
     var p=vsPend();
-    if(p){p.n=(p.n||0)+1;p.code=c;vsPut(p)}
+    if(p){if(!mf)p.n=(p.n||0)+1;if(vsMine(p))p.fly=0;p.code=c;vsPut(p)}   /* ✨ 2차: 올리는 중 표시 → '못 올린 변경'으로 */
     else if(!(VS.rec&&vSame(before,VS.rec.local())))vsPut({base:before,n:1,code:c,at:Date.now()});   /* 바뀐 게 없으면(연결만) 안 셈 */
   }
   vsSeen(c);
 }
 /* 저장 · 받아오기 성공 결과를 화면에 쓰기 전에: 저장 못 한 변경이 있으면 쓰지 말고(true) 합쳐 올리기 시작 */
-function vsHold(fn){
+function vsHold(fn,t){
   VS.auth=1;VS.code="";
-  var p=vsPend();
-  if(fn&&fn._vsRecover){VS.recovering=false;if(p){vsPut(null);if(typeof say==="function")say("이 기기에만 있던 변경 "+p.n+"건을 GitHub에 합쳐서 올렸어요")}vsRender();return false}
+  vsDone(t);
+  var p=vsPend(),busy=VS.q>0;   /* ✨ 2차: busy = 줄 선 올리기가 더 있음 → 이 결과로 이 기기 화면을 덮지 않음 (마지막 결과만) */
+  if(fn&&fn._vsSettle){vsRelease();if(typeof fn._vsSettle==="string"&&typeof say==="function")say(fn._vsSettle)}   /* ✨ 2차: 합치기 · 이 기기 것 올리기가 다 올라감 → 다음엔 안 물어봄 */
+  if(fn&&fn._vsRecover){VS.recovering=false;if(p){vsPut(null);if(typeof say==="function")say("이 기기에만 있던 변경 "+p.n+"건을 GitHub에 합쳐서 올렸어요")}vsRelease();vsRender();return busy}
+  if(VS.hold&&(VS.why==="ask"||VS.why==="cancel")){vsRender();return true}   /* ✨ 2차: 물어보는 중 · 취소 → GitHub 것을 이 기기에 덮지 않음 */
+  if(vsMine(p)){if(!busy)vsPut(null);vsRender();return busy}   /* ✨ 2차: 이 화면이 올리던 것 → 줄 선 게 다 끝나면 표시 지움 */
   vsRender();
-  if(!p||!VS.rec)return false;
+  if(!p||!VS.rec)return busy;
+  if(vsElse(p)){   /* ✨ 2차: 같은 앱 다른 화면이 아직 올리는 중일 수 있음 → 잠깐 뒤 다시 (그동안 이 기기 것 그대로) */
+    if(!VS.waitT)VS.waitT=setTimeout(function(){VS.waitT=0;if(VS.rec&&VS.rec.pull)VS.rec.pull()},Math.max(500,VS_WAIT-(Date.now()-(p.at||0))+300));
+    return true;
+  }
+  if(VS.hold){VS.hold=false;VS.why=""}   /* ✨ 2차: 못 올린 변경 합치기가 이 기기 것을 다 챙김 → 따로 묻지 않음 */
   if(!VS.recovering){
     VS.recovering=true;
     setTimeout(function(){
@@ -1963,6 +2069,151 @@ function vsHold(fn){
     },0);
   }
   return true;
+}
+
+/* --- ✨ 2차 1) 올리기 시작 · 끝 --- */
+function vsMine(p){return !!(p&&p.fly&&p.sid===VS.sid)}   /* 이 화면이 올리는 중이라고 남긴 표시 */
+function vsElse(p){return !!(p&&p.fly&&p.sid!==VS.sid&&!p.left&&Date.now()-(p.at||0)<VS_WAIT)}   /* 다른 화면이 아직 올리는 중일 수 있음 */
+/* 올리기 시작 (op 가 부름) → 표 t · null 이면 지금은 올리지 않음 (비교 전 · 물어보는 중 · 취소) */
+function vsQ(fn,before){
+  if(VS.hold)return null;
+  var t={q:1,fly:0};VS.q++;
+  if(before===undefined||(fn&&(fn._vsRecover||fn._vsSettle)))return t;
+  if(VS.rec&&vSame(before,VS.rec.local()))return t;   /* 바뀐 게 없으면(연결만) 표시 안 함 */
+  var p=vsPend();
+  if(!p){vsPut({base:before,n:1,code:"",at:Date.now(),fly:1,sid:VS.sid});t.fly=1}
+  else if(vsMine(p)){p.n=(p.n||0)+1;p.at=Date.now();vsPut(p);t.fly=1}
+  return t;
+}
+function vsDone(t){if(t&&t.q){t.q=0;VS.q=Math.max(0,VS.q-1)}}
+window.addEventListener("pagehide",function(){var p=vsPend();if(vsMine(p)&&VS.q>0){p.left=1;vsPut(p)}});   /* 닫거나 새로 고침 → 다시 열면 기다리지 않고 바로 합쳐 올림 */
+
+/* --- ✨ 2차 2) 연결할 때 덮기 전에 묻기 --- */
+function vsDKey(){return "vault:dirty:"+VS.app}
+function vsDirty(){try{return !!localStorage.getItem(vsDKey())}catch(e){return false}}
+/* 연결 없이(또는 멈춘 동안) 바뀜 → 다음 연결 때 비교 · 처음 바뀔 때 한 번만 남김
+   이 앱이 맞춰 쓰던 저장소가 있고(vault:link) · 못 올린 변경도 없고 · 멈춤(비교 전 · 물어보는 중 · 취소)도 아니면
+   → 바꾸기 전 모습 = 그 저장소와 마지막으로 맞춘 모습 → 다시 연결해 합칠 때 '그사이 지운 것'을 알아봄 (vsBase) */
+function vsOff(before){
+  if(VS.rec&&before!==undefined&&vSame(before,VS.rec.local()))return;
+  if(vsDirty())return;
+  var d={at:Date.now()},L=nbLS("vault:link:"+VS.app),b=before!==undefined?before:(VS.rec?JSON.parse(JSON.stringify(VS.rec.local())):undefined);
+  if(b!==undefined&&vObj(L)&&L.repo&&!VS.hold&&!vsPend()){d.repo=L.repo;d.base=b}
+  try{localStorage.setItem(vsDKey(),JSON.stringify(d))}catch(e){try{localStorage.setItem(vsDKey(),JSON.stringify({at:d.at}))}catch(e2){}}
+}
+function vsRepo(c){return String(c&&c.user||"").toLowerCase()+"/"+String(c&&c.repo||"").toLowerCase()}
+/* ⚙ 연결을 누를 때 연결 시각(at): 같은 저장소(아이디 · 이름)에 토큰만 다시 넣으면 예전 시각 그대로 → 이미 맞춰 쓰던 기기는 안 물어봄 · 저장소가 바뀌거나 처음이면 지금 */
+function vsStamp(n,o){n.at=o&&o.user&&o.repo&&vsRepo(o)===vsRepo(n)?(+o.at||0):Date.now();return n}
+/* 새 연결: 이번 버전부터 ⚙ 연결 때 at 을 남김 (예전에 저장한 연결 = 이미 맞춰 쓰던 것) · 이 앱이 그 저장소와 아직 안 맞춰 봄 */
+function vsNewLink(){var c=VS.cfg?VS.cfg():null;if(!c||!c.at)return false;var r=nbLS("vault:link:"+VS.app);return !(r&&r.repo===vsRepo(c))}
+function vsLinked(){var c=VS.cfg?VS.cfg():null;if(c&&c.user&&c.repo)try{localStorage.setItem("vault:link:"+VS.app,JSON.stringify({repo:vsRepo(c),at:Date.now()}))}catch(e){}}
+function vsNeed(){return vsDirty()||vsNewLink()}
+function vsRelease(){VS.hold=false;VS.why="";VS.kf=0;try{localStorage.removeItem(vsDKey())}catch(e){}vsLinked()}
+function vsView(){return VS.rec.view?VS.rec.view():VS.rec.local()}
+/* 항목(id 가 있는 맨 끝 줄) 모으기 — 개수 · 한쪽에만 있는 것 */
+function vsIds(d){var out=Object.create(null);
+  (function walk(x,p){
+    if(Array.isArray(x)){for(var i=0;i<x.length;i++)walk(x[i],p);return}
+    if(!vObj(x))return;
+    var kids=false;
+    Object.keys(x).forEach(function(k){var v=x[k];if(Array.isArray(v)){if(v.some(vObj)){kids=true;walk(v,p+"/"+k)}}else if(vObj(v))walk(v,p+"/"+k)});
+    if(x.id!=null&&x.id!==""&&!kids)out[p+"#"+x.id]=1;
+  })(d,"");return out}
+function vsSum(d){return "항목 "+Object.keys(vsIds(d)).length+"개"}
+function vsNone(d){return !d||!Object.keys(vsIds(d)).length}
+/* 같은지: 순서만 다른 목록(id)은 같다고 봄 */
+function vsCanon(x){
+  if(Array.isArray(x)){var a=x.map(vsCanon);if(vIdList(x))a.sort(function(p,q){p=String(p.id);q=String(q.id);return p<q?-1:p>q?1:0});return a}
+  if(vObj(x)){var o={};Object.keys(x).sort().forEach(function(k){if(x[k]!==undefined)o[k]=vsCanon(x[k])});return o}
+  return x;
+}
+function vsEq(a,b){return vJ(vsCanon(a))===vJ(vsCanon(b))}
+/* ⚙ 연결을 누름 (앱이 연결 정보를 저장한 뒤) — 비교가 필요하면 받아와서 비교 · 아니면 하던 대로(go) */
+function vsConnect(go){
+  if(vsNeed()){VS.hold=true;VS.why="check";vsRender();if(VS.rec&&VS.rec.pull)VS.rec.pull();return}
+  if(VS.hold&&VS.why!=="ask"){VS.hold=false;VS.why=""}
+  go();
+}
+/* 받아온 GitHub 것(R · 이 기기와 같은 모양 · 파일이 없으면 null)을 이 기기에 덮기 전에 — true 면 덮지 말 것 */
+function vsGate(R){
+  if(VS.hold&&(VS.why==="ask"||VS.why==="cancel"))return true;
+  if(!vsNeed()){if(VS.hold){VS.hold=false;VS.why=""}vsLinked();return false}
+  var m=vsView(),E=VS.rec.empty||vsNone;
+  if(R==null||E(R)){if(E(m)){vsRelease();return false}vsSettle(m,R,null);return true}   /* GitHub 이 비었음 → 이 기기 것을 올림 (다 올라가야 끝) */
+  if((E(m)&&vsBase()===undefined)||vsEq(m,R)){vsRelease();return false}   /* 이 기기가 (처음이라) 비었거나 같음 → GitHub 것 · 맞춰 쓰던 기기에서 다 지운 거면 물어봄 */
+  vsAsk(m,R);return true;
+}
+/* 연결 없이 바꾸기 전 모습 — 같은 저장소일 때만 (처음 연결 · 다른 저장소면 없음 → 그냥 둘 다 남김) */
+function vsBase(){var D=nbLS(vsDKey()),c=VS.cfg?VS.cfg():null;return vObj(D)&&D.base!==undefined&&D.repo&&D.repo===vsRepo(c)?JSON.parse(JSON.stringify(D.base)):undefined}
+/* 합치기: 이 기기 것 + GitHub 것 (같은 항목이 서로 다르면 이 기기 것) · 맞춰 쓰던 저장소에 다시 연결하면 3-way → 그사이 지운 건 지운 대로 */
+function vsMergeFn(m,R){var mm=JSON.parse(JSON.stringify(m)),b=R==null||(VS.rec.empty||vsNone)(R)?undefined:vsBase();
+  return VS.rec.merge?VS.rec.merge(mm,R,b):function(x){return vMerge(b===undefined?undefined:JSON.parse(JSON.stringify(b)),JSON.parse(JSON.stringify(mm)),x)}}
+/* 이 기기 것을 GitHub 것과 합쳐 올림 — 다 올라가면(vsHold) 그때 '다음엔 안 물어봄' · 실패하면(vsFail) 다시 비교 */
+function vsSettle(m,R,msg){VS.hold=false;VS.why="";var f=vsMergeFn(m,R);f._vsSettle=msg||1;f._vsSys=1;VS.rec.run(f)}
+function vsAsk(m,R){
+  VS.hold=true;VS.why="ask";VS.kf=0;VK.m=m;VK.r=R;
+  if(!VK.el)VK.el=svOverlay("vk","xs vk","이 기기와 GitHub 데이터가 달라요",'<div class="xshd vctop"><b>☁ GitHub 에도 데이터가 있어요</b><button type="button" class="xsx" aria-label="취소 — 지금은 맞추지 않기">✕</button></div><div class="xsres vkres"></div>',function(){vsAnswer("cancel")});
+  var B=VK.el.querySelector(".vkres"),sm=VS.rec.sum||vsSum,a=vsIds(m),b=vsIds(R),om=0,ot=0,k;
+  for(k in a)if(!b[k])om++;
+  for(k in b)if(!a[k])ot++;
+  B.textContent="";
+  svEl("p","vknote","이 기기와 GitHub 내용이 서로 달라요. 덮어쓰기 전에 어떻게 할지 골라 주세요."+(vsBase()!==undefined?" (합치면 연결이 끊긴 동안 지운 건 지운 대로 둬요)":""),B);
+  var s=svEl("div","vksum",null,B);
+  svEl("div",null,"📱 이 기기 — "+sm(m)+(om?" · 여기에만 "+om+"개":""),s);
+  svEl("div",null,"☁ GitHub — "+sm(R)+(ot?" · 거기에만 "+ot+"개":""),s);
+  [["merge","합치기 (추천)","둘 다 남겨요 · 같은 항목이 서로 다르면 이 기기 것으로"],
+   ["theirs","GitHub 것 쓰기","GitHub 것으로 바꾸고, 이 기기 것은 따로 보관해요 (⚙ 설정에서 다시 넣을 수 있어요)"],
+   ["cancel","취소","지금은 맞추지 않아요 · 이 기기 것 그대로 (다음에 열면 다시 여쭤봐요)"]].forEach(function(o,i){
+    var bt=svEl("button","vkbtn"+(i?"":" pri"),null,B);bt.type="button";bt.setAttribute("data-vk",o[0]);svEl("b",null,o[1],bt);svEl("small",null,o[2],bt);
+    bt.onclick=function(){vsAnswer(o[0])};
+  });
+  svShow(VK.el,true);vsRender();
+  setTimeout(function(){var f=VK.el.querySelector(".vkbtn");if(f)f.focus()},30);
+}
+function vsAnswer(k){
+  var m=VK.m,R=VK.r;if(VK.el)svShow(VK.el,false);VK.m=VK.r=null;
+  if(!m)return;   /* 이미 고름 */
+  if(k==="merge"){vsSettle(m,R,"합쳤어요 — 이 기기 것과 GitHub 것을 둘 다 남겼어요");vsRender();return}
+  if(k==="theirs"){if(!vsKeep(m)){VS.hold=true;VS.why="cancel";VS.kf=1;vsRender();if(typeof say==="function")say("보관할 공간이 모자라서 GitHub 것으로 바꾸지 않았어요 — 이 기기 것 그대로예요");return}   /* 이 기기 것을 보관 못 하면 덮지 않음 */
+    vsRelease();if(VS.rec.theirs)VS.rec.theirs();vsRender();if(typeof say==="function")say("GitHub 것으로 바꿨어요 · 이 기기 것은 ⚙ 설정에 보관해 뒀어요");if(VS.rec.pull)VS.rec.pull();return}
+  VS.hold=true;VS.why="cancel";vsRender();
+  if(typeof say==="function")say("지금은 맞추지 않았어요 — 이 기기 것 그대로예요 (다음에 열면 다시 여쭤봐요)");
+}
+/* 'GitHub 것 쓰기'로 둔 이 기기 것 — ⚙ 설정 '🔌 연결 점검' 아래 칸 */
+function vsKKey(){return "vault:keep:"+VS.app}
+function vsKeep(m){var ok=true;try{localStorage.setItem(vsKKey(),JSON.stringify({at:Date.now(),data:m}))}catch(e){ok=false}vsKeepRender();return ok}   /* 못 남기면 false → GitHub 것으로 안 바꿈 */
+function vsKeepRender(){
+  var g=document.getElementById("gsave"),row=g&&g.parentNode,box=document.getElementById("vkKeep"),k=nbLS(vsKKey());
+  if(!row)return;
+  if(!k||!k.data){if(box&&box.parentNode)box.parentNode.removeChild(box);return}
+  if(!box){box=svEl("div","vkkeep");box.id="vkKeep";var at=document.getElementById("vcBtn")||row;at.parentNode.insertBefore(box,at.nextSibling)}
+  box.textContent="";
+  var d=new Date(k.at||Date.now());
+  svEl("b",null,"📦 연결 전 이 기기 데이터 보관 중",box);
+  svEl("div","vkkx",(d.getMonth()+1)+"월 "+d.getDate()+"일 "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2)+" · "+(VS.rec&&VS.rec.sum||vsSum)(k.data)+" — 'GitHub 것 쓰기'를 고를 때 따로 둔 거예요",box);
+  var a=svEl("div","vkka",null,box),r=svEl("button","pri","보관본에만 있는 것 다시 넣기",a),x=svEl("button",null,"보관본 지우기",a);
+  r.type="button";x.type="button";
+  r.onclick=function(){var kk=nbLS(vsKKey());if(!kk||!kk.data){vsKeepRender();return}
+    var f=VS.rec.restore?VS.rec.restore(kk.data):function(y){return vMerge(undefined,y,JSON.parse(JSON.stringify(kk.data)))};f._vsSys=1;
+    VS.rec.run(f);try{localStorage.removeItem(vsKKey())}catch(e){}vsKeepRender();if(typeof say==="function")say("보관본에만 있던 것을 다시 넣었어요",true)};
+  x.onclick=function(){
+    if(x.getAttribute("data-arm")!=="1"){x.setAttribute("data-arm","1");x.textContent="정말 지울까요? 한 번 더";if(typeof armNow==="function")armNow("vkeep");
+      setTimeout(function(){if(x.isConnected&&x.getAttribute("data-arm")==="1"){x.setAttribute("data-arm","0");x.textContent="보관본 지우기"}},4000);return}
+    if(typeof armReady==="function"&&!armReady("vkeep"))return;   /* 1차와 같은 0.6초 */
+    try{localStorage.removeItem(vsKKey())}catch(e){}vsKeepRender();if(typeof say==="function")say("보관본을 지웠어요")};
+}
+
+/* --- ✨ 2차 3) 이 기기 저장이 됐는지 (각 앱 save 가 부름 · 머니는 원래 띠를 씀) — 안 되면 위에 띠 · 다시 되면 사라짐 --- */
+function vsSaveOk(ok){
+  var w=document.getElementById("lsWarn");
+  if(!w){if(ok)return;
+    w=svEl("div","lswarn","⚠ 이 기기(브라우저)에 저장이 안 돼요 — 저장 공간이 꽉 찼거나 사이트 저장이 막혀 있어요. GitHub 에 연결돼 있지 않으면 새로 고칠 때 바꾼 게 사라질 수 있어요 → ⚙ 설정에서 연결하거나 백업 파일로 저장해 두세요.");
+    w.id="lsWarn";w.setAttribute("role","alert");
+    var bar=document.getElementById("vsbar"),nav=document.querySelector(".appnav"),card=document.querySelector(".card"),at=bar||nav;
+    if(at)at.parentNode.insertBefore(w,at.nextSibling);else if(card)card.parentNode.insertBefore(w,card);else document.body.insertBefore(w,document.body.firstChild);
+    vsFit();
+  }
+  w.hidden=!!ok;
 }
 
 /* --- 알림 띠 --- */
@@ -1982,6 +2233,8 @@ function vsMsg(){
   if(conn&&VS.auth===-1)return{k:"bad",t:"🔑 토큰을 확인해 주세요",
     x:(left!==null&&left<0?"토큰 만료일("+t.expires+")이 지났어요. ":"토큰이 만료됐거나 다른 토큰이 들어가 있어요. ")+keep+"새 토큰을 넣으면 "+(p?"GitHub 최신본과 합쳐서 자동으로 올라가요.":"바로 다시 저장돼요."),
     a:[["⚙ 새 토큰 넣기","cfg",1],["토큰 다시 만들기 ↗","link"]]};
+  if(conn&&VS.hold&&VS.why==="cancel")return{k:"pend",t:"☁ GitHub 과 아직 안 맞췄어요",x:(VS.kf?"이 기기 저장 공간이 모자라 이 기기 것을 보관하지 못해서 GitHub 것으로 바꾸지 않았어요 (⚙ 백업 파일로 저장해 두고 다시 골라 주세요). ":"이 기기와 GitHub 내용이 달라서 '취소'를 골랐어요. ")+"이 기기 것은 그대로 있고, 지금 바꾸는 것도 이 기기에만 저장돼요.",a:[["다시 여쭤보기","ask",1]]};   /* ✨ 2차 */
+  if(conn&&VS.hold&&VS.why==="fail")return{k:"pend",t:"☁ GitHub 과 아직 못 맞췄어요",x:vsWhy(VS.code)+" 이 기기에서 바꾼 것은 그대로 있어요. 연결되면 GitHub 것과 비교해서 여쭤볼게요.",a:[["다시 시도","retry",1]]};   /* ✨ 2차 */
   if(p&&!conn)return{k:"pend",t:"☁ 저장 못 한 변경 "+p.n+"건",x:"GitHub 연결이 끊겨 있어요. ⚙에서 다시 연결하면 GitHub 최신본과 합쳐서 올려요.",a:[["⚙ 연결하기","cfg",1]]};
   if(p)return{k:"pend",t:"☁ 저장 못 한 변경 "+p.n+"건",x:vsWhy(p.code||VS.code)+" "+keep+"연결되면 GitHub 최신본과 합쳐서 올려요.",a:[["다시 시도","retry",1]]};
   if(!conn||left===null||left>30)return null;
@@ -1993,9 +2246,9 @@ function vsMsg(){
 function vsAct(k){
   if(k==="cfg"){var c=document.getElementById("cfg"),b=document.getElementById("bCfg");if(c&&b&&!c.classList.contains("show"))b.click();
     setTimeout(function(){var g=document.getElementById("gt");if(g){g.scrollIntoView({block:"center"});g.focus()}},60)}
-  else if(k==="retry"&&VS.rec&&VS.rec.pull)VS.rec.pull();
+  else if((k==="retry"||k==="ask")&&VS.rec&&VS.rec.pull){if(VS.hold&&VS.why!=="ask")VS.why="check";VS.rec.pull()}   /* ✨ 2차: 다시 비교 · 다시 여쭤보기 */
 }
-function vsFit(){var n=document.querySelector(".appnav")||document.querySelector(".card"),b=document.getElementById("vsbar");if(n&&b)b.style.maxWidth=getComputedStyle(n).maxWidth}
+function vsFit(){var n=document.querySelector(".appnav")||document.querySelector(".card"),b=document.getElementById("vsbar"),w=document.getElementById("lsWarn");if(n&&b)b.style.maxWidth=getComputedStyle(n).maxWidth;if(n&&w&&w.classList.contains("lswarn"))w.style.maxWidth=getComputedStyle(n).maxWidth}
 function vsRender(){
   var nav=document.querySelector(".appnav"),card=document.querySelector(".card");if(!nav&&!card)return;   /* 앱 바가 없는 앱(Money)은 카드 위에 */
   var bar=document.getElementById("vsbar");
@@ -2051,7 +2304,7 @@ function svOverlay(id,cls,label,inner,close){
 }
 function svIsOpen(o){return !!o&&!o.hidden}
 /* 열기 · 닫기 — 덮개 창이 하나라도 열려 있으면 뒤 화면이 안 밀림 (html.xs-on) */
-function svShow(o,on){o.hidden=!on;document.documentElement.classList.toggle("xs-on",svIsOpen(XS.el)||svIsOpen(VC.el))}
+function svShow(o,on){o.hidden=!on;document.documentElement.classList.toggle("xs-on",svIsOpen(XS.el)||svIsOpen(VC.el)||svIsOpen(VK.el))}
 
 /* --- b. 🔎 다섯 앱 검색 --- */
 var XS={el:null,remote:{},at:0,busy:false};
@@ -2240,7 +2493,7 @@ function vcClose(){if(VC.el){VC.run++;svShow(VC.el,false)}}
   if(row&&!document.getElementById("vcBtn")){var v=svEl("button","vcbtn","🔌 연결 점검 — 앱 · 파일 · 토큰 한 번에 확인");v.type="button";v.id="vcBtn";v.onclick=vcOpen;row.parentNode.insertBefore(v,row.nextSibling)}
   window.addEventListener("keydown",function(e){
     if((e.ctrlKey||e.metaKey)&&!e.altKey&&String(e.key).toLowerCase()==="k"&&document.querySelector(".appnav .xs-btn")){e.preventDefault();if(svIsOpen(XS.el))xsClose();else xsOpen();return}
-    var close=e.key!=="Escape"?null:svIsOpen(XS.el)?xsClose:svIsOpen(VC.el)?vcClose:null;
+    var close=e.key!=="Escape"?null:svIsOpen(VK.el)?function(){vsAnswer("cancel")}:svIsOpen(XS.el)?xsClose:svIsOpen(VC.el)?vcClose:null;   /* ✨ 2차: 묻는 창이 맨 위 */
     if(close){e.preventDefault();e.stopImmediatePropagation();close()}
   },true);
 })();
@@ -2252,7 +2505,9 @@ applyFont();applyZoom();
 loadCosLocal();   /* 같은 기기의 화장품 (GitHub 받기 전에도 검색되게) */
 try{var q1=new URLSearchParams(location.search).get("q");if(q1&&q1.trim()){S.q=q1.trim();$("q").value=S.q}}catch(e){}   /* 🔎 다섯 앱 검색에서 넘어오면 그 검색어로 */
 try{var qs0=new URLSearchParams(location.search),t0=qs0.get("tab"),f0=qs0.get("ff");if(Object.prototype.hasOwnProperty.call(TABS,t0))S.tab=t0;if(t0==="fridge"&&(f0==="soon"||f0==="past"))S.ff=f0}catch(e){}   /* ✨ v11.10 📅 오늘의 '냉장고 열기' → 냉장고 · 곧 */
-vsInit({app:"homevault",cfg:function(){return CFG},local:function(){return S.data},run:function(f){op(f)},pull:pull});   /* 토큰 지킴이 */
+vsInit({app:"homevault",cfg:function(){return CFG},local:function(){return S.data},run:function(f){op(f)},pull:pull,
+  empty:function(d){return !d||(!d.zones.some(function(z){return z.boxes.some(function(b){return b.items.length})})&&!d.fridge.length&&!d.shop.length&&!d.recipes.length&&!d.lost.length&&!d.foodlog.length)},   /* 기본 구역 · 빈 서랍만 = 빈 것 */
+  sum:function(d){var n=0;d.zones.forEach(function(z){z.boxes.forEach(function(b){n+=b.items.length})});return "물건 "+n+"개 · 식품 "+d.fridge.length+"개"}});   /* 토큰 지킴이 */
 render();navBadges();pull();
 </script>
 </body>
