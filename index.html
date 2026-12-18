@@ -233,6 +233,43 @@ body{padding:28px 16px 48px}
 .appnav .s{display:none}
 .appnav a{position:relative}
 .appnav .nb{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#b45309;color:#fff;font-size:11px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--page)}
+/* ===== ✨ v6.21 링크 카드 두 줄 (위: 아이콘 · 제목 · 설명 2줄 / 아래: 분류 · 도메인 · 날짜 한 줄 | ★ ⋯) · 카드 누르면 열기 · 필터 칩 한 줄 ===== */
+.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"ico txt txt" "meta meta acts";column-gap:12px;row-gap:9px;align-items:center;position:relative}
+.item.editing{display:block}
+.item .ico{grid-area:ico;align-self:start}
+.item .txt{grid-area:txt;align-self:start}
+.item>.meta{grid-area:meta;margin-top:0;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.item>.meta .mtag{flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* 분류 칩 · 날짜는 줄이지 않음 (긴 분류 이름만 60% 에서 말줄임) */
+.item>.meta .stale-tag{flex:none}
+.item>.meta .mhost{flex:0 1000 auto;min-width:0;max-width:none}   /* 칸이 모자라면 도메인부터 줄어듦 (분류 · 날짜는 남김) */
+.item>.meta .mdate{flex:none;white-space:nowrap}
+.item>.meta .vstat{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.item .acts{grid-area:acts;max-width:none;flex-wrap:nowrap;gap:4px;justify-self:end}
+.item .mtag,.item .acts{position:relative;z-index:1}
+.t,.memo{overflow-wrap:anywhere}
+.memo{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:0;border-bottom:6px solid transparent}   /* 아래 여백을 테두리로: 셋째 줄이 여백에 비치지 않게 */
+.tl{color:inherit;text-decoration:none;display:block}
+.tl::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0}
+.tl:focus-visible{outline:none}
+.tl:focus-visible::after{box-shadow:0 0 0 2.5px var(--accent)}
+.rb.more{font-size:17px;font-weight:700;line-height:1;letter-spacing:-.5px}
+.item.mopen{z-index:3}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:178px;background:var(--card);border-radius:14px;box-shadow:var(--shadow),0 0 0 1px var(--line);padding:6px;display:flex;flex-direction:column;gap:2px;z-index:4}
+.lmi{display:flex;align-items:center;gap:10px;width:100%;height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;text-align:left;white-space:nowrap;cursor:pointer}
+.lmi:hover,.lmi:focus-visible{background:var(--soft);color:var(--accent);outline:none}
+.lmi .mi{width:18px;flex:none;text-align:center;color:var(--sub)}
+.lmi:hover .mi,.lmi:focus-visible .mi{color:inherit}
+.lmi.del,.lmi.del .mi{color:var(--danger)}
+.lmi.del:hover,.lmi.del:focus-visible{background:var(--danger-soft);color:var(--danger)}
+.lmi.del.confirm,.lmi.del.confirm .mi{background:var(--danger);color:#fff;font-weight:600}
+@media (max-width:640px){   /* 폰: 필터 칩 한 줄 가로 스크롤 (스크롤바 숨김) · PC 는 예전처럼 줄바꿈 (마우스로 가로 스크롤은 불편) */
+#chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px;margin:-2px}
+#chips::-webkit-scrollbar{display:none}
+#chips .chip{flex:none}}
+.card.compact .item{grid-template-columns:32px minmax(0,1fr) auto;grid-template-areas:"ico txt acts" "ico meta acts";column-gap:10px;row-gap:2px}
+.card.compact .item .ico{align-self:center}
+@media (max-width:359px){.item>.meta .mtag,.item>.meta .mdate{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}}   /* 아주 좁은 폭(320)에서만 같이 줄어듦 */
+@media (max-width:520px){.item{column-gap:10px;row-gap:8px}.item>.meta .vstat,.item>.meta .stale-tag~.mdate{display:none}}   /* 폰: 아래 줄은 분류 · 도메인 · 날짜만 (방문 수는 넓은 화면에서 · '00일째 안 봄'이 있으면 날짜 대신) */
 /* ===== 토큰 · 저장 알림 띠 (다섯 앱 공통) ===== */
 .vsbar{display:flex;align-items:flex-start;gap:10px;margin:0 auto 14px;padding:14px 12px 14px 18px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 34px -18px rgba(0,0,0,.28);font-size:14px;line-height:1.55}
 .vsbar[hidden]{display:none}
@@ -419,7 +456,7 @@ html.xs-on,html.xs-on body{overflow:hidden}
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Link Vault v6.20</span>
+    <span class="lab"><i id="dot" class="off"></i>Link Vault v6.21</span>
     <button class="fb" id="bCompact" title="컴팩트 보기" aria-label="컴팩트 보기">▤</button>
     <button class="fb" id="bDice" title="랜덤 링크 뽑기" aria-label="랜덤 링크 뽑기">🎲</button>
     <button class="fb" id="bMd" title="노션용 마크다운 복사" aria-label="노션용 마크다운 복사">M↓</button>
@@ -431,7 +468,8 @@ html.xs-on,html.xs-on body{overflow:hidden}
 
 <script>
 /* ==========================================================================
-   Link Vault v6.20 — 코드 지도
+   Link Vault v6.21 — 코드 지도
+   (v6.21 카드: 위 [아이콘 · 제목 · 설명 2줄] · 아래 [분류 · 도메인 · 날짜 | ★ ⋯] · 카드를 누르면 새 탭 · ⋯ 안에 수정 · 복사 · 새 탭 · 삭제)
    --------------------------------------------------------------------------
     0. 설정값 · 상태 ........ 기본 카테고리, 저장 키, 자동 분류 규칙, S(앱 상태)
     1. 기본 도구 ............ $, el, btn, 주소 해석·중복 판정, 복사
@@ -981,8 +1019,11 @@ function renderChips(){
   opts.push(["other","🔗 기타 "+counts.other,counts.other]);
   var cur=S.filter==="pinned"?pinned:S.filter==="stale"?stale:counts[S.filter];
   if(S.filter!=="all"&&!cur)S.filter="all";   /* 보던 필터가 비면 전체로 */
-  var chips=$("chips");chips.textContent="";
+  var chips=$("chips"),sl=chips.scrollLeft;chips.textContent="";
   opts.forEach(function(o){if(o[2])chips.appendChild(btn("chip"+(S.filter===o[0]?" on":""),o[1],function(){S.filter=o[0];render()}))});
+  chips.scrollLeft=sl;   /* ✨ v6.21 한 줄 가로 스크롤: 다시 그려도 보던 자리 · 고른 칩은 보이게 */
+  var on=chips.querySelector(".chip.on");
+  if(on&&chips.scrollWidth>chips.clientWidth){var cr=chips.getBoundingClientRect(),r=on.getBoundingClientRect();if(r.left<cr.left)chips.scrollLeft+=r.left-cr.left-12;else if(r.right>cr.right)chips.scrollLeft+=r.right-cr.right+12}
 }
 function renderList(){
   var shown=getShown();lastShown=shown.slice();
@@ -993,9 +1034,9 @@ function renderList(){
 
 /* --- 링크 한 줄 --- */
 function itemRow(it){
-  var info=catInfo(it.cat),row=el("div","item"+(it.pinned?" pinned":"")+(S.pickedId===it.id?" pick":""));
+  var info=catInfo(it.cat),row=el("div","item"+(it.pinned?" pinned":"")+(S.pickedId===it.id?" pick":"")+(S.menuId===it.id?" mopen":""));
   row.id="link-"+it.id;
-  return append(row,itemIcon(it,info),itemText(it,info),itemActions(it));
+  return append(row,itemIcon(it,info),itemText(it,info),itemMeta(it,info),itemActions(it));   /* ✨ v6.21 위: 아이콘 · 글 / 아래: 메타 · 단추 */
 }
 /* 사이트 아이콘 (못 불러오면 카테고리 이모지) */
 function itemIcon(it,info){
@@ -1003,40 +1044,69 @@ function itemIcon(it,info){
   if(fav){var img=document.createElement("img");img.src=fav;img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=function(){ic.textContent=info[1]};ic.appendChild(img)}else ic.textContent=info[1];
   return ic;
 }
-/* 제목 · 메모 · (카테고리 이름표, 오래 안 봄, 도메인·날짜, 방문 수) */
+/* 제목 · 메모 — ✨ v6.21 제목이 링크: 카드(단추 · 분류 칩 빼고)를 누르면 새 탭으로 열림 · 방문 기록은 ↗ 와 같은 함수 */
 function itemText(it,info){
-  var tx=el("div","txt");
-  tx.appendChild(el("div","t",(it.pinned?"★ ":"")+it.title));
+  var tx=el("div","txt"),a=el("a","tl");
+  a.href=it.url;a.target="_blank";a.rel="noopener noreferrer";
+  a.addEventListener("click",function(){recordVisit(it.id)});
+  a.appendChild(el("div","t",(it.pinned?"★ ":"")+it.title));tx.appendChild(a);
   if(it.memo)tx.appendChild(el("div","memo",it.memo));
+  return tx;
+}
+/* 아래 줄: 카테고리 이름표 · 오래 안 봄 · 도메인·날짜 · 방문 수 (한 줄) */
+function itemMeta(it,info){
   var meta=el("div","meta");
   /* 이름표를 누르면 그 카테고리만 모아 보기 (바꾸기는 ✎ 수정에서) */
   var tag=btn("mtag",info[1]+" "+info[2],function(){S.filter=catKey(it);render();scrollToEl($("chips"),"nearest")});
   tag.title="이 카테고리만 보기";meta.appendChild(tag);
   if(isStale(it))meta.appendChild(el("span","stale-tag",staleDays(it)+"일째 안 봄"));
-  var d=fmtDate(itemTs(it));meta.appendChild(el("span","mhost",host(it.url)+(d?" · "+d:"")));
+  meta.appendChild(el("span","mhost",host(it.url)));var d=fmtDate(itemTs(it));if(d)meta.appendChild(el("span","mdate","· "+d));   /* ✨ v6.21 도메인 · 날짜 따로 (모자라면 도메인부터 줄임) */
   if(Number(it.visits||0)>0)meta.appendChild(el("span","vstat","· "+it.visits+"번 열어봄"));
-  tx.appendChild(meta);
-  return tx;
+  return meta;
 }
-/* ★ 고정 · ✎ 수정 · ⧉ 복사 · ↗ 열기 · ✕ 삭제(두 번) */
+/* ✨ v6.21 ★ 고정 · ⋯ 더보기 (✎ 수정 · ⧉ 복사 · ↗ 새 탭 · ✕ 삭제(두 번 · 0.6초 · 실행 취소)) */
 function itemActions(it){
   var pin=iconBtn("rb"+(it.pinned?" on":""),"★",it.pinned?"고정 해제":"맨 위에 고정",function(){var nv=!it.pinned;updateItem(it.id,{pinned:nv});say(nv?"맨 위에 고정했어요":"고정을 풀었어요")});
-  var ed=iconBtn("rb","✎","수정",function(){S.editingId=it.id;S.draft=null;render()});
-  var cp=iconBtn("rb","⧉","링크 복사",function(){copyAndSay(it.url,"링크 주소를 복사했어요","복사에 실패했어요")});
-  var a=el("a","rb","↗");a.title="새 탭에서 열기";a.setAttribute("aria-label","새 탭에서 열기");a.href=it.url;a.target="_blank";a.rel="noopener noreferrer";
-  a.addEventListener("click",function(){recordVisit(it.id)});   /* 방문만 조용히 기록 */
-  var conf=S.confirmId===it.id;
-  var x=iconBtn("rb del"+(conf?" confirm":""),conf?"삭제 확인":"✕","삭제",function(){
-    if(S.confirmId!==it.id){S.confirmId=it.id;armNow("link");render();setTimeout(function(){if(S.confirmId===it.id){S.confirmId=null;render()}},3000);return}
-    if(!armReady("link"))return;   /* ✨ v6.19 0.6초 */
-    S.confirmId=null;removeLinkUndo(it.id);
+  var open=S.menuId===it.id;
+  var more=iconBtn("rb more"+(open?" on":""),"⋯",open?"메뉴 닫기":"더보기 (수정 · 복사 · 새 탭 · 삭제)",function(){
+    var was=S.menuId===it.id;S.menuId=was?null:it.id;S.confirmId=null;render();
+    var r=$("link-"+it.id),f=r&&r.querySelector(was?".rb.more":".lmi");if(f)f.focus({preventScroll:true});
   });
-  return append(el("div","acts"),pin,ed,cp,a,x);
+  more.setAttribute("aria-haspopup","menu");more.setAttribute("aria-expanded",open?"true":"false");
+  return append(el("div","acts"),pin,more,open?linkMenu(it):null);
 }
-
+function linkMenu(it){
+  var m=el("div","lmenu");m.setAttribute("role","menu");m.setAttribute("aria-label","링크 메뉴");
+  function mi(cls,ic,label,fn){var b=btn("lmi"+(cls?" "+cls:""),"",fn);b.setAttribute("role","menuitem");b.appendChild(el("span","mi",ic));b.appendChild(document.createTextNode(label));return b}
+  m.appendChild(mi("","✎","수정",function(){S.menuId=null;S.editingId=it.id;S.draft=null;render()}));
+  m.appendChild(mi("","⧉","링크 복사",function(){copyAndSay(it.url,"링크 주소를 복사했어요","복사에 실패했어요");S.menuId=null;render()}));
+  var a=el("a","lmi");a.setAttribute("role","menuitem");a.href=it.url;a.target="_blank";a.rel="noopener noreferrer";a.title="새 탭에서 열기";
+  a.appendChild(el("span","mi","↗"));a.appendChild(document.createTextNode("새 탭에서 열기"));
+  a.addEventListener("click",function(){recordVisit(it.id);setTimeout(closeLinkMenu,0)});   /* 방문만 조용히 기록 */
+  m.appendChild(a);
+  var conf=S.confirmId===it.id;
+  var x=mi("del"+(conf?" confirm":""),"✕",conf?"삭제 확인":"삭제",function(){
+    if(S.confirmId!==it.id){S.confirmId=it.id;armNow("link");render();var r=$("link-"+it.id),d=r&&r.querySelector(".lmi.del");if(d)d.focus({preventScroll:true});
+      setTimeout(function(){if(S.confirmId===it.id){S.confirmId=null;render()}},3000);return}
+    if(!armReady("link"))return;   /* ✨ v6.19 0.6초 */
+    S.confirmId=null;S.menuId=null;removeLinkUndo(it.id);
+  });
+  x.setAttribute("aria-label",conf?"삭제 확인":"삭제");m.appendChild(x);
+  return m;
+}
+/* 메뉴 닫기: 바깥을 누르거나 Esc (다시 그리지 않고 메뉴만 치움 · 닫으려고 누른 것은 열기로 이어지지 않게) */
+var lmSwallow=0;
+function closeLinkMenu(){
+  if(!S.menuId)return;var id=S.menuId,r=$("link-"+id);S.menuId=null;if(S.confirmId===id)S.confirmId=null;
+  if(!r)return;r.classList.remove("mopen");var m=r.querySelector(".lmenu");if(m)m.remove();
+  var b=r.querySelector(".rb.more");if(b){b.classList.remove("on");b.setAttribute("aria-expanded","false");b.title=b.getAttribute("aria-label")==="메뉴 닫기"?"더보기 (수정 · 복사 · 새 탭 · 삭제)":b.title;b.setAttribute("aria-label",b.title)}
+}
+document.addEventListener("pointerdown",function(e){lmSwallow=0;if(S.menuId&&!(e.target.closest&&e.target.closest(".lmenu,.rb.more"))){closeLinkMenu();lmSwallow=Date.now()}},true);
+document.addEventListener("click",function(e){if(lmSwallow&&Date.now()-lmSwallow<800){lmSwallow=0;e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&S.menuId){var id=S.menuId;closeLinkMenu();var r=$("link-"+id),b=r&&r.querySelector(".rb.more");if(b)b.focus({preventScroll:true});e.stopPropagation()}},true);
 /* --- 수정 폼: 입력 중인 내용은 S.draft 에 담아서, 동기화로 다시 그려져도 안 사라지게 --- */
 function editRow(it){
-  var row=el("div","item");row.id="link-"+it.id;
+  var row=el("div","item editing");row.id="link-"+it.id;   /* ✨ v6.21 수정 폼은 두 줄 격자 대신 한 칸 */
   if(!S.draft)S.draft={title:it.title||"",url:it.url||"",memo:it.memo||"",cat:it.cat};
   var D=S.draft,f=el("div","edit-form");
   function inp(key,ph){var x=document.createElement("input");x.value=D[key];x.placeholder=ph;x.oninput=function(){D[key]=x.value};x.onkeydown=function(e){if(e.key==="Enter")saveEdit()};f.appendChild(x);return x}
