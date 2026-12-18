@@ -1386,7 +1386,7 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.63</span>
+    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.64</span>
     <button class="fb" id="bCfg" title="설정" aria-label="설정" data-ic="sliders"></button>
   </footer>
 </div>
@@ -1398,7 +1398,7 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
 <script>
 // === [코드 지도] ===
 /* =====================================================================
-   Money Vault v1.63 — 코드 지도
+   Money Vault v1.64 — 코드 지도
    대출 · 할부가 많을 때 '매달 얼마가 나가고, 언제 끝나고, 얼마가 남는지'를 한눈에 보는 손 덜 가는 가계부
    고정 지출 · 빚 납입은 매달 저절로 채워지고, 직접 적는 건 변동비(합계만 적어도 됨) · 들어온 보너스뿐
    ── 파일 구조 (v1.48) ── 기능마다 src/NN_이름.js 한 파일 · build.py 가 번호 순서대로 이어 붙여 money.html 하나로 만듦
@@ -1462,6 +1462,7 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
          / v1.17 이름: 탭 '💳 빚' → '💳 부채관리' · '📒 기록' → '📒 전체기록' · 단추 '적기' → '기록' (＋ 기록 · 한 번에 기록 · 문자로 기록 · 이 날짜로 기록)
                 · 그래프 색을 보내 준 그림의 색으로 (부채 #E11D48 · 고정 #6366F1 · 변동 #F59E0B · 여력 #10B981 · 진행 막대 #0D9488) · 글꼴 Inter + Noto Sans KR
          / v1.18 평면 옷 — 연회색 바탕 #F2F4F6 + 흰 카드 (유리 그라데이션 · 그림자 · 세 겹 카드 · 무지개 테두리 · 금색 ＋ 기록 걷어 냄) · 배치 · 간격 · 기능은 그대로
+         / v1.64 📩 카드 문자 공유 · 바로가기로 열어도 접어 둔 '얼마를 썼나요?' 칸을 펴지 않음 · ✕ 이름표: 30자 넘는 이름도 지워짐 (xHide 60자)
          / v1.61 ⇅ 지출 목록 전부 최신순 — 같은 날은 나중에 적은 것이 위 (byDayDesc · newest · 이번 주 · 전체기록 · 달력 · 찾기)
          / v1.60 ✕ 들어온 돈 '직접 입력' 이름표 하나씩 지우기 (prefs.xHide · 기록은 그대로 · 같은 이름으로 다시 적으면 다시 보임)
          / v1.59 🏦 비상금대출 (같은 통장 마이너스 한도) — 이번 달: 출금 일정 아래 저절로 빌려지는 돈 · 한도까지 더한 생존 잔액 · 이자 예상 / 부채관리: 사용 막대 · 남은 한도 · 잔액 적기 (recons k)
@@ -1876,7 +1877,7 @@ function normPaid(x){if(!isObj(x)||!str(x.id)||!/^[dbc]:/.test(str(x.key))||!isY
 function normMove(x){if(!isObj(x)||!str(x.id)||!isDate(x.day))return null;
   var a=Math.round(+x.amount)||0,k=x.kind==="pay"?"pay":"fund";if(!a||(k==="pay"&&a<0))return null;
   return{id:str(x.id),day:x.day,kind:k,amount:Math.max(-1e10,Math.min(1e10,a)),debt:k==="pay"?str(x.debt):"",memo:str(x.memo).slice(0,60)}}
-function normPrefs(p){p=isObj(p)?p:{};var ml=amt0(p.minLive,1e10),ox=amt0(p.odExtra,1e9),xh=(Array.isArray(p.xHide)?p.xHide:[]).map(function(k){return str(k).slice(0,30)}).filter(function(k,i,a){return k&&a.indexOf(k)===i}).slice(-50);   /* ✨ v1.58 최소 생활비 (0 도 됨) · ✨ v1.59 적극 상환 */
+function normPrefs(p){p=isObj(p)?p:{};var ml=amt0(p.minLive,1e10),ox=amt0(p.odExtra,1e9),xh=(Array.isArray(p.xHide)?p.xHide:[]).map(function(k){return str(k).slice(0,60)}).filter(function(k,i,a){return k&&a.indexOf(k)===i}).slice(-50);   /* ✨ v1.58 최소 생활비 (0 도 됨) · ✨ v1.59 적극 상환 */
   var bonus=(Array.isArray(p.bonus)?p.bonus:[]).map(function(b){return{m:Math.round(+(b&&b.m)),a:money(b&&b.a)}}).filter(function(b){return b.m>=1&&b.m<=12&&b.a>0}).slice(0,4);
   var no=(Array.isArray(p.noRepeat)?p.noRepeat:[]).map(function(k){return repeatKey(k).slice(0,40)}).filter(function(k,i,a){return k.length>=2&&a.indexOf(k)===i}).slice(-50);   /* 🔁 '아니에요' 한 이름 */
   return{varBudget:money(p.varBudget)||600000,fundGoal:money(p.fundGoal)||1500000,planExtra:Math.max(0,Math.round(+p.planExtra)||0),bonus:Array.isArray(p.bonus)?bonus:[{m:2,a:1000000},{m:9,a:1000000}],noRepeat:no,minLive:ml===null?600000:ml,odExtra:ox===null?100000:ox,xHide:xh}}
@@ -2763,7 +2764,7 @@ function delLinked(list,it,pre,msg){var k=pre+it.id,n=giftLinked(k);
 function delSpend(s){delLinked("spends",s,"s:","지출 "+won(s.amount)+"을 지웠어요")}
 function addExtra(amount,kind,memo,gift){   /* ✨ v1.42 gift {who, ev} → 💐 장부에도 (받은 돈) */
   var v={id:uid(),day:today(),amount:amount,kind:kind,memo:memo},g=gift?giftOf(v,gift,"get","x:"):null;
-  op(function(x){x.extras.push(v);if(g)x.gifts.push(g);if(kind==="etc"&&memo)x.prefs.xHide=x.prefs.xHide.filter(function(k){return k!==memo});return x},   /* ✨ v1.60 지운 이름으로 다시 적으면 이름표도 다시 */{msg:(kind==="etc"&&memo?memo:xkOf(kind).label)+" "+won(amount)+(g?" · 장부에도":"")+" — 아래 '나누기'를 봐 주세요",canUndo:true});
+  op(function(x){x.extras.push(v);if(g)x.gifts.push(g);if(kind==="etc"&&memo)x.prefs.xHide=x.prefs.xHide.filter(function(k){return k!==memo&&k!==memo.slice(0,30)});return x},   /* ✨ v1.60 지운 이름으로 다시 적으면 이름표도 다시 */{msg:(kind==="etc"&&memo?memo:xkOf(kind).label)+" "+won(amount)+(g?" · 장부에도":"")+" — 아래 '나누기'를 봐 주세요",canUndo:true});
 }
 function delExtra(e){delLinked("extras",e,"x:","들어온 돈 기록을 지웠어요")}
 /* ✨ v1.60 '직접 입력' 이름표 하나 지우기 — 이름표만 (들어온 돈 기록 · 합계는 그대로) · 되돌리기 됨 */
@@ -2957,7 +2958,7 @@ function fabWatch(target){   /* v1.39 target: 하나 또는 여럿 (금액 칸 �
   T.forEach(function(t){fabIO.observe(t)});
 }
 /* 변동비 칸으로 가기 (➕ 적기 · 달력 '이 날짜로 적기' · 홈 화면 바로가기): 접혀 있으면 펴고 → 이번 달 탭 → 칸으로 스크롤 → sel(기본 금액 칸)에 커서 */
-function goQuick(sel){if(S.fold.quick){S.fold.quick=false;save()}openTab("month");   /* v1.41 접혀 있으면 펴고 */
+function goQuick(sel){if(S.fold.quick&&!/sms/.test(sel||"")){S.fold.quick=false;save()}openTab("month");   /* v1.41 접혀 있으면 펴고 · v1.64 📩 카드 문자(공유 · 바로가기)는 접힌 곳 밖이라 그대로 둠 */
   setTimeout(function(){var i=document.querySelector(sel||"#mQuick .qamt");if(i){$("mQuick").scrollIntoView({block:"start"});i.focus()}},60)}
 
 // === [이번 달 탭 — 흐름 · 월말 통장 맞추기 · 결산] ===
@@ -3617,7 +3618,7 @@ function extraRow(x,tail,onEdit){var k=xkOf(x.kind),inner=[itemBadge(k,"md"),el(
   var mid=onEdit?add(btn("scat sbx sbtn",null,onEdit,(x.memo||k.label)+" "+won(x.amount)+" 이름 고치기"),inner):add(el("span","scat sbx"),inner);
   return add(el("div","srow2"),[el("span","sday",md(x.day)),mid].concat(tail))}
 /* ✨ v1.54 '직접 입력'으로 전에 적은 이름 (최근 것부터 · 겹치면 한 번 · 6개) */
-function xNames(){var out=[],H=S.data.prefs.xHide||[];S.data.extras.slice().sort(function(a,b){return a.day<b.day?1:a.day>b.day?-1:0}).forEach(function(x){var m=str(x.memo);if(x.kind==="etc"&&m&&out.indexOf(m)<0&&H.indexOf(m)<0)out.push(m)});return out.slice(0,6)}   /* ✨ v1.60 ✕ 로 지운 이름표는 빼고 */
+function xNames(){var out=[],H=S.data.prefs.xHide||[];S.data.extras.slice().sort(function(a,b){return a.day<b.day?1:a.day>b.day?-1:0}).forEach(function(x){var m=str(x.memo);if(x.kind==="etc"&&m&&out.indexOf(m)<0&&H.indexOf(m)<0&&H.indexOf(m.slice(0,30))<0)out.push(m)});return out.slice(0,6)}   /* ✨ v1.60 ✕ 로 지운 이름표는 빼고 · v1.64 30자 넘는 이름도 (예전엔 30자로 잘라 기억해서 안 맞았음) */
 /* ✨ v1.54 들어온 돈 이름 고치기 — 그 자리에서 (Enter 저장 · Esc 닫기 · 비우면 종류 이름으로) · 금액 · 날짜 · 장부 연결은 그대로 */
 function extraForm(x){
   var k=xkOf(x.kind),nm=input("xename","이름 (비우면 '"+k.label+"')",x.memo||"");nm.maxLength=30;nm.setAttribute("aria-label","들어온 돈 이름");
