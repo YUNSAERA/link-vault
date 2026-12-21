@@ -590,6 +590,38 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 .mvact .mvgo{flex:1 1 auto;min-width:0}
 .mvact .mvx{flex:none}
 .mvgo:disabled{opacity:.55;box-shadow:none;cursor:default}
+
+/* ✨ v1.31 화면 표시만 — 칩 1줄 가로 스크롤 · 전체 보기의 중복 상태 칩 줄 숨김 · 탭 종수 줄 · 카드 줄 줄이기 */
+.tab .tm{flex-wrap:wrap;justify-content:center;row-gap:0}
+.tab .tm .tk{flex-basis:100%;text-align:center;font-size:11px;font-weight:600;color:var(--muted);line-height:1.3}
+.tab.on .tm .tk{color:var(--accent2)}
+.filters .chips[aria-label^="상태"]{display:none}   /* 전체 보기에서는 위 탭 4칸이 같은 숫자를 보여 줘서 중복 줄을 숨김 */
+@media (max-width:640px){
+  .filters{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:10px;padding:2px 0 4px;margin-bottom:6px}
+  .filters::-webkit-scrollbar{display:none}
+  .filters .chips{flex:none;flex-wrap:nowrap;gap:6px}
+}
+@media (max-width:540px){   /* 첫 화면에 카드 3~4개가 보이도록 머리글 · 간격만 줄임 */
+  .head{margin-bottom:10px;gap:10px}
+  .search input{padding-top:10px;padding-bottom:10px}
+  .tab{min-height:50px}
+  .mark{width:34px;height:34px;font-size:16px;border-radius:12px}
+  .head h1{font-size:20px}
+  .head-sub{font-size:12px;margin-top:0}
+  .search{margin-bottom:10px}
+  .today{margin:-2px 0 10px}
+  .tabs{margin-bottom:12px}
+  .tabhead{margin-bottom:6px}
+  .kicker{margin-bottom:2px}
+  .sect-title{font-size:17px;margin-bottom:8px}
+  .filters{padding:0 0 2px;margin-bottom:4px}
+  .list{gap:6px}
+  .item{gap:2px 8px;padding:9px 10px 8px 12px}
+  .item .d2{margin-top:1px}
+  .item .rb{width:30px;height:30px}
+  .item>.iacts{margin-top:0}
+  .item .mchip{height:28px}
+}
 </style>
 </head>
 <body>
@@ -709,7 +741,7 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Cosmetic Vault v1.30</span>
+    <span class="lab"><i id="dot" class="off"></i>Cosmetic Vault v1.31</span>
     <button class="fb" id="bCopy" title="보관 현황 복사" aria-label="보관 현황 복사">🔗</button>
     <button class="fb" id="bCfg" title="설정" aria-label="설정">⚙</button>
   </footer>
@@ -1553,8 +1585,9 @@ function syncView(){
   S.vk=k;
 }
 /* ✨ v1.26 탭 숫자: 큰 숫자 + 단위 + '⚠ 임박 수'(색 + ⚠ 글자 같이) */
-function tabNum(id,n,unit,soon){
+function tabNum(id,n,unit,soon,kinds){
   var e=$(id);e.className="tm";e.textContent="";e.appendChild(el("b","tn",String(n)));if(unit)e.appendChild(el("span","tu",unit));
+  if(kinds!=null&&kinds!==n)e.appendChild(el("span","tk",kinds+"종"));   /* ✨ v1.31 수량(개)과 제품 종수가 다르면 종수도 (예: 15개 · 3종) */
   if(soon){var w=el("span","tw","⚠"+soon);w.title="기한 임박 "+soon+"개";e.appendChild(w)}
 }
 function renderTabs(){
@@ -1562,9 +1595,9 @@ function renderTabs(){
   $("count").textContent=qtySum(act)+qtySum(st);
   Object.keys(TABS).forEach(function(k){$(TABS[k]).className="tab"+(cur===k?" on":"")});
   var sa=act.filter(isSoon).length,ss=st.filter(isSoon).length;
-  tabNum("mA",act.length,"",sa);tabNum("mS",qtySum(st),"개",ss);
+  tabNum("mA",qtySum(act),"개",sa,act.length);tabNum("mS",qtySum(st),"개",ss,st.length);
   if(buy)tabNum("mB",buy,"개",0);else{$("mB").className="tm";$("mB").textContent="";$("mB").appendChild(el("span","tx","없음"))}
-  tabNum("mU",byKey(withStatus("used")).length,"",0);   /* 다 쓴 것 = 제품 수 */
+  tabNum("mU",byKey(withStatus("used")).length,"종",0);   /* 다 쓴 것 = 제품 수 */
   var h=S.q?["SEARCH","'"+S.q+"' 찾은 제품"]:S.all?["ALL","전체 제품"]:TAB_HEAD[S.tab];$("kick").textContent=h[0];$("title").textContent=h[1];
   $("qClear").hidden=!S.q;
 }
@@ -1717,12 +1750,15 @@ function mbtn(box,label,cls,fn){var b=el("button","mchip"+(cls?" "+cls:""),label
 /* 제품 카드 */
 /* 제품 카드 = 머리(브랜드 · 이름 · 기한 줄) + 자세히(접힘) + 버튼 줄
    ids = 다 쓴 것에서 같은 제품 기록들 */
+/* ✨ v1.31 제품명이 이미 브랜드로 시작하면 (코티지가든 / 코티지가든 크림) 위 작은 브랜드 줄은 생략 — 보여주기만 */
+function showBrand(it){var b=String(it.brand||"").trim().toLowerCase(),n=String(it.name||"").trim().toLowerCase();if(!b)return false;
+  return !(n.indexOf(b)===0&&(n.length===b.length||/[\s\-\/·,()]/.test(n.charAt(b.length))))}
 function card(it,showStatus,ids){
   var row=el("div","item wrap"+(it.status==="used"?" used":"")),tx=el("div","txt"),k=pkey(it);
-  if(it.brand)tx.appendChild(el("div","brand",it.brand));
+  if(it.brand&&showBrand(it))tx.appendChild(el("div","brand",it.brand));
   tx.appendChild(el("div","t",it.name));
   if(it.qty>1&&it.status!=="used"){var q=el("span","qty",it.qty+unitOf(it));q.title="수량";tx.appendChild(q)}   /* ✨ v1.26 수량은 이름 옆 작은 칸 (이름 글자와 따로) */
-  tx.appendChild(cardMeta(it,showStatus,ids));var sx=cardSec(it);if(sx)tx.appendChild(sx);
+  tx.appendChild(cardMeta(it,showStatus,ids));var sx=cardSec(it,showStatus);if(sx)tx.appendChild(sx);
   cardMore(tx,it,k);
   var ic=el("div","ico",catOf(it.category).icon);ic.setAttribute("aria-hidden","true");row.appendChild(ic);row.appendChild(tx);   /* ✨ v1.26 종류는 기한 줄 글자 태그로 읽음 · 이모지는 꾸밈 */
   var ed=el("button","rb","✎");ed.setAttribute("aria-label",it.name+" 고치기");ed.onclick=function(){openForm(it.id)};
@@ -1737,13 +1773,13 @@ function cardMeta(it,showStatus,ids){
   if(it.status==="used")m.appendChild(el("span",null,(it.tossed?"🗑 ":"✓ ")+(it.done?fmtDate(it.done)+"에 ":"")+(it.tossed?"버림":"다 씀")+(ids&&ids.length>1?" · 모두 "+ids.length+"번":"")));
   else{var x=effExp(it),d=x.date?dleft(x.date):null;
     if(d!==null){m.appendChild(ddEl(d));m.appendChild(el("span","ddt",x.src+" · "+buShort(x.date)+"까지"))}else m.appendChild(el("span","ddt","기한 없음"))}   /* ✨ v1.26 날짜는 짧게 27.10.1 (자세히에는 긴 날짜 그대로) */
-  if(showStatus)m.appendChild(el("span","tag",STATUS[it.status]));
+  /* ✨ v1.31 상태 태그는 위치 줄(cardSec)로 옮김 — 기한 줄을 짧게 */
   if(it.kind==="sample")m.appendChild(el("span","tag","샘플"));
   return m;
 }
 /* ✨ v1.26 보조 줄: 📍 위치 · 🧾 구매일(메모의 '구매 날짜'를 보여주기만 · 데이터는 그대로) · 🌿 Wellness 기기 — 없으면 줄 없음 */
-function cardSec(it){
-  var s=el("div","d2");
+function cardSec(it,st){
+  var s=el("div","d2");if(st)s.appendChild(el("span","tag",STATUS[it.status]));
   if(it.location)s.appendChild(el("span",null,"📍 "+it.location));
   var pb=it.status!=="used"?buyDateOf(it.memo):"";if(pb)s.appendChild(el("span",null,"🧾 "+pb+" 구매"));
   var wu=wellUsers(it);if(wu.length){var w=el("a","wtag","🌿 "+wu[0].name+(wu.length>1?" 외 "+(wu.length-1):"")+"에 써요");w.href="wellness.html?tab=dev&q="+encodeURIComponent(wu[0].name);w.title="Wellness Vault 에서 보기";s.appendChild(w)}
@@ -1802,7 +1838,7 @@ function copyBuy(){
 /* 다시 살 것 카드 */
 function buyCard(b){
   var it=b.it,row=el("div","item wrap"+(b.liked?" later":"")),tx=el("div","txt");
-  if(it.brand)tx.appendChild(el("div","brand",it.brand));
+  if(it.brand&&showBrand(it))tx.appendChild(el("div","brand",it.brand));
   tx.appendChild(el("div","t",it.name));
   var m=el("div","d");m.appendChild(el("span",null,b.why));if(it.location)m.appendChild(el("span",null,"📍 "+it.location));tx.appendChild(m);
   row.appendChild(el("div","ico",catOf(it.category).icon));row.appendChild(tx);
