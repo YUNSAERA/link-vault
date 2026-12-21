@@ -572,6 +572,24 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vkka>button.pri{color:var(--onacc,#0b1110)}}
 .lswarn{margin:0 auto 14px;padding:12px 16px;border-radius:18px;background:var(--danger-soft,rgba(220,38,38,.1));color:var(--danger,#dc2626);font-size:13.5px;font-weight:600;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .lswarn[hidden]{display:none}
+
+/* ✨ v1.30 위치 한꺼번에 옮기기 (위치로 검색했을 때 목록 위) */
+#mvBox{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
+#mvBox[hidden]{display:none}
+.mvbar{background:var(--card);border-radius:16px;box-shadow:var(--card-sh);padding:10px 12px}
+.mvbar.open{outline:1.5px solid var(--accent);outline-offset:-1.5px}
+.mvrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0}
+.mvloc{flex:1 1 150px;min-width:0;font-size:14px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.mvn{flex:none;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.mvbtn{flex:none;margin-left:auto;white-space:nowrap}
+.mvpanel{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.mvlab{font-size:13px;font-weight:600;color:var(--sub)}
+.mvinp{width:100%;min-width:0}
+.mvsel{background:var(--field);padding:10px 12px;font-size:14px;width:100%;min-width:0}
+.mvact{display:flex;gap:8px}
+.mvact .mvgo{flex:1 1 auto;min-width:0}
+.mvact .mvx{flex:none}
+.mvgo:disabled{opacity:.55;box-shadow:none;cursor:default}
 </style>
 </head>
 <body>
@@ -669,6 +687,7 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
     <button type="button" class="chip sm vreset" id="vReset" hidden>✕ 필터</button>
     <span class="vright"><button type="button" class="chip sm vall" id="vAll" aria-pressed="false">전체 보기</button><span class="chip sm vsort" title="정렬"><span id="vSortT" aria-hidden="true">임박순</span><span class="vcaret" aria-hidden="true">▾</span><select id="vSort" aria-label="정렬"></select></span></span>
   </div>
+  <div id="mvBox" hidden></div><!-- ✨ v1.30 위치로 검색하면: 📍 위치 — N개 [다른 위치로 옮기기] -->
   <div class="list" id="list"></div>
 
   <div class="panel cfg" id="cfg">
@@ -690,7 +709,7 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Cosmetic Vault v1.29</span>
+    <span class="lab"><i id="dot" class="off"></i>Cosmetic Vault v1.30</span>
     <button class="fb" id="bCopy" title="보관 현황 복사" aria-label="보관 현황 복사">🔗</button>
     <button class="fb" id="bCfg" title="설정" aria-label="설정">⚙</button>
   </footer>
@@ -737,6 +756,7 @@ var S={data:{items:[]},theme:"",font:"noto",zoom:1,
   cond:"all",    /* 기한 칩 (soon · past · nodate · sample) 또는 감상 칩 (f_again · f_ok · f_bad · f_none) — 여러 개 (쉼표) */
   st:"all",      /* ✨ v1.27 검색 · 전체 보기의 상태 칩 (active · stock · used, 여러 개) */
   all:false,     /* ✨ v1.27 전체 보기 (사용 중 + 쟁여둠 + 다 쓴 것 한 목록) */
+  mv:null,mvTo:"",   /* ✨ v1.30 위치 한꺼번에 옮기기: 펼친 위치 · 적고 있는 새 위치 (화면 상태만 · 저장 안 함) */
   sort:"",       /* ✨ v1.27 정렬: "" = 기본 (기한 임박순 · 다 쓴 것 탭은 최근 다 쓴 순) · "name" · "brand" — 화면 상태만 (저장 안 함 · 앱을 다시 열면 처음으로) */
   vk:"",keep:null,   /* ✨ v1.27 지금 보는 목록 (탭 이름 또는 "all") · 탭에서 검색/전체 보기로 잠깐 갈 때 그 탭의 필터 보관 */
   form:null,     /* null = 닫힘 · "new" = 새로 넣기 · 그 외 = 고치는 제품 id */
@@ -985,7 +1005,7 @@ async function fetchOther(file){
 /* Home Vault 서랍 이름 — 보관 위치 고르기용 (home.json 을 읽기만 함) */
 var HOMEZ=null;
 function loadHomeLocal(){var d=nbRead("homevault:v1");if(d&&Array.isArray(d.zones))HOMEZ=d.zones}
-async function fetchHome(){var d=await fetchOther("home.json");if(d&&Array.isArray(d.zones)){HOMEZ=d.zones;if(S.form)renderForm()}}
+async function fetchHome(){var d=await fetchOther("home.json");if(d&&Array.isArray(d.zones)){HOMEZ=d.zones;if(S.form)renderForm();if(S.mv)renderMove()}}   /* ✨ v1.30 옮기기 칸이 열려 있으면 서랍 목록도 */
 function zShort(name){return String(name||"").replace(/^\S+\s/,"")}   /* 앞 이모지 빼기 */
 /* Wellness Vault 기기 — '같이 쓰는 화장품'에 이 제품 이름이 들어 있으면 카드에 🌿 (wellness.json 을 읽기만 함) */
 var WELLD=null;
@@ -1461,7 +1481,62 @@ function buSave(){
 /* =====================================================================
    12. 화면
    ===================================================================== */
-function render(){syncView();renderTabs();renderToday();renderForm();renderBulk();renderFilters();renderList()}
+/* =====================================================================
+   ✨ v1.30 위치 한꺼번에 옮기기 — 위치로 검색하면 목록 위에 '📍 위치 — N개 [다른 위치로 옮기기]'
+   · 옮기는 것: 그 위치의 사용 중 · 쟁여둠 (다 쓴 것은 기록이라 그대로 — Home Vault 서랍 숫자와 같은 기준)
+   · op 하나로 옮김 → 실행 취소도 한 번에 · id 는 밖에서 정함 (원격 재적용 때도 같은 것만) · 그새 다른 곳으로 간 건 안 건드림
+   · 옮긴 뒤엔 새 위치로 검색해서 옮겨진 제품을 바로 보여줌
+   ===================================================================== */
+function mvGroups(){
+  if(!S.q||S.form||S.bu)return[];
+  var m=matcher(S.q),g={},order=[];
+  S.data.items.forEach(function(x){var l=x.location;if(!l||x.status==="used"||!m(l))return;if(!g[l]){g[l]=[];order.push(l)}g[l].push(x.id)});
+  return order.map(function(l){return{loc:l,ids:g[l]}}).sort(function(a,b){return b.ids.length-a.ids.length}).slice(0,3);
+}
+function roJosa(w){   /* '…(으)로' — 받침 있으면 '으로' (ㄹ 받침 · 받침 없음은 '로') · 숫자는 읽는 소리로 */
+  var c=String(w||"").trim().slice(-1),k=c.charCodeAt(0);
+  if(/[0-9]/.test(c))return "0364".indexOf(c)>=0?"으로":"로";
+  if(k>=0xAC00&&k<=0xD7A3){var j=(k-0xAC00)%28;return j===0||j===8?"로":"으로"}
+  return "(으)로";
+}
+function mvFocus(key,sel){var L=document.querySelectorAll("#mvBox "+sel);for(var i=0;i<L.length;i++)if(L[i].dataset.k===key){L[i].focus({preventScroll:true});return}}
+function renderMove(){
+  var Bx=$("mvBox");Bx.textContent="";var G=mvGroups();Bx.hidden=!G.length;
+  if(S.mv&&!G.some(function(g){return g.loc===S.mv})){S.mv=null;S.mvTo=""}
+  G.forEach(function(g){
+    var open=S.mv===g.loc,w=el("div","mvbar"+(open?" open":""));w.setAttribute("role","group");w.setAttribute("aria-label","'"+g.loc+"' 제품 한꺼번에 옮기기");
+    var r=el("div","mvrow");r.appendChild(el("span","mvloc","📍 "+g.loc));r.appendChild(el("span","mvn",g.ids.length+"개"));
+    var t=el("button","chip sm mvbtn"+(open?" on":""),open?"닫기":"다른 위치로 옮기기");t.type="button";t.dataset.k=g.loc;
+    t.setAttribute("aria-expanded",open?"true":"false");if(!open)t.setAttribute("aria-label","'"+g.loc+"' 제품 "+g.ids.length+"개 다른 위치로 옮기기");
+    t.onclick=function(){S.mv=open?null:g.loc;S.mvTo="";render();mvFocus(g.loc,".mvbtn")};
+    r.appendChild(t);w.appendChild(r);
+    if(open){
+      var P=el("div","mvpanel"),inp=el("input","mvinp"),ch=el("div","chips mvchips"),sel=document.createElement("select"),go=el("button","add mvgo"),x=el("button","soft mvx","취소");
+      inp.value=S.mvTo;inp.placeholder="새 위치 (직접 적거나 아래에서 고르기)";inp.setAttribute("aria-label","옮길 위치");inp.autocomplete="off";
+      sel.className="mvsel";sel.setAttribute("aria-label","Home Vault 서랍에서 고르기");go.type=x.type="button";
+      var upd=function(){var to=inp.value.trim(),same=to===g.loc;S.mvTo=inp.value;go.disabled=!to||same;
+        go.textContent=same?"지금과 같은 위치예요":to?"옮기기 · "+g.ids.length+"개":"옮길 위치를 골라 주세요"};
+      P.appendChild(el("div","mvlab","어디로 옮길까요?"));P.appendChild(inp);P.appendChild(ch);P.appendChild(sel);
+      locPicker(ch,sel,inp,function(){S.mvTo=inp.value;renderMove();mvFocus(g.loc,".mvbtn")},false);   /* 많이 쓴 위치 칩 + 🏠 Home Vault 서랍 (한 개 넣기와 같은 고르기) */
+      var A2=el("div","mvact");A2.appendChild(go);A2.appendChild(x);P.appendChild(A2);
+      var used=S.data.items.filter(function(y){return y.status==="used"&&y.location===g.loc}).length;
+      if(used)P.appendChild(el("div","hint","다 쓴 것 "+used+"개는 기록이라 그대로 둬요"));
+      inp.oninput=upd;inp.onkeydown=function(e){if(e.key==="Enter"&&!go.disabled){e.preventDefault();go.click()}};
+      x.onclick=function(){S.mv=null;S.mvTo="";render();mvFocus(g.loc,".mvbtn")};
+      go.onclick=function(){var to=inp.value.trim();if(!to||to===g.loc)return;moveAll(g.loc,g.ids.slice(),to)};
+      upd();w.appendChild(P);
+    }
+    Bx.appendChild(w);
+  });
+}
+function moveAll(from,ids,to){
+  holdTaps();   /* 연타 안전: 옮긴 뒤 바로 아래로 올라오는 카드를 두 번째 손가락이 누르지 않게 (v1.28 과 같은 0.5초) */
+  var n=S.data.items.filter(function(x){return ids.indexOf(x.id)>=0&&x.location===from}).length;if(!n)return;
+  S.mv=null;S.mvTo="";S.q=to;$("q").value=to;   /* 옮긴 곳을 바로 보여줌 */
+  op(function(d){d.items.forEach(function(x){if(ids.indexOf(x.id)>=0&&x.location===from)x.location=to});return d},
+     {msg:"📦 "+n+"개를 '"+to+"'"+roJosa(to)+" 옮겼어요",canUndo:true});
+}
+function render(){syncView();renderTabs();renderToday();renderForm();renderBulk();renderFilters();renderMove();renderList()}
 function clearSearch(){S.q="";$("q").value=""}
 function openTab(t){if(S.q)clearSearch();S.all=false;if(S.tab!==t){S.tab=t;S.cat="all";S.cond="all";S.usedN=20}render()}
 /* ✨ v1.27 검색 · 전체 보기 = 세 상태(사용 중 · 쟁여둠 · 다 쓴 것)를 한 목록으로 (탭은 모두 꺼짐) */
