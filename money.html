@@ -1393,7 +1393,7 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.69</span>
+    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.70</span>
     <button class="fb" id="bCfg" title="설정" aria-label="설정" data-ic="sliders"></button>
   </footer>
 </div>
@@ -1405,7 +1405,7 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
 <script>
 // === [코드 지도] ===
 /* =====================================================================
-   Money Vault v1.69 — 코드 지도
+   Money Vault v1.70 — 코드 지도
    대출 · 할부가 많을 때 '매달 얼마가 나가고, 언제 끝나고, 얼마가 남는지'를 한눈에 보는 손 덜 가는 가계부
    고정 지출 · 빚 납입은 매달 저절로 채워지고, 직접 적는 건 변동비(합계만 적어도 됨) · 들어온 보너스뿐
    ── 파일 구조 (v1.48) ── 기능마다 src/NN_이름.js 한 파일 · build.py 가 번호 순서대로 이어 붙여 money.html 하나로 만듦
@@ -1469,6 +1469,7 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
          / v1.17 이름: 탭 '💳 빚' → '💳 부채관리' · '📒 기록' → '📒 전체기록' · 단추 '적기' → '기록' (＋ 기록 · 한 번에 기록 · 문자로 기록 · 이 날짜로 기록)
                 · 그래프 색을 보내 준 그림의 색으로 (부채 #E11D48 · 고정 #6366F1 · 변동 #F59E0B · 여력 #10B981 · 진행 막대 #0D9488) · 글꼴 Inter + Noto Sans KR
          / v1.18 평면 옷 — 연회색 바탕 #F2F4F6 + 흰 카드 (유리 그라데이션 · 그림자 · 세 겹 카드 · 무지개 테두리 · 금색 ＋ 기록 걷어 냄) · 배치 · 간격 · 기능은 그대로
+         / v1.70 💳 카드사 규칙 한 곳 (CARD_RULES: KB · 농협 · 신한 · 현대 · 롯데 · 하나 — 이용기간 · 출금일 · 통장) · 할부 남은 회 = 출금일이 오늘 뒤인 것만 셈 (카드 줄 ✓ 로 안 깎임)
          / v1.69 🧩 할부 화면 · 목록 '끝 27.3 출금 · 월 3.3만' (카드 기준은 펼친 화면 둘째 줄) · 회 단위 통일 (배지에 있으면 메타에선 뺌) · 맨 아래 카드가 ➕ · ↑ 에 안 가리게 빚 탭 맨 끝 여백
          / v1.68 🏷 할부 표기 · 목록 '끝 27.3 출금 (카드 27.2)' · 펼친 화면 '2027년 3월 출금 · 카드 기준 27.2' (통장 출금 달 우선 · 같은 달이면 기존처럼)
          / v1.67 🧾 할부 · 이번 달 승인한 할부가 이번 달 출금 한 번을 더 세던 것 고침 (첫 승인 달 = 끝 달 − (원래 금액 ÷ 매달 − 1) · 남은 번 · 이번 달 갚는 돈)
@@ -1534,6 +1535,16 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
 
 // === [설정값] ===
 var KEY="moneyvault:v1",CKEY="homevault:cfg",FILE="money.json";   /* CKEY = 다른 앱과 같은 연결 정보 */
+/* 💳 카드사 규칙 (여기 한 곳) — 카드 이름에 아래 낱말이 들어가면 이 값으로 계산 (이용기간 시작일 · 카드 출금일 · 출금 통장 · 카드 칸에 적은 값보다 우선)
+   이름이 안 맞는 카드(삼성 등)는 카드 칸에 적은 값 그대로 · 승인 날이 시작일과 같거나 뒤면 다음 달 출금, 앞이면 그 달 출금 */
+var CARD_RULES=[
+  {words:["KB","국민카드"],start:12,pay:25,bank:"국민은행"},   /* KB카드: 전월 12일 ~ 당월 11일 쓴 것 → 당월 25일 */
+  {words:["농협","NH"],start:13,pay:26,bank:"국민은행"},      /* 농협카드: 전월 13일 ~ 당월 12일 → 당월 26일 */
+  {words:["신한"],start:14,pay:27,bank:"신한은행"},          /* 신한카드: 전월 14일 ~ 당월 13일 → 당월 27일 */
+  {words:["현대"],start:15,pay:25,bank:"국민은행"},          /* 현대카드: 전월 15일 ~ 당월 14일 → 당월 25일 */
+  {words:["롯데"],start:12,pay:25,bank:"국민은행"},          /* 롯데카드: 전월 12일 ~ 당월 11일 → 당월 25일 */
+  {words:["하나","외환"],start:13,pay:25,bank:"국민은행"}     /* 하나카드: 전월 13일 ~ 당월 12일 → 당월 25일 */
+];
 var TABS={month:"tM",debt:"tD",plan:"tP",log:"tL"};
 var TABN={month:"이번 달",debt:"부채관리",plan:"계획",log:"전체기록"};   /* ✨ v1.22 탭 이름은 여기 한 곳 (탭 글자 · 안내 문장) */
 var TABI={month:"cal",debt:"d-card",plan:"map",log:"book"};   /* ✨ v1.22 탭 선 아이콘 (ICONS 이름) — 📅 💳 🗺 📒 대신 */
@@ -2068,12 +2079,16 @@ function fundNow(){return Math.max(0,fundSum(S.data.moves))}
 function isPaid(key,ym){return S.data.paid.some(function(p){return p.key===key&&p.ym===ym})}
 /* 💳 카드 이용기간: 쓴(승인) 날이 이용기간 시작일(start)과 같거나 뒤면 다음 달 출금, 앞이면 그 달 출금 (날짜 모르면 그 달)
    — 카드가 들어가는 계산은 모두 이 한 줄로 (빚 · 고정 지출 · 적은 지출 · 이 달 나갈 돈) */
-function nextCycle(c,day){return !!(c&&+day&&+day>=+c.start)}
-function cardOf(id){var c=id?byId(S.data.cards,id):null;return c&&c.on?c:null}
+/* 💳 카드 이름 → CARD_RULES 한 줄 (맞는 카드사가 없으면 null) */
+function cardRuleOf(c){var n=c?String(c.name||"").replace(/\s/g,"").toUpperCase():"";return CARD_RULES.filter(function(r){return r.words.some(function(w){return n.indexOf(w.toUpperCase())>=0})})[0]||null}
+/* 💳 계산에 쓰는 카드 값: 맞는 카드사면 CARD_RULES 의 시작일 · 출금일 · 통장, 아니면 카드 칸 값 그대로 (카드 값은 꼭 이 함수를 거쳐 쓰기) */
+function effCard(c){var r=c&&cardRuleOf(c);return r?Object.assign({},c,{start:r.start,pay:r.pay,bank:r.bank}):c}
+function nextCycle(c,day){c=effCard(c);return !!(c&&+day&&+day>=+c.start)}
+function cardOf(id){var c=id?byId(S.data.cards,id):null;return c&&c.on?effCard(c):null}
 function apprYm(x,ym){return nextCycle(cardOf(x.card),x.day)?ymAdd(ym,-1):ym}        /* 이 달 출금에 들어가는 승인 달 */
 function outYm(x,ym){return ym&&nextCycle(cardOf(x.card),x.day)?ymAdd(ym,1):ym}      /* 승인 달 → 통장에서 나가는 달 */
 function payKey(x,kind){return cardOf(x.card)?"c:"+x.card:kind+":"+x.id}                        /* 카드로 내는 건 카드 줄 ✓ */
-function cycleText(c){return "전월 "+c.start+"일 ~ "+(c.start>1?"당월 "+(c.start-1)+"일":"말일")+" 쓴 것 → "+(c.pay?c.pay+"일":"출금일 모름")+" "+(c.bank||"통장")+" 출금"}
+function cycleText(c){c=effCard(c);return "전월 "+c.start+"일 ~ "+(c.start>1?"당월 "+(c.start-1)+"일":"말일")+" 쓴 것 → "+(c.pay?c.pay+"일":"출금일 모름")+" "+(c.bank||"통장")+" 출금"}
 /* 적어 둔 카드 지출 → 청구되는 달 (쓴 날이 이용기간 시작일보다 앞이면 그 달, 같거나 뒤면 다음 달) */
 function spendOutYm(sp){var c=cardOf(sp.card);if(!c)return "";var ym=sp.day.slice(0,7);return nextCycle(c,sp.day.slice(8))?ymAdd(ym,1):ym}
 function cardRecorded(cardId,ym){return sum(S.data.spends.filter(function(sp){return sp.card===cardId&&spendOutYm(sp)===ym}),function(sp){return sp.amount})}
@@ -2087,8 +2102,10 @@ function debtPay(d,ym){
 /* 남은 돈: 할부는 '매달 × 남은 번' (통장 기준 · 이번 달 냈으면 빼고 · 원래 금액보다 많게는 안 봄) · 나머지는 남은 원금 */
 /* ✨ v1.67 할부 첫 승인 달 = 끝 달 − (원래 금액 ÷ 매달 − 1) — 카드 문자 · 엑셀 · 직접 적기가 쓰는 셈과 같음 (끝 = 마지막 승인 달) */
 function instFirst(d){var N=d.total>0&&d.monthly>0?Math.round(d.total/d.monthly):0;return d.end&&N>0?ymAdd(d.end,-(N-1)):null}
-/* ✨ v1.67 남은 번: 이번 달 출금에 드는 승인 달이 할부 첫 승인 달보다 앞이면 (이번 달 승인한 할부 → 이번 달 출금 칸은 없음) 그 칸은 세지 않음 */
-function instMonths(d){if(!d.end)return null;var ym=thisYm(),a=apprYm(d,ym),f=instFirst(d);if(f&&f>a)a=f;var n=ymDiff(a,d.end)+1;if(n>0&&isPaid(payKey(d,"d"),ym))n--;return Math.max(0,n)}
+/* 💳 할부 한 번의 출금일 (YYYY-MM-DD): 승인 달 a 가 나가는 달 (카드면 이용기간 규칙 · 통장이면 그 달) + 출금일 (카드면 카드 출금일 · 통장이면 할부 출금일) · 날짜를 모르면 그 달 말 */
+function instPayDate(d,a){var o=outYm(d,a),cd=cardOf(d.card),day=cd?+cd.pay:+d.day,last=lastDay(o);return o+"-"+pad2(day>0?Math.min(day,last):last)}
+/* 💳 남은 번 = 출금일이 오늘보다 뒤인 할부 수 (출금일 당일은 낸 걸로 봄) · 첫 승인 달을 모르면 이번 달 승인 칸부터 · 낸 표시(✓)는 셈에 안 넣음 (카드 줄 ✓ 가 할부 회차를 깎던 문제 수정) */
+function instMonths(d){if(!d.end)return null;var t=today(),a=instFirst(d)||apprYm(d,thisYm()),n=0;for(var x=a;x<=d.end;x=ymAdd(x,1))if(instPayDate(d,x)>t)n++;return n}
 function debtLeft(d){
   if(d.mode!=="inst")return d.balance;
   var n=instMonths(d);if(n===null)return d.total||0;
@@ -2120,7 +2137,7 @@ function actMap(L,ym){var o={};(Array.isArray(L)?L:[]).forEach(function(a){if(a&
    아는 항목 · 청구액 · 적어 둔 지출 중 하나라도 있는 카드만 known */
 function moneyMonth(m,ym){
   var A=function(x){return Array.isArray(x)?x:[]},cards={},order=[],inner={},out=[];
-  A(m.cards).forEach(function(c){if(c&&c.id&&c.on!==false&&!cards[c.id]){cards[c.id]=c;order.push(c.id);inner[c.id]=[]}});
+  A(m.cards).forEach(function(c){if(c&&c.id&&c.on!==false&&!cards[c.id]){cards[c.id]=effCard(c);order.push(c.id);inner[c.id]=[]}});
   var acts=actMap(m.actuals,ym);
   function put(kind,x,amt,end,group){
     var c=x.card&&cards[x.card],ay=nextCycle(c,x.day)?ymAdd(ym,-1):ym,key=kind+":"+x.id,has=acts.hasOwnProperty(key),a=has?acts[key]:+amt;
@@ -2258,7 +2275,7 @@ var SV_WARN=100000,SV_OLD=40;   /* 주의 = 가장 적을 때가 최소 생활�
 function idTs(id){var t=parseInt(String(id||"").slice(0,8),36);return t>1.5e12&&t<2.8e12?t:0}   /* uid() 앞 8자리 = 만든 시각(ms) · 못 읽으면 0 */
 function dayTs(day,t){   /* 날짜 + HH:MM → ms (잔고 줄 id 로 만든 시각을 못 읽을 때) */var p=day.split("-"),h=(hhmm(t)||"00:00").split(":");return new Date(+p[0],+p[1]-1,+p[2],+h[0],+h[1]).getTime()}
 function balLast(m){var L=(Array.isArray(m.bals)?m.bals:[]).slice().sort(function(a,b){var x=a.day+" "+(a.t||""),y=b.day+" "+(b.t||"");return x<y?-1:x>y?1:0});return L.length?L[L.length-1]:null}   /* 같은 시각이면 나중에 적은 것 */
-function cardIn(m,id){return id&&(Array.isArray(m.cards)?m.cards:[]).filter(function(c){return c&&c.id===id&&c.on!==false})[0]||null}
+function cardIn(m,id){return effCard(id&&(Array.isArray(m.cards)?m.cards:[]).filter(function(c){return c&&c.id===id&&c.on!==false})[0]||null)}
 /* 💧 잔고를 적은 때부터 이 달 말까지 돈이 드나드는 날을 차례로 — 같은 날은 나가는 돈 먼저 (월급보다 출금이 먼저 빠질 수도 있어서)
    나갈 돈 = '이번 달 나갈 돈' 목록 한 줄씩 (moneyMonth · 카드는 출금일 한 줄 · 청구액이 없으면 추정 = 할부 · 고정 + 적어 둔 그 카드 지출)
      ✓ 안 함 → 뺌 (날짜 지남 = 확인 · 날짜 모름 = 맨 앞에서 뺌) / ✓ 함 → 적은 날보다 앞 날짜거나 잔고 적기 전에 ✓ = 이미 잔고에 · 적은 뒤 ✓ = 적은 뒤 나간 돈
@@ -2383,7 +2400,7 @@ function planFlows(ym,sc,extra,od){
   if(sc!=="safe"){var x=incomeParts(ym).varMin+(typeof extra==="number"?extra:P.planExtra),bn=bonusIn(ym);
     if(x>0)E.push({day:vday||last,a:x,k:"var"});if(bn>0)E.push({day:sal,a:bn,k:"bonus"})}
   if(sc==="push"&&P.odExtra>0)E.push({day:sal,a:P.odExtra,k:"push"});
-  m.cards.forEach(function(c){if(c.on&&c.pay){var dd=bizDay(at(c.pay));if(!cday||dd<cday)cday=dd}});
+  m.cards.forEach(function(c){c=effCard(c);if(c.on&&c.pay){var dd=bizDay(at(c.pay));if(!cday||dd<cday)cday=dd}});
   moneyMonth(m,ym).forEach(function(it){var a=it.group==="card"?it.fixed:it.amount;
     if(od&&it.key==="d:"+od.id&&!acts.hasOwnProperty(it.key))return;
     if(a>0)E.push({day:bizDay(at(it.day)||ym+"-01"),a:-a,k:it.group})});
@@ -2500,7 +2517,7 @@ function rowPicks(R,def){R.forEach(function(r){var o=S.smsOv[r.sig]||{};r.on=o.o
 function smsIsStmt(t){return /결제\s*예정|청구\s*금액|청구\s*예정|결제하실\s*금액|결제\s*금액|명세서|이용\s*대금/.test(t)&&!/승인|취소/.test(t)}
 function smsStmtAmount(t){var m=t.match(/(결제\s*예정\s*금액|결제\s*예정액|청구\s*예정\s*금액|청구\s*금액|결제하실\s*금액|결제\s*금액|이용\s*대금)[^0-9\n]{0,12}([0-9][0-9,]*)\s*원/);return m?+m[2].replace(/,/g,""):smsAmount(t)}
 /* 어느 달 출금인지: 'N월 (N일) 결제 · 청구' → '결제일 MM/DD' → 'N월' → 'MM/DD' → 모르면 카드 출금일 기준 (오늘이 지났으면 다음 달) */
-function smsStmtYm(t,c){
+function smsStmtYm(t,c){c=effCard(c);
   var cur=thisYm(),cm=+cur.slice(5),m=t.match(/(\d{1,2})\s*월\s*(?:\d{1,2}\s*일\s*)?(?:결제|청구|출금|납부)/)||t.match(/(?:결제|출금)\s*일?\s*:?\s*(\d{1,2})[\/.]\d{1,2}/)||t.match(/(\d{1,2})\s*월/)||t.match(/(\d{1,2})\/\d{1,2}/),mo=m?+m[1]:0;
   if(!(mo>=1&&mo<=12))return c&&c.pay&&+today().slice(8)>c.pay?ymAdd(cur,1):cur;
   var y=+cur.slice(0,4);if(mo<cm-6)y++;else if(mo>cm+6)y--;return y+"-"+pad2(mo);
@@ -3405,7 +3422,7 @@ function smsDebtRow(r,repaint){
 }
 /* ✨ v1.34 📋 엑셀 아래 한 줄: 출금일별 합계 · 건너뛴 줄 (카드 아닌 줄) · 할부가 이미 빚 목록에 있는 카드 */
 function xlNote(R){
-  var D={},tot=0;R.forEach(function(r){if(r.kind!=="stmt"||r.err)return;var c=byId(S.data.cards,r.card),k=monLabel(r.ym)+" "+(c&&c.pay?c.pay+"일":"");D[k]=(D[k]||0)+r.amount;tot+=r.amount});
+  var D={},tot=0;R.forEach(function(r){if(r.kind!=="stmt"||r.err)return;var c=effCard(byId(S.data.cards,r.card)),k=monLabel(r.ym)+" "+(c&&c.pay?c.pay+"일":"");D[k]=(D[k]||0)+r.amount;tot+=r.amount});
   var t=Object.keys(D).sort(function(a,b){return parseInt(a.split(" ")[1])-parseInt(b.split(" ")[1])}).map(function(k){return k+" "+won(D[k])}).join(" · ");
   return add(el("div","hint xlnote"),[tot?el("div",null,"카드 합계 "+won(tot)+(t?" — "+t:"")):null,
     R.xl.skip?el("div",null,"카드가 아닌 줄 "+R.xl.skip+"개(자동이체 · 급여 · 축의금 …)는 건너뛰었어요 — 고정 지출 · 소득은 그대로예요."):null,
@@ -3597,7 +3614,7 @@ function renderManage(B){
   sec("소득 (매달)",S.data.incomes,"inc","+ 소득");
   sec("고정 생활비 · 저축",S.data.bills,"bill","+ 고정 지출 · 저축");
   B.appendChild(el("div","sublabel","카드 (이용기간 · 출금일)"));
-  S.data.cards.forEach(function(c){var key="card:"+c.id;
+  S.data.cards.forEach(function(c){c=effCard(c);var key="card:"+c.id;
     if(S.bform===key){B.appendChild(cardForm(c));return}
     var r=el("div","drow mrow");add(r,[el("span","dday",c.pay?c.pay+"일":"–"),add(el("span","dtx"),[add(el("b","dnm"),[itemBadge(CARD_IC,"sm"),document.createTextNode(c.name+(c.on?"":" (꺼짐)"))]),el("small",null,cycleText(c)+(c.memo?" · "+c.memo:""))])]);
     var ia=el("div","iacts");mbtn(ia,"","",function(){S.bform=key;render()},c.name+" 고치기","pencil");r.appendChild(ia);B.appendChild(r)});
@@ -3611,7 +3628,7 @@ function formShell(title,kids,onSave,onDel,isNew){
   F.appendChild(r);return F;
 }
 function cardSelect(v){var s=el("select","fcard");s.setAttribute("aria-label","결제 수단");s.appendChild(new Option("통장 · 자동이체 · 현금",""));
-  S.data.cards.forEach(function(c){s.appendChild(new Option(c.name+(c.pay?" ("+c.pay+"일 출금)":""),c.id))});s.value=v&&byId(S.data.cards,v)?v:"";return s}
+  S.data.cards.forEach(function(c){c=effCard(c);s.appendChild(new Option(c.name+(c.pay?" ("+c.pay+"일 출금)":""),c.id))});s.value=v&&byId(S.data.cards,v)?v:"";return s}
 function cardForm(x){
   var n=input("fname","카드 이름 (예: 신한카드)",x?x.name:""),st=el("select","fstart"),py=dayInput(x?x.pay:25),bank=input("fbank","출금 통장 (예: 국민은행)",x?x.bank:""),memo=input("fmemo","메모 (선택)",x?x.memo:"");
   st.setAttribute("aria-label","이용기간 시작일");for(var i=1;i<=31;i++)st.appendChild(new Option("전월 "+i+"일부터",i));st.value=String(x?x.start:1);
@@ -4361,7 +4378,7 @@ function spendSection(ym){
 /* 들어온 돈 · 카드 청구 · 비상금 · 추가 상환 */
 function etcSection(ym,f){
   var X=inMonth(S.data.extras,ym),mv=inMonth(S.data.moves,ym),st=S.data.stmts.filter(function(s){return s.ym===ym}),os=logSection("BONUS · CARD · FUND · EXTRA PAY",monLabel(ym)+" 들어온 돈 · 카드 청구 · 비상금 · 추가 상환");
-  st.forEach(function(s){var c=byId(S.data.cards,s.card),it=f.items.filter(function(i){return i.key==="c:"+s.card})[0],rest=it&&it.rest!==null?it.rest:s.amount;
+  st.forEach(function(s){var c=effCard(byId(S.data.cards,s.card)),it=f.items.filter(function(i){return i.key==="c:"+s.card})[0],rest=it&&it.rest!==null?it.rest:s.amount;
     os.appendChild(add(el("div","srow2"),[el("span","sday",c&&c.pay?c.pay+"일":"–"),add(el("span","scat sbx"),[itemBadge(CARD_IC,"md"),add(el("span","stx"),[document.createTextNode((c?c.name:"(지운 카드)")+" 청구"),
       el("small",null,"못 적은 "+man(rest)+(it&&it.rec?" · 적어 둔 "+man(it.rec):"")+(it&&it.fixed?" · 할부 · 고정 "+man(it.fixed):""))])]),el("b",null,won(s.amount))]))});
   X.forEach(function(x){os.appendChild(extraRow(x,[el("b","pos","+"+won(x.amount))]))});
@@ -4594,7 +4611,7 @@ function xpCardSpends(c,ym){return S.data.spends.filter(function(s){if(s.card!==
   var o=nextCycle(c,s.day.slice(8))?ymAdd(s.day.slice(0,7),1):s.day.slice(0,7);return o===ym})}
 function xpRows(ym){
   var R=[],cards={},X=inMonth(S.data.extras,ym);
-  S.data.cards.forEach(function(c){if(c.on!==false)cards[c.id]=c});
+  S.data.cards.forEach(function(c){if(c.on!==false)cards[c.id]=effCard(c)});
   function row(day,title,pay,amt,memo,cat,ord){if(Math.round(amt))R.push({d:day,t:title,p:pay,a:Math.round(amt),m:memo,c:cat,y:ym,o:ord})}
   function jn(){return [].slice.call(arguments).filter(Boolean).join(" · ")}
   function paid(k){return isPaid(k,ym)?"✓ 냄":""}
