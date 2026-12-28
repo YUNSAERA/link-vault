@@ -611,6 +611,8 @@ input.qdate.on{background:var(--sel);color:var(--accent2);box-shadow:inset 0 0 0
 .rpst{margin-bottom:var(--grp)}
 .rpst .stat{background:var(--row)}
 .rpfacts{font-size:12px;color:var(--sub);line-height:1.6;margin:0 2px}
+.rpleft{font-size:13px;color:var(--sub);margin:0 2px var(--in)}
+.rpleft b{color:inherit;font-weight:700}
 .rpgo{margin-top:var(--grp)}
 /* ⚠️ 이 속도면 (변동비 머리 아래) */
 .fcast{font-size:13px;font-weight:600;color:var(--sub);margin-top:var(--in);line-height:1.5;display:flex;align-items:flex-start;gap:6px}
@@ -716,6 +718,10 @@ div.tl{display:flex;flex-direction:column}   /* 🗺 일정 (v1.17: 탭 이름 s
 .xcmp:empty{display:none}
 .xcmp .xv{white-space:nowrap}
 .xcmp .xv.on{color:var(--accent);font-weight:700}
+.xdirect{margin-top:var(--in)}
+.xdirect .xdrow{align-items:center;gap:var(--in)}
+.xdirect .mwrap{flex:1;min-width:0}
+.xdirect-out{font-size:12.5px;color:var(--muted);margin:var(--s1) 2px 0;min-height:1em}
 
 /* 🗺 막대 말풍선 */
 #pChart{position:relative;outline:none}
@@ -1349,7 +1355,7 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
       <div class="sechd"><div><div class="kicker">PLAN SETTINGS</div><div class="sect-title">계획 조건</div></div></div>
       <div class="flab">한 달 변동비 예산</div><div class="chips" id="pVar"></div>
       <div class="flab">비상금 목표</div><div class="chips" id="pFund"></div>
-      <div class="flab">계획에 넣을 알바 · 시상금 (평균 · 매달)</div><div class="chips" id="pExtra"></div><div class="xcmp" id="pExtraCmp"></div><!-- v1.6 추가 수입별 완납 -->
+      <div class="flab">계획에 넣을 알바 · 시상금 (평균 · 매달)</div><div class="chips" id="pExtra"></div><div class="xcmp" id="pExtraCmp"></div><!-- v1.6 추가 수입별 완납 --><div id="pExtraIn"></div>
       <div class="flab">명절 상여</div><div id="pBonus"></div>
     </div>
     </div>
@@ -1386,7 +1392,7 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.64</span>
+    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.67</span>
     <button class="fb" id="bCfg" title="설정" aria-label="설정" data-ic="sliders"></button>
   </footer>
 </div>
@@ -1398,7 +1404,7 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
 <script>
 // === [코드 지도] ===
 /* =====================================================================
-   Money Vault v1.64 — 코드 지도
+   Money Vault v1.67 — 코드 지도
    대출 · 할부가 많을 때 '매달 얼마가 나가고, 언제 끝나고, 얼마가 남는지'를 한눈에 보는 손 덜 가는 가계부
    고정 지출 · 빚 납입은 매달 저절로 채워지고, 직접 적는 건 변동비(합계만 적어도 됨) · 들어온 보너스뿐
    ── 파일 구조 (v1.48) ── 기능마다 src/NN_이름.js 한 파일 · build.py 가 번호 순서대로 이어 붙여 money.html 하나로 만듦
@@ -1462,6 +1468,9 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
          / v1.17 이름: 탭 '💳 빚' → '💳 부채관리' · '📒 기록' → '📒 전체기록' · 단추 '적기' → '기록' (＋ 기록 · 한 번에 기록 · 문자로 기록 · 이 날짜로 기록)
                 · 그래프 색을 보내 준 그림의 색으로 (부채 #E11D48 · 고정 #6366F1 · 변동 #F59E0B · 여력 #10B981 · 진행 막대 #0D9488) · 글꼴 Inter + Noto Sans KR
          / v1.18 평면 옷 — 연회색 바탕 #F2F4F6 + 흰 카드 (유리 그라데이션 · 그림자 · 세 겹 카드 · 무지개 테두리 · 금색 ＋ 기록 걷어 냄) · 배치 · 간격 · 기능은 그대로
+         / v1.67 🧾 할부 · 이번 달 승인한 할부가 이번 달 출금 한 번을 더 세던 것 고침 (첫 승인 달 = 끝 달 − (원래 금액 ÷ 매달 − 1) · 남은 번 · 이번 달 갚는 돈)
+         / v1.66 ✍ 계획 · 추가 수입 직접 적기 (칩은 5개 그대로) · 🧮 결산 카드에 남은 빚 · 글자로 복사
+         / v1.65 🗺 계획 · 추가 수입별 모두 갚는 달: 알바 · 시상금 칩에 월 50만 · 70만 · 100만 추가, 완납 비교는 이자 붙는 빚과 할부 중 늦게 끝나는 달
          / v1.64 📩 카드 문자 공유 · 바로가기로 열어도 접어 둔 '얼마를 썼나요?' 칸을 펴지 않음 · ✕ 이름표: 30자 넘는 이름도 지워짐 (xHide 60자)
          / v1.61 ⇅ 지출 목록 전부 최신순 — 같은 날은 나중에 적은 것이 위 (byDayDesc · newest · 이번 주 · 전체기록 · 달력 · 찾기)
          / v1.60 ✕ 들어온 돈 '직접 입력' 이름표 하나씩 지우기 (prefs.xHide · 기록은 그대로 · 같은 이름으로 다시 적으면 다시 보임)
@@ -1539,7 +1548,7 @@ var GB_SHOW=8;   /* 💐 장부에 처음 보이는 사람 수 (나머지는 '�
 var DTYPES=[{id:"card",label:"카드 할부",ic:"d-card",tone:"debt"},{id:"credit",label:"신용대출",ic:"d-credit",tone:"debt"},{id:"jeonse",label:"전세대출",ic:"d-jeonse",tone:"debt"},{id:"student",label:"학자금",ic:"d-student",tone:"debt"},{id:"etc",label:"기타 빚",ic:"d-etc",tone:"debt"}];   /* ✨ v1.47 ic · tone (이모지 대신) */
 var DMODES=[{id:"inst",label:"매달 나눠 갚기",hint:"할부 · 분할상환 — 끝나는 달까지 매달 같은 돈"},{id:"bullet",label:"이자만 · 만기에 원금",hint:"만기일시상환 — 매달 이자만 내요"},{id:"none",label:"지금은 안 냄",hint:"거치 · 유예 · 이자도 없음"}];
 var BGROUPS=[{id:"fixed",label:"고정 생활비",ic:"b-fixed",tone:"fixed"},{id:"save",label:"저축",ic:"b-save",tone:"in"}];
-var BUDGETS=[500000,600000,700000,800000],FUNDGOALS=[1000000,1500000,2000000,3000000],PEXTRAS=[0,50000,100000,200000,300000];
+var BUDGETS=[500000,600000,700000,800000],FUNDGOALS=[1000000,1500000,2000000,3000000],PEXTRAS=[0,50000,100000,200000,300000];   /* 계획 추가 수입 칩 5개 (0 · 5 · 10 · 20 · 30만) · 그 밖의 금액은 아래 직접 적기 */
 var SOON=3;            /* 납입일 며칠 전부터 챙길 것 (납입 체크 · 탭의 '챙길 것' 숫자가 같이 씀) */
 var BIG=100000000;     /* 지출 한 건 · 버튼 금액 최대 (이보다 크면 잘못 적은 것) */
 var PACE_LEEWAY=3;     /* 🚦 신호등: '오늘까지 쓸 만큼'에 며칠치 여유를 더 줄지 (월초에 한 번 크게 써도 바로 🟡 안 되게) */
@@ -2068,11 +2077,15 @@ function cardRecorded(cardId,ym){return sum(S.data.spends.filter(function(sp){re
 /* 빚 한 건: 이 달 통장에서 나갈 돈 */
 function debtPay(d,ym){
   if(!d.on||d.mode==="none")return 0;
-  var end=d.mode==="bullet"?d.due:d.end;
-  return end&&apprYm(d,ym)>end?0:d.monthly;
+  var end=d.mode==="bullet"?d.due:d.end,a=apprYm(d,ym),f=d.mode==="inst"?instFirst(d):null;
+  if(f&&a<f)return 0;   /* ✨ v1.67 첫 승인 전 승인분이 나가는 달엔 이 할부 출금 없음 */
+  return end&&a>end?0:d.monthly;
 }
 /* 남은 돈: 할부는 '매달 × 남은 번' (통장 기준 · 이번 달 냈으면 빼고 · 원래 금액보다 많게는 안 봄) · 나머지는 남은 원금 */
-function instMonths(d){if(!d.end)return null;var ym=thisYm(),n=ymDiff(apprYm(d,ym),d.end)+1;if(n>0&&isPaid(payKey(d,"d"),ym))n--;return Math.max(0,n)}
+/* ✨ v1.67 할부 첫 승인 달 = 끝 달 − (원래 금액 ÷ 매달 − 1) — 카드 문자 · 엑셀 · 직접 적기가 쓰는 셈과 같음 (끝 = 마지막 승인 달) */
+function instFirst(d){var N=d.total>0&&d.monthly>0?Math.round(d.total/d.monthly):0;return d.end&&N>0?ymAdd(d.end,-(N-1)):null}
+/* ✨ v1.67 남은 번: 이번 달 출금에 드는 승인 달이 할부 첫 승인 달보다 앞이면 (이번 달 승인한 할부 → 이번 달 출금 칸은 없음) 그 칸은 세지 않음 */
+function instMonths(d){if(!d.end)return null;var ym=thisYm(),a=apprYm(d,ym),f=instFirst(d);if(f&&f>a)a=f;var n=ymDiff(a,d.end)+1;if(n>0&&isPaid(payKey(d,"d"),ym))n--;return Math.max(0,n)}
 function debtLeft(d){
   if(d.mode!=="inst")return d.balance;
   var n=instMonths(d);if(n===null)return d.total||0;
@@ -3017,7 +3030,19 @@ function renderReport(){
   B.hidden=!(r&&r.has);if(B.hidden)return;
   B.appendChild(secHead("MONTH REPORT",monLabel(pym)+" 결산",iconBtn("xbtn","x",function(){S.rptSeen=pym;save();render()},monLabel(pym)+" 결산 닫기"),"calc"));
   reportBody(B,r,true);
-  B.appendChild(add(el("div","row rpgo"),[btn("mchip acc",monLabel(pym)+" 기록 보기",function(){setLogMonth(pym);openTab("log")},null,"book")]));
+  B.appendChild(add(el("div","row rpgo"),[btn("mchip acc",monLabel(pym)+" 기록 보기",function(){setLogMonth(pym);openTab("log")},null,"book"),btn("mchip","글자로 복사",function(){copyReport(r,pym)},"결산을 글자로 복사","copy")]));
+}
+/* ✨ v1.66 결산 글자로 복사 — 가리기 중엔 숫자가 •••• 라 막아요 · 남은 빚은 지금 기준 */
+function wonTxt(n){return (n<0?"−":"")+comma(n)+"원"}
+function copyReport(r,pym){
+  if(S.hide){say("가리기를 끄고 복사해 주세요");return}
+  var f=r.f,L=[ymLabel(pym)+" 결산"];
+  L.push("쓴 돈(변동비) "+wonTxt(f.spent)+" · 예산 "+wonTxt(f.budget));
+  L.push("빚에 낸 돈 "+wonTxt(r.debt)+(r.pay?" (추가 상환 "+wonTxt(r.pay)+" 포함)":""));
+  if(r.fund)L.push("비상금 "+(r.fund>0?"넣은 돈 ":"꺼낸 돈 ")+wonTxt(Math.abs(r.fund)));
+  L.push("남은 빚 "+wonTxt(debtsLeftNow())+" (지금 기준)");
+  if(r.top)L.push("가장 많이 쓴 곳 "+r.top.c.label+" "+wonTxt(r.top.v));
+  copyText(L.join("\n"),function(){say(monLabel(pym)+" 결산을 복사했어요 — 메모 · 메신저에 붙여넣으세요")},function(){say("복사가 막혀 있어요")});
 }
 /* 결산 내용: 한 줄 평 · 타일 3개 (변동비 · 빚에 낸 돈 · 비상금) · 한 줄 사실들 — withLeft: 한 줄 평에 남은 돈도 (기록 탭은 위 타일에 이미 있음) */
 function reportBody(B,r,withLeft){
@@ -3027,6 +3052,7 @@ function reportBody(B,r,withLeft){
   B.appendChild(add(el("div","stats rpst"),[statTile("변동비",man(f.spent),"예산 "+man(f.budget),f.spent?good?"good":"bad":""),
     statTile("빚에 낸 돈",man(r.debt),r.pay?"추가 상환 "+man(r.pay)+" 포함":"할부 · 대출"),
     statTile("비상금",r.fund?sman(r.fund):"–",r.fund>0?"넣은 돈":r.fund<0?"꺼낸 돈":"넣고 뺀 것 없음",r.fund<0?"warn":"")]));
+  if(withLeft){var LN=onDebts().filter(function(d){return d.type!=="jeonse"}).length;B.appendChild(add(el("div","rpleft"),[el("span",null,"남은 빚 "),el("b",null,man(debtsLeftNow())),el("span",null," · 빚 "+LN+"건 · 지금 기준")]))}
   var F=[];
   if(r.top)F.push("가장 많이 쓴 곳 "+r.top.c.label+" "+man(r.top.v));
   if(r.zero>=0)F.push("무지출 "+r.zero+"일");
@@ -3948,7 +3974,31 @@ function planConds(P){
   prefChips("pFund",FUNDGOALS,"fundGoal",man,function(v){return "비상금 목표를 "+man(v)+"으로 바꿨어요"});
   prefChips("pExtra",PEXTRAS,"planExtra",function(v){return v?"+"+man(v):"0 (보수적)"},function(v){return v?"알바 · 시상금 평균 "+man(v)+"을 계획에 넣었어요":"추가 수입 없이 보수적으로 계산해요"});
   renderBonusEdit(P);
+  planExtraIn(P);
 }
+/* ✨ v1.66 계획 추가 수입 직접 적기 — 칩 5개는 그대로 · 금액(50만 · 500000)을 적으면 그 금액의 모두 갚는 달을 바로 보여주고 · 넣기(Enter)로 계획 추가 수입에 저장 (칩과 같은 설정) */
+function planExtraIn(P){
+  var box=$("pExtraIn");if(!box)return;box.textContent="";
+  var cur=P.planExtra||0,custom=cur&&PEXTRAS.indexOf(cur)<0?cur:0;
+  var w=el("div","mwrap"),inp=input("pxin","만원 · 예: 50",custom?String(custom):"");w.appendChild(inp);
+  var out=el("div","xdirect-out");out.setAttribute("aria-live","polite");
+  function calc(){var t=inp.value.trim(),v=planExtraVal(t);
+    if(!t){out.textContent="";return}
+    if(isNaN(v)||v<0){out.textContent="숫자로 적어 주세요";return}
+    var s=simulate(48,true,v),te=targetsEnd(s),ym="";if(te.all){ym=te.last;if(s.instEnd&&s.instEnd>ym)ym=s.instEnd}
+    out.textContent="월 "+man(v)+" 추가 → 모두 갚는 달 "+(ym?ymShort(ym):"4년+")}
+  function save(){var v=planExtraVal(inp.value);if(isNaN(v)||v<0){say("금액을 숫자로 적어 주세요");return}
+    setPref("planExtra",v,v?"알바 · 시상금 평균 "+man(v)+"을 계획에 넣었어요":"추가 수입 없이 보수적으로 계산해요")}
+  inp.addEventListener("input",calc);
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();save()}});
+  calc();
+  box.appendChild(add(el("div","row xdrow"),[w,btn("add small2","이 금액 넣기",save,"직접 적은 금액을 계획에 넣기")]));
+  box.appendChild(out);
+}
+/* 직접 적은 값: 50 · 1.5 = 만원 (1만 미만 숫자) · 50만 · 500000 = 원 (1만 이상 숫자는 원) */
+function planExtraVal(t){t=String(t||"").replace(/[,\s원₩]/g,"");if(!t)return 0;if(/^\d+(\.\d+)?$/.test(t))return +t<10000?Math.round(+t*10000):Math.round(+t);return parseWon(t)}
+/* ✨ v1.66 남은 빚 — 빚 탭 맨 위 숫자와 같은 계산 (전세 제외 · 지금 기준) */
+function debtsLeftNow(){return sum(onDebts().filter(function(d){return d.type!=="jeonse"}),debtLeft)}
 /* 이정표 */
 function planKey(pl,P){
   var base=simulate(48,false),key=$("pKey");key.textContent="";
@@ -4019,8 +4069,8 @@ function planBubble(C,R,mx){
 /* 추가 수입별 '이자 붙는 빚 완납' — 칩 값마다 같은 시뮬레이션을 한 번씩 (저장된 조건은 그대로) · 이자 붙는 빚이 없으면 안 보임 */
 function extraCompare(pl,P){
   var xc=$("pExtraCmp");if(!xc)return;xc.textContent="";if(!targetsEnd(pl).n)return;   /* ✨ v1.59 쓰고 있는 비상금대출도 */
-  xc.appendChild(el("span","xl","더 넣으면 이자 붙는 빚 완납 →"));
-  PEXTRAS.forEach(function(v){var te=targetsEnd(simulate(48,true,v)),ym=te.all?te.last:"";
+  xc.appendChild(el("span","xl","추가 수입별 모두 갚는 달 →"));
+  PEXTRAS.forEach(function(v){var s=simulate(48,true,v),te=targetsEnd(s),ym="";if(te.all){ym=te.last;if(s.instEnd&&s.instEnd>ym)ym=s.instEnd}   /* ✨ v1.65 이자 붙는 빚 · 할부 중 늦게 끝나는 달 = 모두 갚는 달 (할부는 추가 수입과 무관하게 그 달에 끝남) */
     xc.appendChild(el("span","xv"+(v===P.planExtra?" on":""),(v?"+"+man(v):"0")+" "+(ym?ymShort(ym):"4년+")))});
 }
 /* 명절 상여 (계획에만 씀): 두 번까지 · 달 + 금액 */
