@@ -1145,6 +1145,7 @@ body{background:var(--page);color:var(--ink)}
 @media (max-width:359px){.stat b{font-size:19px}}
 .dxs,.dgh,.dxp small,.dxh{font-size:11px}
 .dxn .t,.dxs{line-height:1.25}
+@media (max-width:859px){#vDebt{padding-bottom:calc(160px + env(safe-area-inset-bottom))}}   /* ✨ v1.69 ➕ · ↑ 단추 자리만큼 빚 탭 맨 끝 여백 (목록 가운데엔 안 들어감) — 맨 아래 카드 금액이 안 가려짐 */
 .qwk,.xpsum{font-size:12px}
 /* 아이콘 배지 크기: 목록 28 (요청 20~28) · 칩 안 24 · 고르기 창 36 */
 
@@ -1392,7 +1393,7 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
   </div>
 
   <footer class="foot">
-    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.68</span>
+    <span class="lab"><i id="dot" class="off"></i>Money Vault v1.69</span>
     <button class="fb" id="bCfg" title="설정" aria-label="설정" data-ic="sliders"></button>
   </footer>
 </div>
@@ -1404,7 +1405,7 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
 <script>
 // === [코드 지도] ===
 /* =====================================================================
-   Money Vault v1.68 — 코드 지도
+   Money Vault v1.69 — 코드 지도
    대출 · 할부가 많을 때 '매달 얼마가 나가고, 언제 끝나고, 얼마가 남는지'를 한눈에 보는 손 덜 가는 가계부
    고정 지출 · 빚 납입은 매달 저절로 채워지고, 직접 적는 건 변동비(합계만 적어도 됨) · 들어온 보너스뿐
    ── 파일 구조 (v1.48) ── 기능마다 src/NN_이름.js 한 파일 · build.py 가 번호 순서대로 이어 붙여 money.html 하나로 만듦
@@ -1468,6 +1469,7 @@ button.svst[aria-expanded=true] .r .ic,.svmon[aria-expanded=true] .ic{transform:
          / v1.17 이름: 탭 '💳 빚' → '💳 부채관리' · '📒 기록' → '📒 전체기록' · 단추 '적기' → '기록' (＋ 기록 · 한 번에 기록 · 문자로 기록 · 이 날짜로 기록)
                 · 그래프 색을 보내 준 그림의 색으로 (부채 #E11D48 · 고정 #6366F1 · 변동 #F59E0B · 여력 #10B981 · 진행 막대 #0D9488) · 글꼴 Inter + Noto Sans KR
          / v1.18 평면 옷 — 연회색 바탕 #F2F4F6 + 흰 카드 (유리 그라데이션 · 그림자 · 세 겹 카드 · 무지개 테두리 · 금색 ＋ 기록 걷어 냄) · 배치 · 간격 · 기능은 그대로
+         / v1.69 🧩 할부 화면 · 목록 '끝 27.3 출금 · 월 3.3만' (카드 기준은 펼친 화면 둘째 줄) · 회 단위 통일 (배지에 있으면 메타에선 뺌) · 맨 아래 카드가 ➕ · ↑ 에 안 가리게 빚 탭 맨 끝 여백
          / v1.68 🏷 할부 표기 · 목록 '끝 27.3 출금 (카드 27.2)' · 펼친 화면 '2027년 3월 출금 · 카드 기준 27.2' (통장 출금 달 우선 · 같은 달이면 기존처럼)
          / v1.67 🧾 할부 · 이번 달 승인한 할부가 이번 달 출금 한 번을 더 세던 것 고침 (첫 승인 달 = 끝 달 − (원래 금액 ÷ 매달 − 1) · 남은 번 · 이번 달 갚는 돈)
          / v1.66 ✍ 계획 · 추가 수입 직접 적기 (칩은 5개 그대로) · 🧮 결산 카드에 남은 빚 · 글자로 복사
@@ -3789,8 +3791,8 @@ function dBadge(d,n,done){
 /* 2번째 줄: 끝 · 남은 번 · 매달 · 카드 출금일 / 만기 · 이자 / 지금은 안 냄 */
 function dSub(d,n,done,cd){var ym=thisYm();
   if(d.od&&d.mode!=="inst")return ["마이너스통장",+d.limit?"한도 "+man(d.limit):"한도 적어 두기",d.day?d.day+"일 이자":"",d.due?"만기 "+ymShort(d.due):""].filter(Boolean).join(" · ");   /* ✨ v1.59 */
-  if(d.mode==="inst")return (done?"✓ 다 냈어요":d.end?(cd&&outYm(d,d.end)!==d.end?"끝 "+ymShort(outYm(d,d.end))+" 출금 (카드 "+ymShort(d.end)+")":"끝 "+ymShort(d.end))+" · "+n+"번 남음":"끝나는 달 모름")
-    +(done?"":" · 월 "+man(d.monthly)+(cd?" · "+cardShort(cd)+(cd.pay?" "+cd.pay+"일":""):d.day?" · "+d.day+"일":""));
+  if(d.mode==="inst"){var endT=done?"✓ 다 냈어요":d.end?(cd&&outYm(d,d.end)!==d.end?"끝 "+ymShort(outYm(d,d.end))+" 출금":"끝 "+ymShort(d.end)):"끝나는 달 모름",cntT=!done&&d.end&&!(d.on&&n!==null&&n<=3)?" · "+n+"회 남음":"";   /* ✨ v1.69 목록: 끝 · 월 · (제목 배지에 없을 때만) 남은 회 · 카드 */
+    return endT+(done?"":" · 월 "+man(d.monthly)+cntT+(cd?" · "+cardShort(cd)+(cd.pay?" "+cd.pay+"일":""):d.day?" · "+d.day+"일":""))}
   if(d.mode==="bullet")return (d.od?"마이너스통장 · ":"")+(d.due?"만기 "+ymShort(d.due)+" · "+Math.max(0,ymDiff(ym,d.due))+"달 남음":"만기 적어 두기")+(debtPay(d,ym)?" · 이자 월 "+man(d.monthly):"")+(d.day?" · "+d.day+"일":"");
   return "지금은 안 내요";
 }
@@ -3821,8 +3823,10 @@ function debtDetail(d,cd,n,done,p){
   if(cd&&d.mode!=="none")G.push(["출금",cd.name+(d.day?" "+d.day+"일 승인":"")+" → "+(cd.pay?cd.pay+"일":"")+" 출금"]);
   else if(d.day&&d.mode!=="none")G.push(["날짜","매달 "+d.day+"일"]);
   if(d.mode==="inst"){
-    G.push(["끝",d.end?(cd&&outYm(d,d.end)!==d.end?ymLabel(outYm(d,d.end))+" 출금 · 카드 기준 "+ymShort(d.end):ymLabel(d.end)):"모름"]);
-    if(n!==null)G.push(["남은 번",done?"✓ 다 냈어요":n+"번 남음"]);
+    var endV=d.end?(cd&&outYm(d,d.end)!==d.end?ymLabel(outYm(d,d.end))+" 출금":ymLabel(d.end)):"모름";
+    if(d.end&&cd&&outYm(d,d.end)!==d.end){endV=el("span",null,endV);endV.appendChild(el("small",null,"카드 기준 "+ymShort(d.end)))}   /* ✨ v1.69 출금 달 크게 · 카드 기준은 둘째 줄 (.dxg small 은 블록 · 흐린 글씨) */
+    G.push(["끝",endV]);
+    if(n!==null)G.push(["남은 회",done?"✓ 다 냈어요":n+"회 남음"]);
     if(d.total>0)G.push(["원래 금액",won(d.total)]);
     if(p!==null)G.push(["갚은 비율",Math.round(p*100)+"% 갚음"]);
   }else{
@@ -3831,7 +3835,7 @@ function debtDetail(d,cd,n,done,p){
     if(d.mode==="bullet")G.push(["만기",d.due?ymLabel(d.due)+" · "+Math.max(0,ymDiff(ym,d.due))+"달 남음":"적어 두기"]);
   }
   G.push(["금리",rateTag(d)],["종류",dtypeOf(d.type).label+" · "+dmodeOf(d.mode).label]);
-  var g=el("div","dxg");G.forEach(function(r){g.appendChild(add(el("div"),[el("small",null,r[0]),el("span",null,r[1])]))});x.appendChild(g);
+  var g=el("div","dxg");G.forEach(function(r){g.appendChild(add(el("div"),[el("small",null,r[0]),r[1]&&r[1].nodeType?r[1]:el("span",null,r[1])]))});x.appendChild(g);
   if(d.memo)x.appendChild(el("div","memo",d.memo));
   var ia=el("div","iacts dacts");
   mbtn(ia,"고치기","",function(){openDForm(d.id)},d.name+" 고치기","pencil");
